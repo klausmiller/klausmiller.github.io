@@ -309,3 +309,9 @@ First full link check of the site. **113 distinct links across 7 pages: 8 local 
 ### November 2026 - DSI 2026 Talk Added
 - `talks.html`: "Decision Sciences Institute (DSI) Annual Conference San Francisco (USA)*" added at the front of the 2026 line. Shunyao Yan presented the polarization paper (now titled "Engagement vs. Subscriptions: The Economic Trade-Offs of Polarizing Content") on 21 November 2026, so it carries the `*`. Placed first because it postdates AI@HEC (October 2026)
 - CV updated in parallel: DSI added at the top of the "Engagement vs. Commitment" presentation block
+
+### December 2026 - FT and Science Says Added to Press Coverage
+- Two new entries at the top of Press Coverage on `media.html`, both on the AER auto-renewal paper ("Sophisticated Consumers with Inertia")
+- **Science Says**, Thomas McKinlay, "Auto-renewal subscriptions convert less" (1 Dec 2026): a full research summary; cites the paper as Miller, Sahni & Strulov-Shlain, *American Economic Review*. Credited with the INMA-style "Research coverage by ..." line
+- **Financial Times**, Hugo Cox, "The power of clicking 'cancel'" (28 Nov 2026): a feature on retention offers that cites the field study by Strulov-Shlain, Miller and Sahni in one paragraph. Paywalled; verified in KM's browser. The FT calls the authors "US academics" - not corrected on the site, just noted
+- Headlines in title case, matching the rest of the page
