@@ -315,3 +315,7 @@ First full link check of the site. **113 distinct links across 7 pages: 8 local 
 - **Science Says**, Thomas McKinlay, "Auto-renewal subscriptions convert less" (1 Dec 2026): a full research summary; cites the paper as Miller, Sahni & Strulov-Shlain, *American Economic Review*. Credited with the INMA-style "Research coverage by ..." line
 - **Financial Times**, Hugo Cox, "The power of clicking 'cancel'" (28 Nov 2026): a feature on retention offers that cites the field study by Strulov-Shlain, Miller and Sahni in one paragraph. Paywalled; verified in KM's browser. The FT calls the authors "US academics" - not corrected on the site, just noted
 - Headlines in title case, matching the rest of the page
+
+### December 2026 - FT Named on the Home Page
+- `index.html` coverage sentence now reads "covered by the *Financial Times*, *The Economist*, *Harvard Business Review*, and *Forbes*" (KM, 2026-12-01). FT placed first as the newest and most prominent outlet; "the" stays outside the venue span because it is not part of the paper's name (unlike *The Economist*)
+- No link, matching the other three outlets in that sentence; the article itself is on the Impact page
