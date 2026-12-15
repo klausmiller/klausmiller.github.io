@@ -123,6 +123,13 @@ main.fulltext {
     border-left: 3px solid #e6e6e6;
     color: #444;
 }
+/* indented paragraphs inside Word table cells come through as blockquotes: no rule, no indent */
+.ft-body td blockquote, .ft-body th blockquote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+}
 
 /* Display math can be wider than the column on phones */
 mjx-container[display="true"] {

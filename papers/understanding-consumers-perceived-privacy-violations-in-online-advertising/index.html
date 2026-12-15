@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Consumers’ Perceived Privacy Violations in Online Advertising (full text) - Klaus Miller</title>
+    <meta name="description" content="Full text of &quot;Understanding Consumers’ Perceived Privacy Violations in Online Advertising&quot; by Kinshuk Jerath, Klaus M. Miller, D. Daniel Sokol.">
+    <meta name="citation_title" content="Understanding Consumers’ Perceived Privacy Violations in Online Advertising">
+    <meta name="citation_author" content="Jerath, Kinshuk">
+    <meta name="citation_author" content="Miller, Klaus M.">
+    <meta name="citation_author" content="Sokol, D. Daniel">
+    <meta name="citation_publication_date" content="2026">
+    <meta name="citation_pdf_url" content="https://klausmiller.github.io/papers/pdf/understanding-consumers-perceived-privacy-violations-in-online-advertising.pdf">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../fulltext.css">
+    <script>
+      window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' }, chtml: { scale: 0.95 } };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" async></script>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="../../index.html" class="name">Klaus Miller</a>
+            <ul>
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../research.html" class="active">Research</a></li>
+                <li><a href="../../talks.html">Talks</a></li>
+                <li><a href="../../awards.html">Awards &amp; Service</a></li>
+                <li><a href="../../teaching.html">Teaching</a></li>
+                <li><a href="../../media.html">Impact</a></li>
+                <li><a href="../../contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <main class="fulltext">
+            <p class="ft-back"><a href="../../research.html">&larr; All papers</a></p>
+            <h1 class="ft-title">Understanding Consumers’ Perceived Privacy Violations in Online Advertising</h1>
+            <p class="ft-authors">Kinshuk Jerath, Klaus M. Miller, D. Daniel Sokol</p>
+            <p class="ft-status">Working paper, December 2026</p>
+            <p class="ft-links"><a href="../pdf/understanding-consumers-perceived-privacy-violations-in-online-advertising.pdf">PDF</a> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4736957">SSRN</a> <a href="https://arxiv.org/abs/2403.03612">arXiv</a></p>
+            <p class="ft-note">Working paper (December 2026). This web version is based on the original paper; if anything differs, the <a href="../pdf/understanding-consumers-perceived-privacy-violations-in-online-advertising.pdf">PDF</a> is the authoritative version.</p>
+            <details class="ft-authornote">
+                <summary>Author information and acknowledgments</summary>
+                <p>We thank Alessandro Acquisti, Laura Brandimarte, Jacob Goldenberg, Avi Goldfarb, Kathrin Gruber, Garrett Johnson, Andreas Lanz, Tesary Lin, Timo Mueller-Tribbensee, and Balaji Padmanabhan for their helpful comments on an earlier draft of this paper. This manuscript has also benefited from comments from seminar and conference participants at Columbia University, Paris Dauphine University, the University of Chile, the FTC PrivacyCon 2024, BIOMS 2024 at the University of Michigan, the S&amp;O Research Day 2024 at HEC Paris, EMAC 2024, the CNIL Privacy Research Day 2024, SCECR 2024, ZEW ICT Conference 2024, YES Marketing 2024, the Weizenbaum Institute 2024, the Mapping and Governing the Online World Workshop at NYU Law School 2025, and the POMS Annual Conference 2026. Authors are listed in alphabetical order.</p>
+            </details>
+            <section class="ft-abstract">
+                <h2>Abstract</h2>
+<p>Privacy-enhancing technologies (PETs) promise to keep targeted advertising while protecting consumers’ privacy, but whether consumers perceive practices under PETs as less violating than alternative options is an open question. We study consumers’ perceived privacy violations (PPV) under six online advertising practices, from no ads and no tracking to behavioral targeting, including two PETs that keep the data on the user’s device, and target consumers in groups or individually. We build on dual-privacy theory, which distinguishes between intrinsic and instrumental components of privacy preferences. We posit that, in the context of PETs, the degree of consumer tracking relates to the intrinsic component, and the degree of consumer targeting relates to the instrumental component. We run four online experiments with consumers in the United States and the European Union (N = 6,938) that lend support to this conceptualization–we find that, across the six advertising practices, PPV rises with the degrees of tracking and targeting in the order the theory implies. The two PETs are perceived as almost as violating as behavioral targeting–keeping consumer data on the consumer’s device, and targeting a group instead of the individual, lowers PPV only modestly, whereas contextual targeting lowers it substantially. Respondents’ written explanations show that perceived surveillance is the construct most strongly related to the PPV rating. The response to tracking and targeting does not differ significantly between the US and the EU or over time. We discuss the implications of our findings, especially as implementing PETs requires substantial operational and infrastructure investments from advertisers, publishers, and advertising platforms.</p>
+<p><em>Keywords:</em> privacy, dual-privacy theory, digital confidentiality, online advertising, perceived privacy violation, privacy-enhancing technologies.</p>
+            </section>
+            <article class="ft-body">
+<h2 id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p>Firms use display advertising, including banner and video ads, to reach consumers online. Worldwide spending on display advertising is expected to exceed US $340 billion in 2026 (Statista 2025). Since the early 2000s, a dominant practice in display advertising has been behavioral targeting: a firm tracks a consumer’s activity across websites and apps, builds an individual profile, and targets ads to the individual on this basis. Consumers are concerned about such practices (Goldfarb and Tucker 2012; Martin, Borah, and Palmatier 2017), and regulators restrict how personal data may be collected and used. In response, the advertising industry has developed privacy-enhancing technologies (PETs), “digital technologies and approaches that permit collection, processing, analysis and sharing of information while protecting the confidentiality of personal data” (OECD 2023). The most prominent examples in online advertising were the technologies of Google’s Privacy Sandbox (Johnson 2024; Kobayashi, Johnson, and Gu 2024; Gu, Johnson, and Kobayashi 2026), which kept the consumer’s data on their device and targeted ads either to groups of consumers with shared interests (Topics) or to the individual (Protected Audience). While PETs may have privacy benefits, they present a critical operational challenge for the online advertising industry, requiring substantial infrastructure investment from advertisers, publishers, and advertising platforms. Indeed, a major reason for why the PETs proposed under Google’s Privacy Sandbox failed to be adopted was that the operational reworking and infrastructure redeployment needed to enable them was prohibitive (Google 2025a) because the operational flow of buying, selling, and targeting ads would change substantially (IAB Tech Lab 2024).</p>
+<p>A critical question is to what degree consumers perceive PETs as protecting their privacy. Research on quality, which is a central performance dimension in operations management, distinguishes the quality a process delivers from the quality customers perceive (Garvin 1987; Mitra and Golder 2006), and Massimino, Gray, and Lan (2018) argue that keeping customer data confidential is a performance dimension of digital operations; privacy as perceived is part of that dimension. To understand how consumers perceive advertising practices, we use <em>dual-privacy theory</em> (Becker 1980; Farrell 2012; Lin 2022).</p>
+<p>The theory distinguishes an <em>intrinsic</em> component of privacy preferences–a taste for privacy for its own sake–from an <em>instrumental</em> component–the economic consequences a consumer expects from a firm’s use of their data. In the context of online advertising, we posit that the degree of tracking a consumer’s data relates to the intrinsic component, because it determines how closely a consumer is observed, and how much of the consumer’s data is collected and how, whereas the degree of targeting relates to the instrumental component, because it determines what the firm does with the data, e.g., targeting specific ads to the consumer. Prior research has valued the two components for a consumer’s decision to share data (Lin 2022) and has studied how consumers respond to single features of an ad, such as its match to the website’s content and its obtrusiveness (Goldfarb and Tucker 2011a), users’ control over their personal information (Tucker 2014), or its use of information obtained outside the website (Kim, Barasz, and John 2019; see Section 2.3), but not how they perceive the full range of advertising practices, including PETs.</p>
+<p>In this paper, we ask three questions. First, how does a consumer’s perceived privacy violation (PPV) differ across advertising practices that vary in their degrees of tracking and targeting, including two specific PETs? These two PETs were proposed for implementation under Google’s Privacy Sandbox; while Google has since retired most of the Privacy Sandbox technologies, these two PETs have interesting aspects to them (specifically, group-level targeting as opposed to individual-level targeting, and a consumer’s data never leaving their device) that may help us learn about future PET proposals. Second, does this response differ across time, region, and groups of consumers? Third, what does the PPV rating capture? That is, are there deeper constructs related to the PPV rating? Throughout, we measure how strongly consumers perceive their privacy to be violated by a described practice. We do not observe their behavior, and whether these perceptions change behavior is beyond our data.</p>
+<p>We ran four online experiments on Prolific: an original study and two replication studies in the United States in February and September 2023, and a third replication study in the European Union in November 2023 (N = 6,938 responses). Respondents read a description of one of six advertising practices: no ads and no tracking, untargeted ads, contextual targeting, a group-level targeting PET, an individual-level targeting PET, and behavioral targeting. Each advertising practice corresponds to three choices a firm makes about the consumer’s data: (1) whether it collects the consumer’s browsing data from other websites, (2) whether the data leave the consumer’s device, and (3) how the firm targets ads: no targeting at all, targeting to the content of the website, targeting to a group of consumers with shared interests, or targeting to the individual consumer. The first two choices describe the degree of tracking, and the third describes the degree of targeting. After reading a description of an advertising practice, the respondent provides a numerical PPV rating on a Likert scale indicating how much they perceive their privacy to be violated by that practice (with a higher rating indicating greater violation). Because respondents were randomly assigned to the advertising practices, the differences in PPV outcomes between practices are causal. In two of the studies, respondents also explained their PPV rating in writing (3,457 explanations), which we code for five constructs from prior research (perceived surveillance, loss of control, moral judgment, affective discomfort, and anticipated harm) and analyze with a topic model.</p>
+<p>PPV rises with the degrees of tracking and targeting in the order the theory implies, from 1.86 under no ads and no tracking to 5.22 under behavioral targeting on a seven-point scale in the original study (N = 1,751). The two PETs are perceived as almost as violating as behavioral targeting (4.47 and 4.56): keeping the data on the device lowers PPV by 0.66 points and targeting a group instead of the individual lowers it by only 0.10 points (0.15 to 0.36 points in the replication studies), whereas PPV under contextual targeting is far lower (2.72). In a follow-up experiment (N = 501), a more detailed description of a PET’s protections lowers its PPV by 0.57 points, but it remains above the PPV of contextual targeting in the original study. In respondents’ textual explanations of their PPV ratings, all five constructs are positively related to the PPV rating, with perceived surveillance being the construct most strongly related to it. Although Europeans are often described as more privacy-sensitive than Americans, the response to tracking and targeting does not differ significantly between EU and US respondents, over time, or, with the exception of gender, across groups of consumers constructed based on demographics and certain past choices that they have made (e.g., how often they delete cookies).</p>
+<p>These findings matter for firms that design privacy technologies. A PET can meet its technical privacy goals and still be perceived as almost as violating as the practice it replaces, and the explanations of respondents suggest that they react to being observed and profiled, not only to where their data are stored. Google developed the Privacy Sandbox technologies starting in 2019 and retired most of them in October 2025 (Google 2025b), after individual ad-tech firms had each invested several million dollars in them (Digiday 2024; Reuters 2024). Our results do not explain this decision, but they show that consumers perceived that practices modeled on these technologies did not protect their privacy much better than behavioral targeting. We also find that what firms tell consumers about a PET also changes how they perceive it, so how a firm describes a PET matters, not only how it designs it.</p>
+<p>The rest of the paper is organized as follows. Section 2 develops the theoretical foundations based on dual-privacy theory, and reviews the related literature. Section 3 describes the experimental design, Section 4 reports the results, and Section 5 concludes with a discussion of implications and limitations.</p>
+<h2 id="theoretical-framework-and-related-literature"><span class="header-section-number">2</span> Theoretical Framework and Related Literature</h2>
+<p>In this section, we state the theory that guides our experiments (Section 2.1), relate it to the advertising practices we study (Section 2.2), and position our paper in the literature (Section 2.3).</p>
+<h3><span class="header-section-number">2.1</span> Dual-Privacy Theory: Intrinsic and Instrumental Privacy Preferences</h3>
+<p>We build on dual-privacy theory, which holds that a consumer’s preference for privacy has two components–people may want privacy both because they value it as a good in itself and because it keeps information from others who could act on it (Becker 1980). Farrell (2012) calls the first a final good, valued for its own sake, and the second an intermediate good, valued for what it protects. Lin (2022) formalizes the two components as intrinsic and instrumental preferences for privacy and measures them separately. The ideas, sometimes under these names, also appear in Posner (1981), Calo (2011), Acquisti, Brandimarte, and Loewenstein (2015), Acquisti, Taylor, and Wagman (2016), and Jin and Stivers (2017), and Choi, Jerath, and Sarvary (2023) use them in theoretical work on targeted advertising. Some authors call the second component extrinsic; it is the same as the instrumental component. We adopt the terminology used by Lin (2022), which distinguishes intrinsic preferences for privacy itself from instrumental preferences that arise out of the anticipated consequences of use of disclosed information by others.</p>
+<p>The intrinsic component is a taste for privacy for its own sake. It arises from a desire to control one’s personal information: a consumer with a strong intrinsic preference dislikes being observed even if nothing bad follows. Lin (2022) finds that the magnitude of the intrinsic component is highly heterogeneous across consumers and across categories of data. Some consumers therefore value privacy more than others and are more likely to perceive a privacy violation under a given advertising practice, even if their data are never used against them.</p>
+<p>The instrumental component reflects the economic consequences, in terms of costs and benefits, a consumer expects from a firm’s use of their data. The costs may include higher prices or more ads once the firm knows the consumer’s type; the benefits may include ads for products that are relevant to the consumer. The magnitude of the instrumental component is also subjective, because each consumer weighs these costs and benefits (Lin 2022). When the perceived costs rise or the perceived benefits fall, a consumer is more likely to perceive their privacy to be violated. For behaviorally targeted ads, consumers tend to perceive the costs as larger than the benefits, even when they know little about how such advertising works (Ur et al. 2012). In a survey by the Pew Research Center (2019), 81% of respondents said that the potential risks they face because of data collection by companies outweigh the benefits. Lin, Cheyre, and Acquisti (2023) find in ad-blocking experiments that consumers perceive the welfare effects of ads to be negative. Schnadower Mustri, Adjerid, and Acquisti (2024) find that behaviorally targeted ads are unlikely to raise consumer surplus once one takes into account what consumers would do without them, and a report for the European Commission finds limited evidence that the gains from behavioral targeting outweigh its costs to individuals and society (Armitage et al. 2023); in <em>The New York Times</em>, Angwin (2023) argues that microtargeting “has come with a staggering price tag.” We therefore assume that, when a practice uses a consumer’s data to target ads, the consumer perceives the instrumental costs to exceed the benefits.</p>
+<p>A consumer perceives their privacy to be violated if one or both components lead to disutility. Intrinsic disutility arises when the consumer is observed, that is, when information about them is collected, whatever is later done with it. Instrumental disutility arises from what the firm does with the information: it is the expected cost of that use minus its expected benefit. Our outcome, the perceived privacy violation (PPV), is the consumer’s overall judgment of how much a practice violates their privacy. Lin (2022) measured both components for a decision to share data in exchange for compensation.</p>
+<h3><span class="header-section-number">2.2</span> From Privacy Preferences to Advertising Practices</h3>
+<p>In online advertising, practices differ in what happens to the consumer’s data. We describe each practice along two dimensions: tracking and targeting. Tracking refers to how data about the consumer are collected: not at all, only the consumer’s presence on the website they are visiting, or their browsing across websites, and whether these data leave the consumer’s device. Targeting refers to how the data are used to choose the ads the consumer sees: not at all, based on the content of the website, based on an interest group derived from the consumer’s browsing, or based on an individual profile.</p>
+<p>We relate the two dimensions to the two components of privacy preferences. The degree of tracking relates to the intrinsic component, because it determines whether and how closely the consumer is observed. The degree of targeting relates to the instrumental component, because it determines what the firm does with the data and therefore the consequences the consumer can expect.</p>
+<p>We apply this mapping to the six practices of firms in online advertising that we study, labeled as scenarios A to F. This mapping is summarized in Table 1. Each row corresponds to one scenario and describes it in two dimensions—tracking (how data are collected and whether data leave the user’s machine or not) and targeting (how data are used, specifically, for targeting ads). It also associates a degree with each tracking and targeting practice with a higher degree indicating more involved or intense tracking and targeting. A higher degree of tracking implies a higher intrinsic disutility, and a higher degree of targeting a higher instrumental disutility. Note that while we consider six scenarios, among which are two PETs motivated by those that were proposed under Google Privacy Sandbox (before Google retired most of the Privacy Sandbox technologies in 2025), the framework based on the dimensions of tracking and targeting is useful for understanding PPVs for other potential advertising practices as well, because such practices can also be characterized along these dimensions.</p>
+<p>For the status quo of behavioral targeting (Scenario F), the degree of tracking is high because the consumer is tracked across websites and the data leave the local machine, and the degree of targeting is also high because the consumer is targeted at the individual-level. Both disutilities are therefore high. For the Individual-level Targeting PET (Scenario E), the degree of tracking is low because although the consumer’s activity is tracked, the consumer’s data do not leave the machine; however, the degree of targeting is high because the consumer receives individually-targeted ads. Its intrinsic disutility is therefore low and its instrumental disutility high. For the Group-level Targeting PET (Scenario D), the degree of tracking is low because although the consumer’s activity is tracked, the consumer’s data do not leave the machine. In this case, the degree of targeting is at a medium level because the consumer is profiled and receives ads targeted at a group-level. Its intrinsic disutility is low and its instrumental disutility medium. Note that Scenarios E and D are privacy-enhancing technologies (PETs) proposed under Google’s Privacy Sandbox initiative.</p>
+<p>For contextual targeting (Scenario C), the degrees of tracking and targeting are both low, as the focal website only determines the individual-level presence of the user on the website. The consumer is not tracked at the individual-level on the focal website they are visiting and on other websites (i.e., no past behavioral browsing data is used for profiling and targeting the user, and the only data used for targeting is the fact that the consumer is present on the website); however, more advanced forms of contextual targeting may still trigger privacy concerns (Bleier 2021). When there is no tracking and no ads are shown to consumers (Scenario A), or untargeted ads are shown to consumers and they are not tracked (Scenario B), the degrees of tracking and targeting are both zero. The intrinsic and instrumental disutilities are therefore low for Scenario C and zero for Scenarios A and B.</p>
+<p>Table 1:</p>
+<p>Advertising Practices and the Components of Privacy Preferences They Engage</p>
+<div class="table-scroll"><table style="width:97%;">
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 28%" />
+<col style="width: 32%" />
+<col style="width: 26%" />
+</colgroup>
+<tbody>
+<tr>
+<td><p><strong>Scenario</strong></p></td>
+<td><p><strong>Online Advertising Practice</strong></p></td>
+<td><p><strong>Degree of Tracking<br />
+(Intrinsic Disutility)</strong></p></td>
+<td><p><strong>Degree of Targeting (Instrumental Disutility)</strong></p></td>
+</tr>
+<tr>
+<td><p>A</p></td>
+<td><p>No Ads, No Tracking</p></td>
+<td><p>No tracking (Zero)</p></td>
+<td><p>No targeting (Zero)</p></td>
+</tr>
+<tr>
+<td><p>B</p></td>
+<td><p>Untargeted Ads</p></td>
+<td><p>No tracking (Zero)</p></td>
+<td><p>No targeting (Zero)</p></td>
+</tr>
+<tr>
+<td><p>C</p></td>
+<td><p>Contextual Targeting</p></td>
+<td><p>Individual-level determination of user presence on focal website but no past data used for profiling (Low)</p></td>
+<td><p>Individual-level targeting based on context (Low)</p></td>
+</tr>
+<tr>
+<td><p>D</p></td>
+<td><p>Group-level Targeting PET<br />
+(e.g., Google’s discontinued “Topics”)</p></td>
+<td><p>Individual-level tracking</p>
+<p>but data stay on the user’s machine (Low)</p></td>
+<td><p>Group-level targeting based on behavior (Medium)</p></td>
+</tr>
+<tr>
+<td><p>E</p></td>
+<td><p>Individual-level Targeting PET (e.g., Google’s discontinued “Protected Audience”)</p></td>
+<td><p>Individual-level tracking</p>
+<p>but data stay on the user’s machine (Low)</p></td>
+<td><p>Individual-level targeting based on behavior (High)</p></td>
+</tr>
+<tr>
+<td><p>F</p></td>
+<td><p>Behavioral Targeting</p></td>
+<td><p>Individual-level tracking and data leave machine (High)</p></td>
+<td><p>Individual-level targeting based on behavior (High)</p></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><em>Notes:</em> Dual-privacy theory relates the degree of tracking to the intrinsic component of privacy preferences and the degree of targeting to the instrumental component (Section 2.2). Scenario C was fielded in two wordings, C1 and C2 (Section 3). Mean PPV for each scenario is reported in Section 4.1. The two PETs (D and E) collect browsing data across websites but keep them on the device; Table 1 therefore codes their degree of tracking as low, like that of Contextual Targeting.</p>
+</blockquote>
+<p>Because PPV reflects both the intrinsic and the instrumental disutility, we expect consumers to have the highest PPV for Behavioral Targeting, followed by Individual-level Targeting PET, Group-level Targeting PET, Contextual Targeting, Untargeted Ads, and No Ads, in that order. The theory separates Untargeted Ads from No Ads only weakly: untargeted ads use no data about the consumer, so it predicts at most a small difference between the two.</p>
+<p>In two of our studies, respondents also explained their PPV rating in writing. These explanations show the terms in which consumers describe a privacy violation, and we code each of them for five constructs defined in prior research. Perceived surveillance is the sense of being watched, monitored, tracked, or profiled (Solove 2006; Xu et al. 2012). Loss of control is having no say over how one’s data are collected, used, or shared (Malhotra, Kim, and Agarwal 2004; Bélanger and Crossler 2011; Hu, Momot, and Wang 2022). Moral judgment is calling the practice wrong or unfair (Culnan and Armstrong 1999; Martin 2016). Affective discomfort is a negative feeling such as unease, anxiety, or creepiness (Dinev, McConnell, and Smith 2015; Puntoni et al. 2021). Anticipated harm is what the data could later be used to do to the consumer, such as fraud, higher prices, or discrimination (Dinev and Hart 2006; Lin 2022).</p>
+<h3><span class="header-section-number">2.3</span> Related Literature and Our Contribution</h3>
+<p>Our paper relates to four strands of research: to dual-privacy theory and the wider economics of privacy, to operations management, to information systems research on privacy concerns, and to marketing research on personalization and privacy.</p>
+<p>Becker (1980) first proposed that privacy preferences have two components, Posner (1981) developed the instrumental view, and Farrell (2012) put the two side by side. Lin (2022) formalizes both components and, with an incentive-compatible experiment and a structural model, values each in dollars for a consumer’s decision to share data with a firm; the study does not examine how consumers perceive different advertising practices. Choi, Jerath, and Sarvary (2023) apply the two components to consumers’ privacy choices and targeted advertising along the purchase journey. We apply the theory to how consumers perceive advertising practices, relate the degree of tracking to the intrinsic component and the degree of targeting to the instrumental component, and vary both by design across six practices.</p>
+<p>The wider economics of privacy (Acquisti, Taylor, and Wagman 2016) shows that privacy has a value that can be elicited, and that stated valuations depend on framing and elicitation (Acquisti, John, and Loewenstein 2013), can be inconsistent even when incentives are aligned (Tomaino, Wertenbroch, and Walters 2023), and differ across countries, types of data, and services (Prince and Wallsten 2022). Whether consumers think they have consented to a practice depends little on the language of the privacy policy (Strahilevitz and Kugler 2016). Taylor (2004) models the market for customer information, Goldfarb and Tucker (2011b) show that restrictions on tracking lower the effectiveness of ads, Johnson, Shriver, and Du (2020) show that few consumers opt out of tracking when opting out takes effort, and Miklós-Thal et al. (2024) show that inferences that firms draw from data raise privacy concerns of their own. Regulators address the same practices: the California Consumer Privacy Act, the General Data Protection Regulation of the European Union (European Union 2016), and China’s Personal Information Protection Law restrict how personal data may be collected and used, and the US government has requested information on privacy-enhancing technologies (Federal Register 2022). Cheyre (personal communication, as cited in Acquisti 2024, p. 60) notes that Google’s Topics “may not change how targeting ultimately operates in the online advertising ecosystem.”</p>
+<p>We measure the perceived violation itself, not a willingness to pay, for each practice. Our outcome is a stated perception, and field studies give mixed evidence on whether consumers see larger costs or benefits in the use of their data: some find that targeted display ads raise purchase intent (Goldfarb and Tucker 2011a) or website visits (Hoban and Bucklin 2015), while studies of Apple’s App Tracking Transparency study a setting in which most consumers chose not to be tracked when asked (Kesler 2022; Kollnig et al. 2022; Cheyre et al. 2023; Kraft et al. 2023; Pan Fang 2024; Aridor et al. 2026).</p>
+<p>Quality is a central performance dimension in operations management (Dow, Samson, and Ford 1999; Schroeder, Linderman, and Zhang 2005). Research on quality distinguishes the quality a process actually delivers from the quality customers perceive (Garvin 1987) and shows that the two can differ (Mitra and Golder 2006). Massimino, Gray, and Lan (2018) argue that keeping customer data confidential is a performance dimension of digital operations, alongside cost, quality, and delivery. We apply this view to privacy: a PET may improve privacy as delivered, for example by keeping the data on the device, and PPV measures privacy as perceived. Research on operational transparency shows that what customers learn about a firm’s operations shapes their perceptions and purchases (Buell and Kalkanci 2021). Operations models treat privacy as a choice the firm makes, such as how much customer data to collect or how much control to give customers, and take consumers’ privacy concerns as given (Hu, Momot, and Wang 2022; Valletti and Wu 2020; Jakhu and Roy Chowdhury 2025; Fu et al. 2026). Shen et al. (2021) model revenue management for targeted display advertising, the system in which the practices we study operate, and Rong et al. (2022) show in an online experiment on an e-commerce platform that privacy concerns, together with trust, link the disclosure of social information to conversion and sales. Our six advertising practices correspond to different tracking and targeting choices. Because respondents are randomly assigned to advertising practices, our experiment measures how consumers perceive combinations of tracking and targeting choices. The operations management models mentioned above take consumers’ privacy proclivities as given.</p>
+<p>Information systems research measures concern for information privacy with multi-item scales, such as CFIP (Smith, Milberg, and Burke 1996), IUIPC (Malhotra, Kim, and Agarwal 2004), and MUIPC (Xu et al. 2012), whose dimensions include collection, secondary use, control, and perceived surveillance. Privacy is often defined as the desire to control data about oneself (Bélanger and Crossler 2011); the privacy calculus weighs risks against benefits (Dinev and Hart 2006); and affect (Dinev, McConnell, and Smith 2015) and judgments of fairness (Culnan and Armstrong 1999; Martin 2016) matter alongside the calculus. This research mostly measures concern as a trait of the person or as the response to a single service. We take the advertising practice as the object of interest, vary it by design, and use the constructs of this literature to code respondents’ explanations of their PPV rating.</p>
+<p>Marketing research on personalization and privacy shows that the use of data in ads triggers privacy responses, although stated privacy concerns often fail to predict actual disclosure (Spiekermann, Grossklags, and Berendt 2001). Goldfarb and Tucker (2011a) show that ads that are both matched to the website’s content and obtrusive backfire as they raise purchase intent less than ads that are only one of the two; Tucker (2014) shows that giving users more perceived control nearly doubles clicks on personalized ads; Martin, Borah, and Palmatier (2017) show that mere access to personal data inflates feelings of violation; and Kim, Barasz, and John (2019) show that consumers see an ad as violating norms when it uses information obtained outside the website or inferred about them. Puntoni et al. (2021) describe how data capture can make consumers feel exploited rather than served, Bleier (2021) examines contextual advertising as a privacy-preserving alternative to behavioral advertising, and the PRICAL index of Beke et al. (2022) rests on tradeoffs between benefits and risks, which are instrumental tradeoffs in our terms. These studies vary the ad or how it is presented. We keep the ad the same and vary the degrees of tracking and targeting behind it, from no tracking to behavioral targeting, including two on-device PETs that did not exist when most of these studies were conducted, and we measure the perceived violation rather than ad effectiveness.</p>
+<p>Table 2 summarizes what each strand establishes and what our paper adds; it lists dual-privacy theory and the wider economics of privacy in separate rows.</p>
+<p>Table 2:</p>
+<p>Related Literature and Our Contribution</p>
+<div class="table-scroll"><table style="width:96%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 23%" />
+<col style="width: 25%" />
+<col style="width: 29%" />
+</colgroup>
+<tbody>
+<tr>
+<td><p><strong>Theme</strong></p></td>
+<td><p><strong>Representative papers</strong></p></td>
+<td><p><strong>What they establish</strong></p></td>
+<td><p><strong>What this paper adds</strong></p></td>
+</tr>
+<tr>
+<td><p>Dual-privacy theory (intrinsic and instrumental preferences)</p></td>
+<td><p>Becker 1980; Posner 1981; Farrell 2012; Jin and Stivers 2017; Lin 2022; Choi, Jerath, and Sarvary 2023</p></td>
+<td><p>Privacy preferences have two components: an intrinsic taste for privacy and an instrumental concern about how the firm will use the data</p></td>
+<td><p>Applies dual-privacy theory to how consumers perceive advertising practices: tracking relates to the intrinsic component and targeting to the instrumental component; both are varied by design across six practices.</p></td>
+</tr>
+<tr>
+<td><p>Economics of privacy</p></td>
+<td><p>Taylor 2004; Goldfarb and Tucker 2011b; Acquisti, John, and Loewenstein 2013; Acquisti, Taylor, and Wagman 2016; Johnson, Shriver, and Du 2020; Prince and Wallsten 2022; Acquisti 2024; Miklós-Thal et al. 2024</p></td>
+<td><p>Privacy has a value that can be elicited, but stated valuations depend on framing and elicitation; tracking restrictions lower ad effectiveness; few consumers opt out of tracking; inferences from data are a concern in themselves.</p></td>
+<td><p>Measures the perceived violation itself, not a willingness to pay, for each advertising practice; varies the two components by experimental design rather than through the respondent’s own sharing choice.</p></td>
+</tr>
+<tr>
+<td><p>Operations management</p></td>
+<td><p>Garvin 1987; Dow, Samson, and Ford 1999; Mitra and Golder 2006; Massimino, Gray, and Lan 2018; Shen et al. 2021; Buell and Kalkanci 2021; Hu, Momot, and Wang 2022; Rong et al. 2022; Jakhu and Roy Chowdhury 2025</p></td>
+<td><p>Firms choose the privacy features of a service or platform, and the models take consumers’ privacy preferences as given; keeping customer data confidential is a performance dimension of digital operations; quality management separates delivered from perceived quality; transparency about a firm’s operations changes what customers buy.</p></td>
+<td><p>Measures the consumer perceptions these models take as given.</p></td>
+</tr>
+<tr>
+<td><p>Information systems: privacy concern as a construct</p></td>
+<td><p>Smith, Milberg, and Burke 1996; Malhotra, Kim, and Agarwal 2004; Dinev and Hart 2006; Bélanger and Crossler 2011; Xu et al. 2012; Dinev, McConnell, and Smith 2015; Martin 2016</p></td>
+<td><p>Privacy concern has several dimensions (collection, secondary use, control, perceived surveillance); the privacy calculus weighs risk against benefit; affect and fairness judgments matter alongside it.</p></td>
+<td><p>Codes respondents’ explanations for five constructs defined in this literature (perceived surveillance, loss of control, moral judgment, affective discomfort, anticipated harm) and relates them to the two components of dual-privacy theory.</p></td>
+</tr>
+<tr>
+<td><p>Marketing: personalization and privacy</p></td>
+<td><p>Spiekermann, Grossklags, and Berendt 2001; Goldfarb and Tucker 2011a; Tucker 2014; Martin, Borah, and Palmatier 2017; Kim, Barasz, and John 2019; Puntoni et al. 2021; Beke et al. 2022</p></td>
+<td><p>Data use in ads triggers privacy responses: targeting combined with obtrusive ads backfires; perceived control nearly doubles clicks on personalized ads; mere access to personal data inflates feelings of violation; using information obtained outside the website, or inferred about the person, is seen as violating norms.</p></td>
+<td><p>Holds the ad constant and varies the degrees of tracking and targeting behind it, from no tracking to behavioral targeting, including two on-device PETs; measures the perception, not ad effectiveness.</p></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="experimental-design"><span class="header-section-number">3</span> Experimental Design</h2>
+<p>We ran four online studies with the same design on the platform Prolific: an original study in the United States on February 3, 2023 (N = 1,751), two replication studies in the United States on February 23, 2023 (N = 1,725) and September 25, 2023 (N = 1,717), and a third replication study in the European Union on November 21, 2023 (N = 1,745). In each study, respondents read a short description of one of the advertising practices of Table 1 and rated how strongly they perceived their privacy to be violated. Each practice corresponds to three choices a firm makes about the consumer’s data: whether it collects browsing data from other websites, whether the data leave the consumer’s device, and how it targets the ads; the first two choices describe tracking, and the third describes targeting. No Ads, No Tracking (A) and Untargeted Ads (B) collect no data; Contextual Targeting (C) collects no browsing data from other websites and targets the ads to the content of the website being visited; the two PETs collect browsing data but keep it on the device and target the ads to an interest group (D) or to an individual profile (E); and Behavioral Targeting (F) collects browsing data, lets it leave the device, and targets the ads to an individual profile. Some practices therefore differ in only one of these choices: D and E only in how the ads are targeted, and E and F only in whether the data leave the device. We measure how respondents perceive the described practices, not how they behave under these practices. Below, we describe the original study; the replication studies follow the same procedure (Web Appendix A).</p>
+<h3 id="participants"><span class="header-section-number">3.1</span> Participants</h3>
+<p>We collected the data for our study through an online experiment on the platform Prolific on February 3, 2023. The study uses a survey to solicit consumers’ PPV under eight experimental conditions representing various online advertising regimes. We prespecified when data collection would end (i.e., the decision to stop collecting data was independent of the results; we did not analyze the data until after data collection for the given study had been completed). Following the advice to use large samples (Simmons 2014)<a href="http://www.datacolada.org/18)">,</a> we sought to obtain a minimum of 250 participants per treatment group. Slight deviations from the target and actual numbers are caused by idiosyncratic differences in how survey “completes” are registered in Prolific vs. the survey software we used to collect the data. We report the results using all completed survey observations and remove incomplete observations.</p>
+<h3 id="stimuli"><span class="header-section-number">3.2</span> Stimuli</h3>
+<p>We asked participants to read a short description of how online advertising could work in the future. We summarize the descriptions of the eight experimental conditions in Web Appendix A.1. Conditions A, B, D, E, and F correspond to Scenarios A, B, D, E, and F in Table 1. Conditions C1 and C2 correspond to Scenario C in Table 1 and are two variations of this scenario. The two wordings differ only slightly; we combine them as Condition C when we compare practices, and Web Appendix A.10 compares them.</p>
+<h3 id="experimental-procedure"><span class="header-section-number">3.3</span> Experimental procedure</h3>
+<p>We randomly assigned respondents to eight groups in a between-subjects design: Conditions A, B, C1, C2, D, E, and F, and an eighth condition, Tracking but No Ads (G), which lies outside our theory and is reported in Web Appendix A.10. All analyses use Conditions A to F, with C1 and C2 combined as Contextual Targeting (N = 1,751 in the original study and N = 6,938 in the four studies). Each respondent was randomly assigned to one treatment group. After reading a description of how online advertising could work in the future in that scenario, participants completed a survey. The survey included a measure of PPV, demographics, and other measures. To indicate their PPV, participants were asked to respond to the statement: “Based on the scenario described above, do you perceive your privacy to be violated?” on a scale of 1 (not at all) to 7 (very much so). This single-item measure follows Kahneman, Knetsch, and Thaler (1986), who measure perceived fairness with a single stated item, an approach also used in recent work on consumer perceptions (Friedman and Toubia 2022). It is also close to one of the control items of the IUIPC scale: “I believe that online privacy is invaded when control is lost or unwillingly reduced as a result of a marketing transaction” (Malhotra, Kim, and Agarwal 2004). In the second and third replication studies, respondents were then asked to explain their PPV rating in writing; we analyze the textual responses by deconstructing each into multiple theoretical constructs.</p>
+<h3 id="face-validity-and-attention-check"><span class="header-section-number">3.4</span> Face Validity and Attention Check</h3>
+<p>As a check of face validity, PPV is positively correlated with how often respondents delete their browser cookies (from 1 = never to 9 = daily) in the three US studies (N = 5,193): the correlation is larger in the conditions with targeted ads (C to F, <em>r</em> = 0.09 to 0.14) than in the conditions without them (A and B, <em>r</em> = 0.07 and 0.03; Web Appendix A.9).</p>
+<p>As an attention check (see Web Appendix A.9 for details), we compute the median response time for each experimental group. We exclude any observations whose response times were more than one-third faster than their group’s median. We then compare this constrained sample to our complete sample and find no differences between the two samples. We conclude that our results are robust to excluding these fast responses (constrained sample N = 1,483). Moreover, response times do not differ statistically across experimental groups, either in the constrained or complete sample.</p>
+<h3 id="replication-studies"><span class="header-section-number">3.5</span> Replication Studies</h3>
+<p>To examine whether PPV is stable over time, we replicated the original study twice with new U.S. samples. We conducted the first replication study on February 23, 2023 (20 days after the original study) and the second replication study on September 25, 2023 (almost eight months after the original study and after Google announced the general availability of the Privacy Sandbox for the web on September 7, 2023 to consumers; Google 2023). Google retired most Privacy Sandbox technologies in October 2025 (Google 2025b). The two replication studies give the same order of the practices as the original study. We report the detailed results of our original U.S. study below and the results of our two U.S. replication studies in Web Appendix A.2. and A.3. In addition, we report the pooled results of all three U.S. studies in Web Appendix A.4. Finally, we conducted a third replication study on November 21, 2023, using a European Union sample recruited in the 27 member states, with respondents from 19 of them. We report the results in Web Appendix A.5; Section 4.2 compares the EU and US results. Figure A1 provides an overview of the timing of our four studies and the varying salience of information on the Google Privacy Sandbox as measured by Google Trends data for the keyword “Privacy Sandbox” in 2023. Mean PPV does not differ significantly across the three US studies for any practice (one-way analysis of variance per practice, all <em>p</em> ≥ .16; N = 5,193). Information search on the Google Privacy Sandbox increased during 2023, but because each study uses a new sample, these comparisons cannot separate consumer learning from differences between samples.</p>
+<h2 id="results"><span class="header-section-number">4</span> Results</h2>
+<h3><span class="header-section-number">4.1</span> Main Results and the Predictions of the Theory</h3>
+<p>Table 3 reports PPV for each practice in the original study (N = 1,751), and Figure 1 shows the distribution of the responses. Mean PPV increases from No Ads, No Tracking (A) to Behavioral Targeting (F) in the order of Table 1: 1.86 for A, 2.10 for B, 2.72 for C (the two wordings combined; n = 481), 4.47 for D, 4.56 for E, and 5.22 for F. No Ads, No Tracking and Untargeted Ads, the two practices without tracking, have the lowest PPV; the theory predicts at most a small difference between them; in the original study they do not differ significantly (difference 0.23 points, 95% CI −0.05 to 0.51), and in the replication studies the step is 0.12 to 0.52 points (Web Appendix A.10). The largest step is from Contextual Targeting to the Group-level Targeting PET (1.74 points), where the firm starts to collect browsing data from other websites and to base the ads on it. Each of the three replication studies shows the same order (Web Appendix A). An eighth condition, Tracking but No Ads (G), lies outside our theory; Web Appendix A.10 reports it.</p>
+<p>Two comparisons isolate a single choice across advertising practices. Behavioral Targeting (F) differs from the Individual-level Targeting PET (E) only in whether the data leave the consumer’s device; this raises PPV by 0.66 points (95% CI 0.36 to 0.96). The Individual-level Targeting PET (E) differs from the Group-level Targeting PET (D) only in whether the ads are based on an individual profile or on an interest group; this step is 0.10 points and not significant (95% CI −0.20 to 0.39). In the three replication studies, the step from E to F is between 0.66 and 0.86 points, and the step from D to E between 0.15 and 0.36 points (Web Appendix A). Across all four studies, the step from D to E is 0.21 points (95% CI 0.06 to 0.36; n = 2,025), smaller than the step from No Ads, No Tracking to Untargeted Ads (0.30 points, 95% CI 0.17 to 0.44; n = 1,964). Keeping the data on the device thus lowers PPV, but both PETs remain much closer to Behavioral Targeting (5.22) than to Contextual Targeting (2.72).</p>
+<p>Table 3:</p>
+<p>PPV per Experimental Group (N = 1,751)</p>
+<div class="table-scroll"><table style="width:98%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 47%" />
+<col style="width: 5%" />
+<col style="width: 8%" />
+<col style="width: 7%" />
+<col style="width: 14%" />
+</colgroup>
+<tbody>
+<tr>
+<td><p><strong>Experimental Group</strong></p></td>
+<td><p><strong>Experimental Group Description</strong></p></td>
+<td style="text-align: center;"><p><strong>N</strong></p></td>
+<td style="text-align: center;"><p><strong>Mean</strong></p></td>
+<td style="text-align: center;"><p><strong>SE</strong></p></td>
+<td style="text-align: center;"><p><strong>CI</strong></p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>A</p></td>
+<td><p>No Ads, No Tracking</p></td>
+<td style="text-align: center;"><p>265</p></td>
+<td style="text-align: center;"><p>1.864</p></td>
+<td style="text-align: center;"><p>0.096</p></td>
+<td style="text-align: center;"><p>[1.676, 2.053]</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>B</p></td>
+<td><p>Untargeted Ads</p></td>
+<td style="text-align: center;"><p>239</p></td>
+<td style="text-align: center;"><p>2.096</p></td>
+<td style="text-align: center;"><p>0.105</p></td>
+<td style="text-align: center;"><p>[1.889, 2.303]</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>C1</p></td>
+<td><p>Contextual Targeting A</p></td>
+<td style="text-align: center;"><p>235</p></td>
+<td style="text-align: center;"><p>2.698</p></td>
+<td style="text-align: center;"><p>0.116</p></td>
+<td style="text-align: center;"><p>[2.470, 2.926]</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>C2</p></td>
+<td><p>Contextual Targeting B</p></td>
+<td style="text-align: center;"><p>246</p></td>
+<td style="text-align: center;"><p>2.748</p></td>
+<td style="text-align: center;"><p>0.111</p></td>
+<td style="text-align: center;"><p>[2.530, 2.966]</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>D</p></td>
+<td><p>Group-level Targeting PET</p></td>
+<td style="text-align: center;"><p>275</p></td>
+<td style="text-align: center;"><p>4.465</p></td>
+<td style="text-align: center;"><p>0.105</p></td>
+<td style="text-align: center;"><p>[4.258, 4.673]</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>E</p></td>
+<td><p>Individual-level Targeting PET</p></td>
+<td style="text-align: center;"><p>247</p></td>
+<td style="text-align: center;"><p>4.563</p></td>
+<td style="text-align: center;"><p>0.109</p></td>
+<td style="text-align: center;"><p>[4.349, 4.777]</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>F</p></td>
+<td><p>Behavioral Targeting</p></td>
+<td style="text-align: center;"><p>244</p></td>
+<td style="text-align: center;"><p>5.221</p></td>
+<td style="text-align: center;"><p>0.107</p></td>
+<td style="text-align: center;"><p>[5.011, 5.432]</p></td>
+</tr>
+</tbody>
+</table></div>
+<p>Figure 1:</p>
+<p>PPV per Experimental Group (N = 1,751) <img loading="lazy" src="fig/media/image1.png" alt="" /></p>
+<p>Some consumers may not have strong privacy preferences before the survey and instead construct them in response to the context it provides (Dubé et al. 2025). We therefore tested whether more information about a PET changes PPV. In a follow-up experiment on July 31, 2024 (N = 501; Web Appendix A.7), respondents saw the Group-level Targeting PET either with the standard description (N = 253) or with a more detailed description of its privacy protections (N = 248). The detailed description lowered PPV by 0.57 points (from 4.16 to 3.59; 95% CI 0.25 to 0.90), but the PET was still rated above Contextual Targeting in the original study (2.72). What firms tell consumers about a PET thus changes how they perceive it.</p>
+<p>Figure 2:</p>
+<p>PPV per Experimental Group (N = 1,751)</p>
+<p><img loading="lazy" src="fig/media/image2.png" /></p>
+<p>In Figure 2, we use the characterization of the different practices on the dimensions Degree of Tracking (<em>y</em>-axis) and Degree of Targeting (<em>x</em>-axis), and plot the results presented in Table 3 for the different conditions (for Conditions C1 and C2, we use the average PPV and plot it under Contextual Targeting). The figure shows that as the degree of tracking, degree of targeting, or both increase for a particular practice (as per Table 1), the PPV for that practice weakly increases. This is consistent with our premise that the degrees of tracking and targeting are useful dimensions for conceptualizing and understanding different privacy-relevant practices related to tracking and targeting in online advertising, including new proposals such as under the Google Privacy Sandbox. In a second follow-up experiment on July 31, 2024 (N = 1,499; Web Appendix A.8), respondents compared pairs of practices, and their choices confirm the order of the practices.</p>
+<p>To further understand the relationship between the degrees of tracking and targeting and PPV, we run a descriptive regression using the pooled data from all three U.S. studies (with 5,193 responses) and report the results in Table 4. We use dummy-coding to include each expected level of degree of tracking (zero, low, high) and degree of targeting (zero, low, medium, high) per experimental group (see Table 1 for details) in the regression.</p>
+<p><em>PPV<sub>i</sub></em> = <em>α</em> + <em>β</em><sub>1</sub> TrackLow<em><sub>i</sub></em> + <em>β</em><sub>2</sub> TrackHigh<em><sub>i</sub></em> + <em>γ</em><sub>1</sub> TargMed<em><sub>i</sub></em> + <em>γ</em><sub>2</sub> TargHigh<em><sub>i</sub></em> + <em>ε<sub>i</sub> (1)</em></p>
+<p>where PPV<sub>i</sub> is respondent i’s perceived privacy violation (1–7); TrackLow<sub>i</sub> and TrackHigh<sub>i</sub> indicate low tracking (C, D, E) and high tracking (F); TargMed<sub>i</sub> and TargHigh<sub>i</sub> indicate medium targeting (D) and high targeting (E, F). The reference levels are zero tracking (A, B) and zero or low targeting (A, B, C).</p>
+<p>As per Table 4, we find levels of degree of tracking (low: β<sub>1</sub> = 0.684, high: β<sub>2</sub> = 1.393) as well as levels of degree of targeting (medium: γ<sub>1</sub> = 1.722, high: γ<sub>2</sub> = 1.917) to be positively and highly statistically significantly (all <span class="math inline">\(p\)</span> &lt; .001) correlated with the consumers’ PPV values. For higher (lower) levels of degrees of tracking and targeting, we find a stronger (weaker) positive relationship with PPV. These findings are in line with our arguments in Table 1. The Adjusted <span class="math inline">\(R^{2}\)</span> of the regression is 0.357.</p>
+<p>Table 4:</p>
+<p>Pooled Regression Results of Original Study and Two Replication Studies<br />
+for the Relationship of Degrees of Tracking and Targeting and PPV (N = 5,193)</p>
+<div class="table-scroll"><table style="width:76%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 10%" />
+<col style="width: 33%" />
+<col style="width: 17%" />
+</colgroup>
+<tbody>
+<tr>
+<td colspan="2" style="text-align: center;"><p><strong>Independent<br />
+Variables</strong></p></td>
+<td style="text-align: center;"><p><strong>Dependent Variable:</strong></p>
+<p><strong>Perceived Privacy Violation (PPV)</strong></p></td>
+<td style="text-align: center;"><p><span class="math inline">\(p\)</span><strong>-value</strong></p></td>
+</tr>
+<tr>
+<td rowspan="3" style="text-align: center;"><p>Degree of Tracking</p></td>
+<td style="text-align: center;">Zero</td>
+<td style="text-align: center;"><p>0.000</p></td>
+<td style="text-align: center;"><p>—</p></td>
+</tr>
+<tr>
+<td style="text-align: center;">Low</td>
+<td style="text-align: center;"><p>0.684</p>
+<p>(0.063)</p></td>
+<td style="text-align: center;"><p>&lt; .001</p></td>
+</tr>
+<tr>
+<td style="text-align: center;">High</td>
+<td style="text-align: center;"><p>1.393</p>
+<p>(0.107)</p></td>
+<td style="text-align: center;"><p>&lt; .001</p></td>
+</tr>
+<tr>
+<td rowspan="3" style="text-align: center;">Degree of Targeting</td>
+<td style="text-align: center;">Low</td>
+<td style="text-align: center;"><p>0.000</p></td>
+<td style="text-align: center;"><p>—</p></td>
+</tr>
+<tr>
+<td style="text-align: center;">Medium</td>
+<td style="text-align: center;"><p>1.722</p>
+<p>(0.075)</p></td>
+<td style="text-align: center;"><p>&lt; .001</p></td>
+</tr>
+<tr>
+<td style="text-align: center;">High</td>
+<td style="text-align: center;"><p>1.917</p>
+<p>(0.076)</p></td>
+<td style="text-align: center;"><p>&lt; .001</p></td>
+</tr>
+<tr>
+<td style="text-align: center;"><p>Intercept</p></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><p>1.967</p>
+<p>(0.044)</p></td>
+<td style="text-align: center;"><p>&lt; .001</p></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: center;"><p><em>Notes:</em> Standard errors in parentheses. Zero is the baseline level of tracking and low the baseline level of targeting; zero targeting coincides with zero tracking and is not estimated separately.</p></td>
+</tr>
+</tbody>
+</table></div>
+<h3><span class="header-section-number">4.2</span> Differences across Time, Region, and Consumers</h3>
+<p>Privacy perceptions are often heterogeneous across people (Lin 2022), and Europeans are generally considered to be more privacy-sensitive than Americans. We use all four studies (N = 6,938) to investigate two questions related to such heterogeneity. First, do some groups of consumers perceive all practices as more violating? To answer it, we add the characteristics of the respondents to equation (1) as main effects, together with fixed effects for the four studies. Second, does the response to tracking and targeting differ across time, region, and groups of consumers? To answer it, we compare the two practices that differ most from each other, No Ads, No Tracking (A) and Behavioral Targeting (F). For each characteristic, we estimate, using the responses to these two practices (N = 2,050),</p>
+<p><em>PPV<sub>i</sub> = α + λ</em> BT<em><sub>i</sub> + δ</em> G<em><sub>i</sub> + θ</em> (G<em><sub>i</sub></em> × BT<em><sub>i</sub></em>) <em>+ μ<sub>s</sub> + ε<sub>i</sub></em> <em>(2)</em></p>
+<p>where BT<sub>i</sub> equals 1 for Behavioral Targeting and 0 for No Ads, No Tracking, G<sub>i</sub> is the characteristic (an indicator for a group of respondents, or a standardized scale), and μ<sub>s</sub> are fixed effects for the four studies. λ is the increase in PPV from A to F in the reference group (3.49 points, SE 0.07, when no characteristic is included), δ is the difference between the groups under A, and θ is the difference between the groups in the increase from A to F. We test whether θ differs from zero. Because we examine 21 characteristics, we also report p values corrected for multiple testing (q). Table 5 reports the results for the 14 characteristics with two groups or measured on a scale. Web Appendix C reports the seven characteristics with several categories and, as equation (C1), the full regression that uses all practices and interacts each characteristic with the four tracking and targeting variables of equation (1); it leads to the same conclusions.</p>
+<p>The response to tracking and targeting does not differ significantly between EU and US respondents. The increase from A to F is 0.28 points larger in the EU (95% CI −0.01 to 0.57; p = .062; US 1.86 to 5.28, EU 1.71 to 5.40), and in the full regression the interactions with the EU indicator are not jointly significant (p = .738; N = 6,938). In both regions, mean PPV rises from No Ads, No Tracking to Behavioral Targeting in the same order, and the US and EU means differ by less than 0.16 points for every practice (US N = 5,193; EU N = 1,745). Because the EU sample comes from a single study, conducted in November 2023, this comparison cannot separate region from the time of the study. The increase from A to F does not differ significantly across the three US studies, conducted in February and September 2023 (p = .267; N = 1,505), or, after the correction, across the seven largest EU countries and the other twelve countries combined (p = .034; q = .117; N = 533).</p>
+<p>We expected consumers who protect their privacy to react more strongly. Their increase from A to F is somewhat larger: by 0.42 points for respondents who use an ad blocker (p = .005; q = .052), and by 0.14 to 0.24 points for respondents who use anti-tracking software, delete their browser cookies at least once a week, or take the survey in a privacy-oriented browser (e.g., Firefox or Brave). None of these differences is significant after the correction. Respondents who report all three privacy behaviors (ad blocker, anti-tracking software, and weekly cookie deletion) do not differ significantly from those who report none (0.39 points; 95% CI −0.19 to 0.97; N = 709). Apple users, who might be considered more privacy-minded, do not differ from other respondents (−0.05 points; p = .778).</p>
+<p>Women react more strongly than men. Their increase from A to F is 0.42 points larger (95% CI 0.15 to 0.70; p = .002; N = 2,019), and this is the only difference that remains significant after the correction (q = .048); the full regression gives the same result (p = .002 for the four interactions jointly; q = .036; N = 6,829). This finding is in line with Goldfarb and Tucker (2012), who find that women are more likely than men to withhold personal information in online surveys. Age, education, income, time spent online, experience with Prolific surveys, and the device used for the survey make no significant difference after the correction. The main-effects regression (N = 5,946; Web Appendix C) shows which groups perceive more violation for all practices: respondents who delete their cookies weekly (0.31 points), use anti-tracking software (0.26) or an ad blocker (0.10), and women (0.10) report higher PPV, and respondents who spend more time online or have completed more Prolific studies report slightly lower PPV (−0.07 per standard deviation each); the coefficients of tracking and targeting remain almost unchanged. About 31% of the responses to Behavioral Targeting are at the top of the scale, which could mask differences; in the full regression without Behavioral Targeting (N = 5,900), no difference is significant after the correction. In short, some groups of consumers perceive all practices as somewhat more violating, but, except by gender, we find no significant differences in the response to tracking and targeting across regions, time, and groups of consumers.</p>
+<p>Table 5:</p>
+<p>Differences between Groups of Respondents in the Increase in PPV<br />
+from No Ads, No Tracking (A) to Behavioral Targeting (F)</p>
+<div class="table-scroll"><table style="width:97%;">
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 9%" />
+<col style="width: 23%" />
+<col style="width: 16%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+</colgroup>
+<tbody>
+<tr>
+<td><strong>Characteristic</strong></td>
+<td style="text-align: center;"><strong>N</strong></td>
+<td style="text-align: center;"><strong>Difference in the increase from A to F, θ (SE)</strong></td>
+<td style="text-align: center;"><strong>95% CI</strong></td>
+<td style="text-align: center;"><strong>p</strong></td>
+<td style="text-align: center;"><strong>q</strong></td>
+</tr>
+<tr>
+<td>EU vs US</td>
+<td style="text-align: center;">2,050</td>
+<td style="text-align: center;">0.28 (0.15)</td>
+<td style="text-align: center;">−0.01 to 0.57</td>
+<td style="text-align: center;">0.062</td>
+<td style="text-align: center;">0.162</td>
+</tr>
+<tr>
+<td>Ad blocker</td>
+<td style="text-align: center;">2,050</td>
+<td style="text-align: center;">0.42 (0.15)</td>
+<td style="text-align: center;">0.13 to 0.72</td>
+<td style="text-align: center;">0.005</td>
+<td style="text-align: center;">0.052</td>
+</tr>
+<tr>
+<td>Anti-tracking software</td>
+<td style="text-align: center;">2,050</td>
+<td style="text-align: center;">0.14 (0.16)</td>
+<td style="text-align: center;">−0.16 to 0.45</td>
+<td style="text-align: center;">0.359</td>
+<td style="text-align: center;">0.504</td>
+</tr>
+<tr>
+<td>Deletes cookies weekly</td>
+<td style="text-align: center;">2,050</td>
+<td style="text-align: center;">0.17 (0.18)</td>
+<td style="text-align: center;">−0.19 to 0.53</td>
+<td style="text-align: center;">0.360</td>
+<td style="text-align: center;">0.504</td>
+</tr>
+<tr>
+<td>Privacy-oriented browser</td>
+<td style="text-align: center;">2,050</td>
+<td style="text-align: center;">0.24 (0.16)</td>
+<td style="text-align: center;">−0.07 to 0.56</td>
+<td style="text-align: center;">0.133</td>
+<td style="text-align: center;">0.271</td>
+</tr>
+<tr>
+<td>Number of privacy behaviors (per SD)</td>
+<td style="text-align: center;">2,050</td>
+<td style="text-align: center;">0.17 (0.07)</td>
+<td style="text-align: center;">0.03 to 0.31</td>
+<td style="text-align: center;">0.017</td>
+<td style="text-align: center;">0.114</td>
+</tr>
+<tr>
+<td>Apple device</td>
+<td style="text-align: center;">2,050</td>
+<td style="text-align: center;">−0.05 (0.17)</td>
+<td style="text-align: center;">−0.37 to 0.28</td>
+<td style="text-align: center;">0.778</td>
+<td style="text-align: center;">0.860</td>
+</tr>
+<tr>
+<td>Mobile device</td>
+<td style="text-align: center;">2,050</td>
+<td style="text-align: center;">−0.38 (0.17)</td>
+<td style="text-align: center;">−0.71 to −0.04</td>
+<td style="text-align: center;">0.027</td>
+<td style="text-align: center;">0.114</td>
+</tr>
+<tr>
+<td>Women vs men</td>
+<td style="text-align: center;">2,019</td>
+<td style="text-align: center;">0.42 (0.14)</td>
+<td style="text-align: center;">0.15 to 0.70</td>
+<td style="text-align: center;">0.002</td>
+<td style="text-align: center;">0.048</td>
+</tr>
+<tr>
+<td>Age (per SD)</td>
+<td style="text-align: center;">2,050</td>
+<td style="text-align: center;">0.05 (0.07)</td>
+<td style="text-align: center;">−0.09 to 0.18</td>
+<td style="text-align: center;">0.508</td>
+<td style="text-align: center;">0.628</td>
+</tr>
+<tr>
+<td>College degree</td>
+<td style="text-align: center;">2,050</td>
+<td style="text-align: center;">−0.09 (0.14)</td>
+<td style="text-align: center;">−0.37 to 0.20</td>
+<td style="text-align: center;">0.552</td>
+<td style="text-align: center;">0.644</td>
+</tr>
+<tr>
+<td>High income</td>
+<td style="text-align: center;">1,848</td>
+<td style="text-align: center;">−0.31 (0.17)</td>
+<td style="text-align: center;">−0.64 to 0.01</td>
+<td style="text-align: center;">0.061</td>
+<td style="text-align: center;">0.162</td>
+</tr>
+<tr>
+<td>Time online (per SD)</td>
+<td style="text-align: center;">2,050</td>
+<td style="text-align: center;">−0.01 (0.07)</td>
+<td style="text-align: center;">−0.15 to 0.13</td>
+<td style="text-align: center;">0.856</td>
+<td style="text-align: center;">0.899</td>
+</tr>
+<tr>
+<td>Experience on Prolific (per SD)</td>
+<td style="text-align: center;">1,987</td>
+<td style="text-align: center;">0.10 (0.07)</td>
+<td style="text-align: center;">−0.04 to 0.24</td>
+<td style="text-align: center;">0.176</td>
+<td style="text-align: center;">0.307</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Notes:</em> Responses to Conditions A and F in all four studies. Each row reports θ from a separate regression of equation (2), with study fixed effects and robust standard errors in parentheses: the difference between the groups, or per standard deviation (SD) of a scale, in the increase in PPV from A to F (3.49 points on average). Positive values mean that the group reacts more strongly. q: p value corrected for testing 21 characteristics (Benjamini and Hochberg 1995), including seven characteristics with several categories (Web Appendix C).</p>
+<h3 id="text-analysis-of-respondents-explanations"><span class="header-section-number">4.3</span> Text Analysis of Respondents’ Explanations</h3>
+<p>In the second (US) and third (EU) replication studies, respondents explained their PPV rating in writing right after giving it, which gives 3,457 explanations for Conditions A to F. We now conduct a detailed textual analysis of these explanations.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> For the five constructs of Section 2.2, namely, perceived surveillance, loss of control, moral judgment, affective discomfort, and anticipated harm, we coded each explanation for the presence of the construct from 0 (absent) to 3 (strong or central, that is, the dominant frame of the explanation or stated emphatically). For this coding exercise, we used a large language model (Claude Fable 5.2) that received only the coding instructions and the explanations, and did not know the advertising practice, the region, or the PPV rating. These instructions define each construct as in Section 2.2 and identify the published research on which each definition is based. For each construct, they state what earns a score of 0, 1, 2, or 3 and what belongs to another construct instead (for example, a feeling about being watched counts as affective discomfort, not as perceived surveillance); they contain no example explanations. Web Appendix B.7 reproduces them in full. Two independent coding passes with this LLM give identical codes for 93% to 98% of the explanations, depending on the construct (weighted kappa 0.86 to 0.96). A model from another company (GPT-6-Astra) leads to the same conclusions (Web Appendix B).</p>
+<p>We treat the five constructs as outcomes of the experiment and regress them jointly along with PPV, as a multivariate multiple regression, on the same degrees of tracking and targeting as in Table 4 (Web Appendix B, Tables B2 and B3). For each degree of tracking (low, high) and of targeting (medium, high), a joint test across the five constructs is statistically significant (p &lt; .001). Of the 20 coefficients, 16 are statistically significant at the 5% level, and every significant coefficient is positive. Anticipated harm rises with targeting but not detectably with tracking, and the four other constructs rise with tracking, perceived surveillance and moral judgment most clearly. Targeting also raises these four constructs, perceived surveillance most of all. No construct moves against PPV, and perceived surveillance is the construct most strongly related to the PPV rating: in a regression of PPV on the five constructs, its coefficient (0.99 points per standard deviation) is more than twice that of any other construct (Web Appendix B.5).</p>
+<p>Furthermore, to see what respondents write about, we also fit a topic model (latent Dirichlet allocation; Blei, Ng, and Jordan 2003) to the 1,967 explanations of the second replication study (all eight conditions, including G). We chose two topics in advance, because dual-privacy theory distinguishes two components of privacy preferences. (Multiple statistical criteria support the choice of two topics, as discussed in Web Appendix D.) We find that one topic is about personal data being collected and leaving the device, with keywords such as “data,” “privacy,” “personal,” “device(s),” and “leave;” i.e., this topic is about tracking. We find that the other topic is about how the tracked activity is used to target ads, with keywords such as “tracked/tracking,” “ads/advertising,” “activity,” and “targeted;” i.e., this topic is about targeting. The two topics account for 54.9% and 45.1% of the words, respectively, and are clearly separated. Figure 3 presents this information pictorially. We label the first topic “Intrinsic Disutility” and the second topic “Instrumental Disutility,” because our theory links tracking to the intrinsic component and targeting to the instrumental component; the labels are our reading of the keywords. We also fit the model to the explanations of Conditions A to F in the second and third replication studies together (3,457 explanations, of which 3,362 contain words that remain after preprocessing). We again obtain two topics, one on tracking/intrinsic disutility and the other on targeting/instrumental disutility; see Web Appendix D.</p>
+<p>Figure 3:</p>
+<p>Two Topics in Respondents’ Explanations,<br />
+Labeled Intrinsic Disutility and Instrumental Disutility (1,967 Explanations)</p>
+<div class="table-scroll"><table style="width:97%;">
+<colgroup>
+<col style="width: 45%" />
+<col style="width: 51%" />
+</colgroup>
+<tbody>
+<tr>
+<td style="text-align: center;"><img loading="lazy" src="fig/media/image3.png" alt="" /></td>
+<td style="text-align: center;"><img loading="lazy" src="fig/media/image4.png" alt="" /></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><em>Notes</em>: Topic model with two topics fitted to the 1,967 explanations of the second replication study (Conditions A to G), using the words that occur at least five times (68% of all words). Left panel: the words with the highest relevance for each topic, that is, the highest probability p(word | topic). Right panel: inter-topic distance map; the size of a circle shows the topic’s share of the words. Web Appendix D reports how the number of topics was chosen and a model fitted to the second and third replication studies together.</p>
+</blockquote>
+
+<h2 id="discussion"><span class="header-section-number">5</span> Discussion</h2>
+<p>We measured how strongly consumers perceive their privacy to be violated by described advertising practices; we did not observe their choices, opt-outs, or purchases. Within this scope, the results are consistent with dual-privacy theory: in four studies in the US and the EU, PPV rises with the degree of tracking and the degree of targeting, from no ads and no tracking to behavioral targeting. Two results run against common expectations. The two PETs we study, which keep the data on the user’s device, are perceived as almost as violating of privacy as behavioral targeting, and the response to tracking and targeting does not differ significantly between EU and US respondents.</p>
+<p>The three choices that define a practice have different consequences for perceived privacy. Collecting browsing data from other websites and basing the ads on it is the step consumers react to most: in the original study, PPV rises by 1.74 points from contextual targeting to the group-level targeting PET. Letting the data leave the device adds 0.66 points, and basing the ads on an individual profile rather than on an interest group adds only 0.10 points. For a firm, keeping the data on the device therefore improves perceived privacy only modestly, and targeting groups instead of individuals only slightly, whereas contextual targeting, which collects no browsing data, is perceived as far less violating. Consumers’ explanations point in the same direction: perceived surveillance is the construct most strongly related to the PPV rating, and a PET that still profiles consumers on their device does not remove it.</p>
+<p>What firms tell consumers about a PET is an operational lever in its own right. A more detailed description of the protections of the group-level targeting PET lowered its PPV by 0.57 points (N = 501), but it remained above the PPV of contextual targeting in the original study (2.72). In the language of operations management, a PET improves privacy as delivered, and communication about the PET can bring privacy as perceived closer to it (Buell and Kalkanci 2021). Operations models that treat data collection or customer control as a decision variable take consumers’ privacy concerns as given; our results describe how consumers perceive six combinations of a firm’s choices about their data.</p>
+<p>The end of the Privacy Sandbox offers context for these findings. Google retired most of its Privacy Sandbox technologies in October 2025 (Google 2025b), a decision that reflected many factors, including adoption and commercial considerations that our data do not address. Our results show only that, in 2023, consumers perceived practices modeled on these technologies as offering little privacy relative to behavioral targeting. Whether such perceptions reduce consumers’ use of a service, their consent, or their purchases, and therefore whether a firm should invest in a PET, depends on a link from perceptions to behavior that we do not test. Firms and policymakers who evaluate privacy technologies may nonetheless find it useful to measure how consumers perceive them, alongside their technical properties, because implementing PETs is operationally highly demanding.</p>
+<p>Our study has several limitations. First, PPV is a stated perception of a described scenario, measured with a single item; the written explanations show what the PPV rating is about, but respondents wrote them after the rating, so they are not an independent measure of PPV. Second, the design varies tracking and targeting together across six practices; it tests the order that dual-privacy theory implies, but it does not measure the intrinsic and instrumental components separately. Third, our respondents come from an online panel in the US and the EU, and the EU sample spans 19 countries with different numbers of respondents. Future research could link perceived privacy violations to behavior, for example to consent decisions or to the use of ad blockers, and could study how perceptions of new privacy technologies change as consumers gain experience with them.</p>
+<h2 id="references">References</h2>
+<p>Acquisti, A. 2024. The economics of privacy at a crossroads. A. Goldfarb, C. E. Tucker, eds. The Economics of Privacy. University of Chicago Press, Chicago, IL, 21-71.</p>
+<p>Acquisti, A., L. Brandimarte, G. Loewenstein. 2015. Privacy and human behavior in the age of information. <em>Science</em>, 347 (6221): 509-514.</p>
+<p>Acquisti, A., L. K. John, G. Loewenstein. 2013. What is privacy worth? <em>Journal of Legal Studies</em>, 42 (2): 249-274.</p>
+<p>Acquisti, A., C. Taylor, L. Wagman. 2016. The economics of privacy. <em>Journal of Economic Literature</em>, 54 (2): 442-492.</p>
+<p>Angwin, J. 2023. Online ads are serving us lousy, overpriced goods. <em>The New York Times</em> (April 6). <a href="https://www.nytimes.com/2023/04/06/opinion/online-advertising-privacy-data-surveillance-consumer-quality.html"><u>https://www.nytimes.com/2023/04/06/opinion/online-advertising-privacy-data-surveillance-consumer-quality.html</u></a>. Accessed December 1, 2026.</p>
+<p>Aridor, G., Y.-K. Che, B. Hollenbeck, M. Kaiser, D. McCarthy. 2026. Evaluating the impact of privacy regulation on e-commerce firms: Evidence from Apple's App Tracking Transparency. <em>Management Science</em>, 72 (8): 7009-7027.</p>
+<p>Armitage, C., N. Botton, L. Dejeu-Castang, L. Lemoine. 2023. Towards a more transparent, balanced and sustainable digital advertising ecosystem: Study on the impact of recent developments in digital advertising on privacy, publishers and advertisers. European Commission. Publications Office of the European Union, Luxembourg. https://doi.org/10.2759/294673.</p>
+<p>Becker, G. S. 1980. Privacy and malfeasance: A comment. <em>Journal of Legal Studies</em>, 9 (4): 823-826.</p>
+<p>Beke, F. T., F. Eggers, P. C. Verhoef, J. E. Wieringa. 2022. Consumers' privacy calculus: The PRICAL index development and validation. <em>International Journal of Research in Marketing</em>, 39 (1): 20-41.</p>
+<p>Bélanger, F., R. E. Crossler. 2011. Privacy in the digital age: A review of information privacy research in information systems. <em>MIS Quarterly</em>, 35 (4): 1017-1041.</p>
+<p>Benjamini, Y., Y. Hochberg. 1995. Controlling the false discovery rate: A practical and powerful approach to multiple testing. <em>Journal of the Royal Statistical Society: Series B (Methodological)</em>, 57 (1): 289-300.</p>
+<p>Blei, D. M., A. Y. Ng, M. I. Jordan. 2003. Latent Dirichlet allocation. <em>Journal of Machine Learning Research,</em> 3: 993-1022.</p>
+<p>Bleier, A. 2021. On the viability of contextual advertising as a privacy-preserving alternative to behavioral advertising on the web. <em>SSRN Electronic Journal</em>. https://doi.org/10.2139/ssrn.3980001.</p>
+<p>Buell, R. W., B. Kalkanci. 2021. How transparency into internal and external responsibility initiatives influences consumer choice. <em>Management Science</em>, 67 (2): 932-950.</p>
+<p>Calo, M. R. 2011. The boundaries of privacy harm. <em>Indiana Law Journal,</em> 86 (3): 1131-1162.</p>
+<p>Cheyre, C., B. T. Leyden, S. Baviskar, A. Acquisti. 2023. Did Apple's App Tracking Transparency framework harm the app ecosystem? <em>SSRN Electronic Journal</em>. https://doi.org/10.2139/ssrn.4453463.</p>
+<p>Choi, W. J., K. Jerath, M. Sarvary. 2023. Consumer privacy choices and (un)targeted advertising along the purchase journey. <em>Journal of Marketing Research,</em> 60 (5): 889-907.</p>
+<p>Culnan, M. J., P. K. Armstrong. 1999. Information privacy concerns, procedural fairness, and impersonal trust: An empirical investigation. <em>Organization Science</em>, 10 (1): 104-115.</p>
+<p>Digiday. 2024. Ad tech’s multi million-dollar quandary: Balancing budgets amid Google’s Sandbox uncertainty (S. Joseph, March 4). https://digiday.com/marketing/ad-techs-multi-million-dollar-quandry-balancing-budgets-amid-googles-sandbox-uncertainty/. Accessed November 16, 2026.</p>
+<p>Dinev, T., P. Hart. 2006. An extended privacy calculus model for e-commerce transactions. <em>Information Systems Research</em>, 17 (1): 61-80.</p>
+<p>Dinev, T., A. R. McConnell, H. J. Smith. 2015. Research commentary: Informing privacy research through information systems, psychology, and behavioral economics: Thinking outside the “APCO” box. <em>Information Systems Research</em>, 26 (4): 639-655.</p>
+<p>Dow, D., D. Samson, S. Ford. 1999. Exploding the myth: Do all quality management practices contribute to superior quality performance? <em>Production and Operations Management</em>, 8 (1): 1-27.</p>
+<p>Dubé, J.-P., J. G. Lynch, D. Bergemann, M. Demirer, A. Goldfarb, G. Johnson, A. Lambrecht, T. Lin, A. Tuchman, C. E. Tucker. 2025. Frontiers: The intended and unintended consequences of privacy regulation for consumer marketing. <em>Marketing Science</em>, 44 (5): 975-984.</p>
+<p>European Union. 2016. Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation). <em>Official Journal of the European Union</em>, L 119, 4.5.2016: 1-88. https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679. Accessed November 11, 2025.</p>
+<p>Farrell, J. 2012. Can privacy be just another good? <em>Journal on Telecommunications and High Technology Law,</em> 10 (2): 251-264.</p>
+<p>Federal Register. 2022. Request for information on advancing privacy-enhancing technologies. Office of Science and Technology Policy, 87 FR 35250-35252, June 9, 2022. https://www.federalregister.gov/documents/2022/06/09/2022-12432/request-for-information-on-advancing-privacy-enhancing-technologies. Accessed November 17, 2026.</p>
+<p>Friedman, E. M. S., O. Toubia. 2022. Pricing fairness in a pandemic: Navigating unintended changes to value or cost. <em>Journal of the Association for Consumer Research</em>, 7 (1): 89-97.</p>
+<p>Fu, X., N. Chen, P. Gao, Y. Li. 2026. Privacy-preserving personalized recommender systems. <em>Manufacturing &amp; Service Operations Management</em>, 28 (1): 271-289.</p>
+<p>Garvin, D. A. 1987. Competing on the eight dimensions of quality. <em>Harvard Business Review</em>, 65 (6): 101-109.</p>
+<p>Goldfarb, A., C. E. Tucker. 2011a. Online display advertising: Targeting and obtrusiveness. <em>Marketing Science</em>, 30 (3): 389-404.</p>
+<p>Goldfarb, A., C. E. Tucker. 2011b. Privacy regulation and online advertising. <em>Management Science</em>, 57 (1): 57-71.</p>
+<p>Goldfarb, A., C. E. Tucker. 2012. Shifts in privacy concerns. <em>American Economic Review</em>, 102 (3): 349-353.</p>
+<p>Google. 2023. Privacy Sandbox for the Web reaches general availability (A. Chavez, September 7, 2023). https://privacysandbox.google.com/blog/privacy-sandbox-for-the-web-reaches-general-availability. Accessed November 17, 2026.</p>
+<p>Google. 2025a. Privacy Sandbox Feedback Report - 2025 Q2. (July 30, 2025). https://privacysandbox.google.com/overview/feedback/report-2025-q2. Accessed November 19, 2026.</p>
+<p>Google. 2025b. Update on plans for Privacy Sandbox technologies (A. Chavez, October 17, 2025). https://privacysandbox.google.com/blog/update-on-plans-for-privacy-sandbox-technologies. Accessed November 16, 2026.</p>
+<p>Gu, Z., G. A. Johnson, S. J. Kobayashi. 2026. Can privacy technologies replace cookies? Ad revenue in a field experiment. <em>Proceedings of the National Academy of Sciences</em>, 123 (19): e2603752123.</p>
+<p>Hoban, P. R., R. E. Bucklin. 2015. Effects of internet display advertising in the purchase funnel: Model-based insights from a randomized field experiment. <em>Journal of Marketing Research</em>, 52 (3): 375-393.</p>
+<p>Hu, M., R. Momot, J. Wang. 2022. Privacy management in service systems. <em>Manufacturing &amp; Service Operations Management</em>, 24 (5): 2761-2779.</p>
+<p>IAB Tech Lab. 2024. Privacy Sandbox (October 31, 2024). https://iabtechlab.com/standards/privacysandbox. Accessed November 19, 2026.</p>
+<p>Jakhu, G., P. Roy Chowdhury. 2025. Endogenous data collection in platform markets: Privacy and welfare. <em>Production and Operations Management</em>, 34 (9): 2700-2719.</p>
+<p>Jin, G. Z., A. Stivers. 2017. Protecting consumers in privacy and data security: A perspective of information economics. <em>SSRN Electronic Journal</em>. https://doi.org/10.2139/ssrn.3006172.</p>
+<p>Johnson, G. 2024. Unearthing privacy-enhancing ad technologies (PEAT): The adoption of Google's Privacy Sandbox. <em>SSRN Electronic Journal</em>. https://doi.org/10.2139/ssrn.4983927.</p>
+<p>Johnson, G. A., S. K. Shriver, S. Du. 2020. Consumer privacy choice in online advertising: Who opts out and at what cost to industry? <em>Marketing Science</em>, 39 (1): 33-51.</p>
+<p>Kahneman, D., J. L. Knetsch, R. Thaler. 1986. Fairness as a constraint on profit seeking: Entitlements in the market. <em>American Economic Review</em>, 76 (4): 728-741.</p>
+<p>Kesler, R. 2022. The impact of Apple's App Tracking Transparency on app monetization. <em>SSRN Electronic Journal</em>. https://doi.org/10.2139/ssrn.4090786.</p>
+<p>Kim, T., K. Barasz, L. K. John. 2019. Why am I seeing this ad? The effect of ad transparency on ad effectiveness. <em>Journal of Consumer Research</em>, 45 (5): 906-932.</p>
+<p>Kobayashi, S., G. Johnson, Z. Gu. 2024. Privacy-enhanced versus traditional retargeting: Ad effectiveness in an industry-wide field experiment. <em>SSRN Electronic Journal</em>. https://doi.org/10.2139/ssrn.4972368.</p>
+<p>Kollnig, K., A. Shuba, M. Van Kleek, R. Binns, N. Shadbolt. 2022. Goodbye tracking? Impact of iOS App Tracking Transparency and privacy labels. <em>FAccT'22: 2022 ACM Conference on Fairness, Accountability, and Transparency</em>, 508-520.</p>
+<p>Kraft, L., A. Bleier, B. Skiera, T. Koschella. 2023. Granular control and privacy decisions: Evidence from Apple's App Tracking Transparency (ATT). <em>SSRN Electronic Journal</em>. https://doi.org/10.2139/ssrn.4598472.</p>
+<p>Lin, F., C. Cheyre, A. Acquisti. 2023. The welfare effects of ad blocking. <em>SSRN Electronic Journal</em>. https://doi.org/10.2139/ssrn.4635884.</p>
+<p>Lin, T. 2022. Valuing intrinsic and instrumental preferences for privacy. <em>Marketing Science</em>, 41 (4): 663-681.</p>
+<p>Malhotra, N. K., S. S. Kim, J. Agarwal. 2004. Internet users’ information privacy concerns (IUIPC): The construct, the scale, and a causal model. <em>Information Systems Research</em>, 15 (4): 336-355.</p>
+<p>Martin, K. 2016. Understanding privacy online: Development of a social contract approach to privacy. <em>Journal of Business Ethics</em>, 137 (3): 551-569.</p>
+<p>Martin, K. D., A. Borah, R. W. Palmatier. 2017. Data privacy: Effects on customer and firm performance. <em>Journal of Marketing</em>, 81 (1): 36-58.</p>
+<p>Massimino, B., J. V. Gray, Y. Lan. 2018. On the inattention to digital confidentiality in operations and supply chain research. <em>Production and Operations Management</em>, 27 (8): 1492-1515.</p>
+<p>Miklós-Thal, J., A. Goldfarb, A. Haviv, C. Tucker. 2024. Frontiers: Digital hermits. <em>Marketing Science</em>, 43 (4): 697-708.</p>
+<p>Mitra, D., P. N. Golder. 2006. How does objective quality affect perceived quality? Short-term effects, long-term effects, and asymmetries. <em>Marketing Science</em>, 25 (3): 230-247.</p>
+<p>OECD. 2023. Emerging privacy-enhancing technologies: Current regulatory and policy approaches. <em>OECD Digital Economy Papers</em>, No. 351. https://doi.org/10.1787/bf121be4-en.</p>
+<p>Pan Fang, T. 2024. Managing platform value through business model governance. <em>Academy of Management Proceedings</em>, 2024 (1): 20538.</p>
+<p>Pew Research Center. 2019. Americans and privacy: Concerned, confused and feeling lack of control over their personal information. https://www.pewresearch.org/internet/2019/11/15/americans-and-privacy-concerned-confused-and-feeling-lack-of-control-over-their-personal-information/. Accessed December 1, 2026.</p>
+<p>Posner, R. A. 1981. The economics of privacy. <em>American Economic Review</em>, 71 (2): 405-409.</p>
+<p>Prince, J. T., S. Wallsten. 2022. How much is privacy worth around the world and across platforms? <em>Journal of Economics &amp; Management Strategy</em>, 31 (4): 841-861.</p>
+<p>Puntoni, S., R. W. Reczek, M. Giesler, S. Botti. 2021. Consumers and artificial intelligence: An experiential perspective. <em>Journal of Marketing</em>, 85 (1): 131-151.</p>
+<p>Reuters. 2024. Google’s Privacy Sandbox adoption costs burden small ad-tech firms. BusinessDay (September 9). https://www.businessday.co.za/bd/companies/telecoms-and-technology/2024-09-09-googles-privacy-sandbox-adoption-costs-burden-small-ad-tech-firms/. Accessed December 1, 2026.</p>
+<p>Rong, K., D. Zhou, X. Shi, W. Huang. 2022. Social information disclosure of friends in common in an e-commerce platform ecosystem: An online experiment. <em>Production and Operations Management</em>, 31 (3): 984-1005.</p>
+<p>Schnadower Mustri, E., I. Adjerid, A. Acquisti. 2024. Behavioral advertising and consumer welfare: An empirical investigation. <em>SSRN Electronic Journal</em>. <a href="https://doi.org/10.2139/ssrn.4966547"><u>https://doi.org/10.2139/ssrn.4966547</u></a>.</p>
+<p>Schroeder, R. G., K. Linderman, D. Zhang. 2005. Evolution of quality: First fifty issues of Production and Operations Management. <em>Production and Operations Management</em>, 14 (4): 468-481.</p>
+<p>Shen, H., Y. Li, J. Guan, G. K. F. Tso. 2021. A planning approach to revenue management for non-guaranteed targeted display advertising. <em>Production and Operations Management</em>, 30 (6): 1583-1602.</p>
+<p>Simmons, J. 2014. MTurk vs. the lab: Either way we need big samples. <em>Data Colada</em> [18] (April 4). <a href="https://datacolada.org/18"><u>https://datacolada.org/18</u></a>. Accessed December 1, 2026.</p>
+<p>Smith, H. J., S. J. Milberg, S. J. Burke. 1996. Information privacy: Measuring individuals’ concerns about organizational practices. <em>MIS Quarterly</em>, 20 (2): 167-196.</p>
+<p>Solove, D. J. 2006. A taxonomy of privacy. <em>University of Pennsylvania Law Review</em>, 154 (3): 477-560.</p>
+<p>Spiekermann, S., J. Grossklags, B. Berendt. 2001. E-privacy in 2nd generation e-commerce: Privacy preferences versus actual behavior. <em>EC'01: Proceedings of the 3rd ACM Conference on Electronic Commerce</em>, October 2001, 38-47.</p>
+<p>Statista. 2025. Digital display advertising spending worldwide from 2025 to 2028. https://www.statista.com/statistics/235710/display-ad-spend-worldwide/. Accessed November 19, 2026.</p>
+<p>Strahilevitz, L. J., M. B. Kugler. 2016. Is privacy policy language irrelevant to consumers? <em>Journal of Legal Studies</em>, 45 (S2): S69-S95.</p>
+<p>Taylor, C. R. 2004. Consumer privacy and the market for customer information. <em>RAND Journal of Economics,</em> 35 (4): 631-650.</p>
+<p>Tomaino, G., K. Wertenbroch, D. J. Walters. 2023. Intransitivity of consumer preferences for privacy. <em>Journal of Marketing Research</em>, 60 (3): 489-507.</p>
+<p>Tucker, C. E. 2014. Social networks, personalized advertising, and privacy controls. <em>Journal of Marketing Research</em>, 51 (5): 546-562.</p>
+<p>Ur, B., P. G. Leon, L. F. Cranor, R. Shay, Y. Wang. 2012. Smart, useful, scary, creepy: Perceptions of online behavioral advertising. <em>Proceedings of the Eighth Symposium on Usable Privacy and Security (SOUPS ’12), Washington, DC. ACM, New York, NY, Article 4, 1-15.</em></p>
+<p>Valletti, T., J. Wu. 2020. Consumer profiling with data requirements: Structure and policy implications. <em>Production and Operations Management</em>, 29 (2): 309-329.</p>
+<p>Xu, H., S. Gupta, M. B. Rosson, J. M. Carroll. 2012. Measuring mobile users’ concerns for information privacy. <em>Proceedings of the International Conference on Information Systems (ICIS 2012)</em>, Orlando, FL, Paper 10. https://aisel.aisnet.org/icis2012/proceedings/ISSecurity/10.</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>We note that we had not planned this analysis when we designed the studies. We thank the review team for suggesting this analysis.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+            </article>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Klaus Miller</p>
+        </footer>
+    </div>
+</body>
+</html>

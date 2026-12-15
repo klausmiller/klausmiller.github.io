@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Impact of the General Data Protection Regulation (GDPR) on Online Usage Behavior (full text) - Klaus Miller</title>
+    <meta name="description" content="Full text of &quot;The Impact of the General Data Protection Regulation (GDPR) on Online Usage Behavior&quot; by Klaus M. Miller, Bernd Skiera, Julia Schmitt.">
+    <meta name="citation_title" content="The Impact of the General Data Protection Regulation (GDPR) on Online Usage Behavior">
+    <meta name="citation_author" content="Miller, Klaus M.">
+    <meta name="citation_author" content="Skiera, Bernd">
+    <meta name="citation_author" content="Schmitt, Julia">
+    <meta name="citation_publication_date" content="2026">
+    <meta name="citation_pdf_url" content="https://klausmiller.github.io/papers/pdf/impact-of-the-gdpr-on-online-usage-behavior.pdf">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../fulltext.css">
+    <script>
+      window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' }, chtml: { scale: 0.95 } };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" async></script>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="../../index.html" class="name">Klaus Miller</a>
+            <ul>
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../research.html" class="active">Research</a></li>
+                <li><a href="../../talks.html">Talks</a></li>
+                <li><a href="../../awards.html">Awards &amp; Service</a></li>
+                <li><a href="../../teaching.html">Teaching</a></li>
+                <li><a href="../../media.html">Impact</a></li>
+                <li><a href="../../contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <main class="fulltext">
+            <p class="ft-back"><a href="../../research.html">&larr; All papers</a></p>
+            <h1 class="ft-title">The Impact of the General Data Protection Regulation (GDPR) on Online Usage Behavior</h1>
+            <p class="ft-authors">Klaus M. Miller, Bernd Skiera, Julia Schmitt</p>
+            <p class="ft-status">Working paper, August 2026</p>
+            <p class="ft-links"><a href="../pdf/impact-of-the-gdpr-on-online-usage-behavior.pdf">PDF</a> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3774110">SSRN</a> <a href="https://arxiv.org/abs/2411.11589">arXiv</a></p>
+            <p class="ft-note">Working paper (August 2026). This web version is based on the original paper; if anything differs, the <a href="../pdf/impact-of-the-gdpr-on-online-usage-behavior.pdf">PDF</a> is the authoritative version. The Web Appendix is included in the PDF.</p>
+            <details class="ft-authornote">
+                <summary>Author information and acknowledgments</summary>
+                <p>This project has received funding from the European Research Council (ERC) under the European Union&rsquo;s Horizon 2020 research and innovation program (grant agreement No. 833714). Miller gratefully acknowledges support from the Hi! PARIS Center on Data Analytics and Artificial Intelligence for Science, Business, and Society and ANR/France 2030 program (ANR-23-IACL-0005).</p>
+            </details>
+            <section class="ft-abstract">
+                <h2>Abstract</h2>
+<p>Privacy regulations aim to safeguard consumers, but can have unintended consequences on how users interact with websites. This article estimates the causal effect of the EU’s General Data Protection Regulation (GDPR) on online usage behavior and decomposes it into usage frequency (unique visitors) and usage intensity (visits per unique visitor). Using a generalized synthetic control estimator across trillions of visits to 6,387 websites in 24 industries and 13 countries—11 months before and 19 months after enforcement—it compares observations subject to the GDPR (EU users or EU websites) with unaffected observations (non-EU users on non-EU websites). Weekly visits decline by 4.88% within 3 months and by 10.02% after 18 months, with the decline increasingly driven by usage frequency: by 18 months, unique visitors decline by 6.61%, whereas visits per unique visitor decline by only 0.59%. The average conceals offsetting effects consistent with a reallocation of online activity: about one quarter of websites gain significantly, and among websites losing users, the remaining users engage more intensively, whereas intensity falls where user numbers grow. Losses concentrate among hedonic and smaller websites and continue to deepen during the first wave of data-protection enforcement actions rather than being concentrated around the GDPR compliance deadline. Taken together, these patterns are more consistent with restricted data-driven user acquisition and privacy salience, than with consent friction and degraded retention as persistent explanations. Long-horizon, decompositional evaluation thus reveals GDPR’s differential effect on usage frequency/intensity and heterogeneous effects not distinguished by the aggregate traffic effects reported in prior work.</p>
+<p><em>Keywords</em>: Economics of Privacy, Public Policy, Consumer Protection, Synthetic Control, Difference in Differences, Quasi Experiments</p>
+<p><em>JEL Codes:</em> K23, L86, D12, M37, O33 </p>
+            </section>
+            <article class="ft-body">
+
+<p>Internet users are increasingly concerned about their privacy online. Policymakers worldwide have enacted privacy laws to address these concerns. The European Union (EU)’s General Data Protection Regulation (GDPR), in force since 2018, is one of the most stringent privacy laws.</p>
+<p>However, regulations such as the GDPR can also trigger unintended effects. In particular, the compliance requirements they impose could alter websites’ functionality and reshape how users interact with them. These changes could negatively affect web traffic and user engagement, resulting in revenue losses for firms (Wang et al. 2024). Such losses could stem directly from users (e.g., changes to functionality might diminish users’ likelihood of purchasing products on an e-commerce site) or from lost ad revenue (e.g., resulting from diminished web traffic). Such losses could also have broader societal effects as companies compensate—for example, by scaling back services, introducing fees, or eliminating jobs.</p>
+<p>Indeed, the effects of a privacy regulation are shaped by multiple, potentially conflicting, and even unpredictable factors (Acquisti 2024)—and thus might evolve over time and vary across different websites and user bases. Crucially, the same total decline can arise from fewer users or from less usage per remaining user, and which effect dominates points to the mechanism at work and to the appropriate managerial response, as we discuss in the following section.</p>
+<p>Against these requirements, prior evidence remains partial. Several studies have evaluated unintended effects of privacy regulations (see, e.g., Dubé et al. 2025 for a broad overview and Johnson 2023 for an overview of effects of the GDPR), including how these effects evolve (Peukert et al. 2022; Johnson et al. 2023; Lefrere et al. 2026). Yet the large-sample evidence concerns firms’ compliance behavior rather than usage, and the studies that do measure user-facing usage rest on narrower samples (Goldberg et al. 2024; Lefrere et al. 2026), limiting the breadth of websites and industries over which usage effects can be traced. Above all, prior studies rarely separate whether lost traffic reflects fewer users or less usage per user, effects with very different managerial remedies.</p>
+<p>Here, we exploit large-scale data and adopt a rigorous modeling approach to unpack the effects of the GDPR over time, devoting particular attention to website heterogeneity in characteristics that proxy the underlying mechanisms (websites’ reliance on data-driven advertising and tracking, content type, data sensitivity, size, and regulatory exposure). Our analyses focus on several outcomes that represent the amount of user activity on a website (e.g., the number of weekly visits or page impressions), which we collectively refer to as “usage behavior”. Moreover, we decompose our measures of usage behavior into two facets: usage frequency (e.g., the number of unique visitors) and usage intensity (e.g., usage per unique visitor). This decomposition is motivated by the fact that the two facets may respond differently to regulation, as our results confirm, with implications for how to adapt to it. Prior studies do not formally decompose total website usage behavior into usage frequency and usage intensity (see Table W1 in Web Appendix A). We use this decomposition to examine which usage facet accounts for the aggregate effect and whether the two facets reinforce or offset one another across websites.</p>
+<p>More specifically, our analysis relies on a dataset capturing usage behavior on 6,387 unique websites spanning 24 industries, comprising the most popular websites in 13 developed countries (11 EU countries, Switzerland, and the United States). The data cover the period from July 2017 through December 2019—i.e., about 11 months before and 19 months after the GDPR’s enforcement (hereafter referred to as “GDPR”) on May 25th, 2018—enabling us to construct a before-and-after analysis. Within our dataset, some website–user interactions are subject to the GDPR (i.e., those involving EU websites or EU users), while others are not (i.e., those involving non-EU websites or non-EU users). The latter serves as a control group. We use a generalized synthetic control (GSC) estimator (Xu 2017) to isolate the effect of GDPR on our metrics of interest. Robustness tests support our identifying assumptions, yielding three sets of findings:</p>
+<p>First, the GDPR reduced the average website’s weekly visits by 4.88% within 3 months, deepening to 10.02% after 18 months, with weekly page impressions declining by similar amounts (3.12% and 9.28%). Decomposing this effect, usage frequency deteriorates over time (unique visitors: -0.77% at 3 months, -6.61% at 18 months), whereas usage intensity recovers (visits per unique visitor: -1.62% at 3 months, -0.59% at 18 months). Thus, the aggregate decline is increasingly a usage-frequency phenomenon.</p>
+<p>Second, the average conceals offsetting effects consistent with reallocation rather than uniform decline: by 18 months, 54.87% of websites showed significantly negative effects on visits, yet 23.96% showed significant gains, and the share of websites without a detectable effect more than halved. Among websites that lost unique visitors, the remaining users increased their usage (+4.77% visits per unique visitor at 18 months). In contrast, intensity fell among user-gaining websites (-9.09%), an offsetting pattern that any single aggregate effect conceals.</p>
+<p>Third, these patterns provide diagnostic evidence on the mechanisms developed below: the decline increasingly runs through usage frequency rather than intensity, concentrates among hedonic websites and smaller websites (the smallest size decile loses 21.49% of weekly visits at 18 months versus 9.04% for the largest, consistent with increased market concentration), and continues to deepen during the first wave of enforcement actions rather than being concentrated around the May 2018 compliance deadline; flat bounce rates and the absence of a usage break at the cookie consent banner rollout provide little evidence that consent friction or degraded retention are the primary persistent drivers.</p>
+<p>These findings provide a focused extension of prior evidence on the GDPR’s effect on online usage. Prior studies show that privacy regulation can reduce aggregate usage; we show that this average masks distinct responses along two facets. First, we decompose usage into frequency and intensity and show that the two can move in opposite directions across websites, an offsetting pattern consistent with a reallocation of online activity that prior aggregate effects do not distinguish. Second, our broader sample—6,387 websites across 24 industries and 13 countries—and 19-month post-GDPR horizon reveal how these facets evolve and identify both winners and losers of the GDPR. Third, we link this heterogeneity to theoretically motivated mechanisms and boundary conditions, showing that differences across websites operate primarily through usage frequency and indicating where the usage costs of privacy regulation concentrate. Together, the evidence is more consistent with restricted data-driven user acquisition and privacy salience than with consent friction or degraded retention as persistent explanations. Table W1 in Web Appendix A positions our design, sample, outcomes, and observation period relative to the closest prior studies (Goldberg et al. 2024; Lefrere et al. 2026).</p>
+<h2 id="theory-and-expected-effects-of-the-gdpr-on-online-usage-behavior">THEORY AND EXPECTED EFFECTS OF THE GDPR ON ONLINE USAGE BEHAVIOR</h2>
+<p>The General Data Protection Regulation (GDPR) became enforceable in May 2018 and conditions the processing of personal data on a lawful basis, most prominently users’ informed consent. The regulation can affect online usage through both supply- and demand-side channels.</p>
+<p>On the supply side, websites changed how they collected and used personal data. They delayed cookie placement until consent had been obtained, reduced the number of third parties receiving user data, introduced consent-management interfaces, and revised their privacy policies (Libert et al. 2018; Degeling et al. 2019; Peukert et al. 2022; Johnson et al. 2023; Lefrere et al. 2026; Miller et al. 2026). These changes may reduce websites’ ability to acquire and retain users through data-intensive advertising, targeting, attribution, and personalization.</p>
+<p>On the demand side, the GDPR changed the conditions under which users encounter and evaluate data collection. Consent interfaces make data processing salient when entering a website and require users to decide whether to accept, reject, or configure data use (Utz et al. 2019; Warberg et al. 2023).</p>
+<p>We organize these competing effects using the privacy calculus (Dinev and Hart 2006). Users weigh the value they derive from a website against the perceived costs of sharing personal data with others. The GDPR may increase perceived costs by making data collection more salient and by adding effort to website entry. It may also increase perceived benefits by giving users greater control and confidence in how their data are processed (Xu et al. 2011; Tucker 2013; Ma et al. 2026). Because websites differ in their value to users, their reliance on personal data, and the regulatory environments in which they operate, the balance between these forces may vary systematically across websites.</p>
+<h3 id="relationship-between-usage-frequency-usage-intensity-and-total-usage">Relationship between Usage Frequency, Usage Intensity, and Total Usage</h3>
+<p>The GDPR may affect total website usage through distinct effects, which we organize around the Equation:</p>
+<p><em>(1) Total Usage = Usage Frequency × Usage Intensity</em></p>
+<p>Throughout, total usage is measured using visits or page impressions. Usage frequency, measured by a quantity (unique visitors or visits), captures how many users or visits a website has. Usage intensity, measured by visits per unique visitor or page impressions per visit, captures how intensively they engage while on the website. Table W6 in Web Appendix B maps each element of the identity to its measured metrics for both implementations. This distinction matters because GDPR-related mechanisms need not affect both facets in the same direction, as the following subsections show.</p>
+<h3 id="expected-effect-of-the-gdpr-on-usage-frequency-and-total-usage">Expected Effect of the GDPR on Usage Frequency and Total Usage</h3>
+<p>We expect the GDPR to reduce usage frequency and, assuming usage intensity does not fully offset this loss, total website usage.</p>
+<p>One reason is restricted user acquisition. Data-driven acquisition channels such as display and social advertising, email marketing, or retargeting, depend on data collected across users and websites. Prior research shows that privacy regulation reduces the effectiveness of data-driven advertising and imposes disproportionate costs on firms with fewer resources (Goldfarb and Tucker 2011; Campbell et al. 2015). The GDPR may thus reduce the number of users reaching affected websites.</p>
+<p>A second reason is privacy salience. Consent requests make websites’ data-collection practices more visible and introduce an explicit decision at the point of access. Some users may leave rather than accept or configure data processing, particularly when they distrust the website or derive limited value from using it.</p>
+<p>Greater transparency and control may moderate these effects by reassuring users, so that websites with high usage value or strong trust may be less affected or even gain usage.</p>
+<h3 id="competing-effects-of-the-gdpr-on-usage-intensity">Competing Effects of the GDPR on Usage Intensity</h3>
+<p>The effect of the GDPR on usage intensity is theoretically ambiguous because two forces operate in opposing directions.</p>
+<p>The first is a retention effect. Websites use personal data to personalize content, recommendations, communications, and advertising. If the GDPR reduces the availability or usability of such data, the quality of personalization may decline, which materially affects consumption and engagement (Lee and Hosanagar 2019). Degraded retention therefore predicts fewer visits per unique visitor, fewer page impressions per visit, and shorter visit duration.</p>
+<p>The second is an audience-composition effect. The users most likely to stop visiting may be those who derive relatively little value from a website or have low trust in it. If these marginal users leave, the website’s post-GDPR user base will contain a greater share of highly engaged users, increasing the average usage intensity. This logic is consistent with evidence that privacy regulation alters the composition of firms’ users and customers (Aridor et al. 2023). Remaining users may additionally consolidate activity on websites where consent has already been granted, consistent with sunk-cost reasoning (Arkes and Blumer 1985).</p>
+<p>Because our data are aggregated across users, we cannot separately identify changes in individual behavior from changes in user composition; however, we can reveal whether website-level effects on the two facets tend to reinforce or offset one another. Accordingly, we do not predict a uniform effect on usage intensity, but examine whether intensity gains offset frequency losses, and vice versa.</p>
+<h3 id="comparison-of-the-effect-of-consent-friction-versus-privacy-salience">Comparison of the Effect of Consent Friction versus Privacy Salience</h3>
+<p>Two competing demand-side explanations may account for changes in usage: consent friction and privacy salience.</p>
+<p>Consent friction refers to the procedural cost that consent interfaces impose at website entry: the additional clicks, reading, and decisions required before content can be accessed, independent of any privacy considerations the interface may raise. If consent friction were a principal driver, its effect should be concentrated around the introduction of consent interfaces and be strongest at website entry, diminishing as users habituate (diagnostics in Table 1).</p>
+<p>Unlike consent friction, privacy salience need not fade after the initial implementation period. Major enforcement actions and their public coverage can renew attention to websites’ data practices. Responses may therefore deepen during the DPA enforcement wave rather than dissipate as users become familiar with consent interfaces.</p>
+<p>Because the effects of consent friction, privacy salience, and restricted user acquisition overlap, we treat the related analyses as diagnostic (Table 1).</p>
+<h3 id="consideration-of-boundary-conditions">Consideration of Boundary Conditions</h3>
+<p>The effects of the GDPR should vary systematically with websites’ business models, resources, content, audiences, and regulatory environments. We organize this heterogeneity around four broader boundary conditions.</p>
+<p>First, data reliance: websites relying more heavily on advertising, third-party tracking, and related data-driven activities may face greater disruption to acquisition, attribution, personalization, and monetization. We therefore expect more negative effects on usage frequency among such websites. We interpret the available measures as indicators of a data-intensive business model rather than of any single activity.</p>
+<p>Second, website resources and prominence may shape both firms’ ability to absorb the regulatory effect and users’ responses to it. Larger websites have stronger brands, more direct traffic, richer first-party data, and greater compliance resources, predicting smaller losses. At the same time, highly prominent websites may attract greater public scrutiny. The size relationship may therefore be nonlinear.</p>
+<p>Third, usage value and data sensitivity shape the privacy calculus. Users tolerate privacy costs more readily when a website provides important or difficult-to-substitute services, whereas discretionary use is easier to forgo. Greater sensitivity of the personal data associated with the website’s core service may increase privacy concerns, but consent and control may be particularly reassuring precisely there. The expected relationship is therefore ambiguous.</p>
+<p>Fourth, regulatory exposure affects both the magnitude and persistence of the GDPR effect. Websites operating under stricter pre-GDPR privacy regimes may already have adapted and therefore experience a smaller incremental change. We measure strictness using the European Commission’s (2008) assessment. Conversely, greater enforcement capability and public enforcement coverage may increase the regulation’s salience, causing responses to persist or deepen rather than fade. The sign of the resulting relationship is an empirical question. Finally, exposure varies directly with a website’s pre-GDPR share of EU users, so usage losses should increase monotonically in EU-user exposure.</p>
+<div class="table-scroll"><table>
+<caption><p>Table 1. Theoretical Mechanisms, Boundary Conditions, and Empirical Diagnostics</p></caption>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 24%" />
+<col style="width: 21%" />
+<col style="width: 24%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Mechanism or boundary condition</strong></th>
+<th style="text-align: center;"><strong>Principal theoretical implication</strong></th>
+<th style="text-align: center;"><strong>Operationalization</strong></th>
+<th style="text-align: center;"><strong>Main empirical diagnostics</strong></th>
+<th style="text-align: center;"><strong>Tested in</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Restricted user acquisition</strong></td>
+<td style="text-align: left;">Reduced effectiveness of data-driven acquisition lowers usage frequency and total usage</td>
+<td style="text-align: left;">Homepage ad intensity; tracking intensity</td>
+<td style="text-align: left;">Unique visitors; visits; heterogeneity by data reliance</td>
+<td style="text-align: left;">Table 2; Figure 2; Web Appendix H; Results, “Potential Mechanisms”</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Consent friction</strong></td>
+<td style="text-align: left;">Usage losses are concentrated at website entry and around the introduction of consent interfaces; effects may diminish with habituation</td>
+<td style="text-align: left;">Bounce rate; bouncing visits; own-cookie consent banner adoption timing; mobile share</td>
+<td style="text-align: left;">Entry-related outcomes; usage path around consent-interface adoption; temporal effect path</td>
+<td style="text-align: left;">Results, “Potential Mechanisms”; Web Appendix J; Web Appendix H</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Privacy salience and control</strong></td>
+<td style="text-align: left;">Greater salience may discourage privacy-concerned users, whereas credible control may reassure others; enforcement can renew salience over time</td>
+<td style="text-align: left;">Distribution of website-specific effects; data-type sensitivity; hedonic versus utilitarian orientation; temporal effect path</td>
+<td style="text-align: left;">Positive, negative, and null website-specific effects; heterogeneity by usage value and sensitivity; non-cumulative estimates</td>
+<td style="text-align: left;">Table 2; Figure 2; Web Appendices H, I, and J</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Retention versus audience composition</strong></td>
+<td style="text-align: left;">Weaker personalization lowers usage intensity, whereas the exit of marginal users raises average intensity among the post-GDPR audience</td>
+<td style="text-align: left;">Visits per unique visitor; page impressions per visit; visit duration; websites gaining versus losing unique visitors</td>
+<td style="text-align: left;">Relationship between effects on usage frequency and usage intensity</td>
+<td style="text-align: left;">Table 2; Results, “Potential Mechanisms”</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Data reliance</strong></td>
+<td style="text-align: left;">Websites with more data-intensive business models experience larger usage losses</td>
+<td style="text-align: left;">Homepage ad intensity; tracking intensity</td>
+<td style="text-align: left;">Heterogeneity in usage frequency and total usage</td>
+<td style="text-align: left;">Figure 2; Web Appendix H</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Website resources and prominence</strong></td>
+<td style="text-align: left;">Compliance capacity may attenuate losses, while prominence may increase scrutiny</td>
+<td style="text-align: left;">Website size</td>
+<td style="text-align: left;">Size-decile profile and high-versus-low comparisons</td>
+<td style="text-align: left;">Results; Figure 2; Web Appendices A and H</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Usage value and data sensitivity</strong></td>
+<td style="text-align: left;">High usage value may reduce abandonment; sensitive data may increase privacy costs or strengthen reassurance from control</td>
+<td style="text-align: left;">Hedonic versus utilitarian orientation; data-type sensitivity</td>
+<td style="text-align: left;">Heterogeneity in website-specific usage effects</td>
+<td style="text-align: left;">Figure 2; Web Appendix H</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Regulatory exposure</strong></td>
+<td style="text-align: left;">Prior adaptation attenuates the incremental effect, whereas stronger enforcement renews salience and may amplify responses</td>
+<td style="text-align: left;">Regulatory strictness; enforcement capability; pre-GDPR EU-user share</td>
+<td style="text-align: left;">Heterogeneity across regulatory environments; persistence of the temporal effect path; within-website exposure gradient by EU-user share</td>
+<td style="text-align: left;">Figure 2; Web Appendices H, I, and J; Web Appendices E and G</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notes. Metrics as defined in Table W6 in Web Appendix B. The listed operationalizations correspond to the terminology used in the Results and Web Appendix. The empirical diagnostics provide evidence consistent with the proposed mechanisms but do not necessarily identify them separately.</p>
+<p><em>Summary of Theoretical Mechanisms, Boundary Conditions, and Empirical Diagnostics</em></p>
+<p>Table 1 summarizes the framework and the operationalization of each mechanism and boundary condition. The central expectation is an average decline in usage frequency and total usage; the remaining analyses assess competing explanations and identify where the effects are concentrated.</p>
+<h2 id="description-of-empirical-study">DESCRIPTION OF EMPIRICAL STUDY</h2>
+<h3 id="description-of-the-set-up-of-the-empirical-study">Description of the Set-Up of the Empirical Study</h3>
+<p>The GDPR provides a valuable setting for quantifying the effect of a privacy law on online usage behavior: treated and control observations can be distinguished directly from the law’s applicability. The law is binding for all websites based in EU countries. It applies to any activity performed on personal data from users located in the EU, even if data processing takes place outside the EU. Penalties for noncompliance are severe, motivating compliance.</p>
+<p>Based on the GDPR’s applicability structure, our analysis focuses on website–user interactions (“observations”), with “treatment” defined as the GDPR’s applicability to a focal observation. Thus, we categorize observations after the enforcement of the GDPR into treatment and control groups, as outlined in Figure 1: the GDPR applies to Cells 1-3 (treatment group), whereas non-EU users visiting non-EU websites constitute the control group (Cell 4). In line with Article 3 of the GDPR, we use the website’s server location (retrieved from https://check-host.net) to determine the respective website’s data processing location and GDPR’s applicability.</p>
+<p>An observation is “treated” under the GDPR regardless of whether or how the website complied with the regulation in practice; we thus measure the “intention-to-treat” effect of the GDPR.</p>
+<p>Some websites may voluntarily comply with the GDPR (Bradford 2020), a phenomenon we refer to as the spillover effect. The Robustness section and Web Appendix E address the spillover effect and show that our data support classifying Cell 3 as treated. Overall, our categorization is in line with other studies that use non-EU users as a control group (Jia et al. 2021, Miller et al. 2026).</p>
+<p>We use the GDPR enforcement date (May 25<sup>th</sup>, 2018) to construct a before-and-after analysis, comparing the treatment group to the control group to quantify GDPR’s effect. This approach allows us to construct a GSC estimator (Xu 2017) that rests upon several critical assumptions, which we outline below.</p>
+<div class="table-scroll"><table style="width:96%;">
+<caption><p>Figure 1. Scope of GDPR and Assignment of Website-Instances to Treatment and Control Group</p></caption>
+<colgroup>
+<col style="width: 4%" />
+<col style="width: 17%" />
+<col style="width: 37%" />
+<col style="width: 37%" />
+</colgroup>
+<thead>
+<tr>
+<th colspan="4"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td colspan="2" style="text-align: center;"><em>Base of User</em></td>
+</tr>
+<tr>
+<td colspan="2"></td>
+<td colspan="2" style="text-align: center;"></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td style="text-align: center;"><strong>EU Users</strong></td>
+<td style="text-align: center;"><strong>Non-EU Users</strong></td>
+</tr>
+<tr>
+<td colspan="4"></td>
+</tr>
+<tr>
+<td rowspan="2" style="text-align: center;"><em>Base of Website</em></td>
+<td>EU Website</td>
+<td style="text-align: center;"><p>GDPR applies =</p>
+<p>Treatment Group</p>
+<p><em>(Cell 1)</em></p></td>
+<td style="text-align: center;"><p>GDPR applies =</p>
+<p>Treatment Group</p>
+<p><em>(Cell 2)</em></p></td>
+</tr>
+<tr>
+<td>Non-EU Website</td>
+<td style="text-align: center;"><p>GDPR applies =</p>
+<p>Treatment Group</p>
+<p><em>(Cell 3)</em></p></td>
+<td style="text-align: center;"><p>GDPR does not apply =</p>
+<p>Control Group</p>
+<p><em>(Cell 4)</em></p></td>
+</tr>
+<tr>
+<td colspan="4"></td>
+</tr>
+<tr>
+<td colspan="4"></td>
+</tr>
+</tbody>
+</table></div>
+<p>■ Treatment Group □ Control Group</p>
+<h3 id="overview-of-data">Overview of Data</h3>
+<p><em>Description of sample.</em> This study uses data from SimilarWeb for the top 1,000 websites—as listed in Alexa Top Sites in April 2018—across 13 countries: 2 non-EU and 11 EU. SimilarWeb draws on a diversified and rich global user panel to measure online usage behavior. The websites in our sample are from diverse industries (Figure W1 in Web Appendix A), audiences, and sizes (measured by SimilarWeb ranks).</p>
+<p>Usage metrics are observed for users accessing each website from the EU country where it has the largest following and for users accessing from the United States (US-only if a website appears in no EU top-1000 list). These data span between July 1st, 2017, and December 31st, 2019—nearly 11 months before and more than 19 months after the GDPR’s enforcement (our longest estimation window ends at 18 months post-enforcement).</p>
+<p><em>Discussion of measurement error due to non-consenting users</em>. One potential concern is that GDPR may make it more difficult to measure the activity of users who do not consent to be tracked. Any residual GDPR-induced measurement error would concentrate in the treatment group, so our estimates are best read as an upper bound on the true behavioral response. A comparison with ground-truth data collected without relying on user consent (AGOF) confirms a negative effect that is statistically indistinguishable from our SimilarWeb estimates (Web Appendix D). We therefore treat measurement error as a bounded and explicitly acknowledged limitation rather than ruling it out categorically.</p>
+<p><em>Description of sample construction.</em> We start with data on the top 1,000 websites for each of the 13 countries (Table W2 in Web Appendix A.2). After removing duplicate websites, our sample includes 7,332 unique websites.</p>
+<p>We consider each website’s non-EU and EU users separately and refer to each combination of a website with one of the two user groups as a “website-instance.” For a non-EU website such as “nzz.ch” (Switzerland), only the website instance corresponding to its EU users is treated, while the instance corresponding to its non-EU users is in the control group (Figure 1).</p>
+<p>We then apply three screening steps—a minimum-traffic threshold (1,000 weekly visits), no zero-visit month, and no unexplained traffic changes—as detailed in Table W2 in Web Appendix A.2. Web Appendix C shows that our results are not sensitive to the traffic threshold.</p>
+<p>This procedure results in a final sample of 9,758 website-instances belonging to 6,387 unique websites (8,057 treated and 1,701 control website-instances; Table W3 in Web Appendix A.2).</p>
+<p>SimilarWeb does not report unique visitor information for websites with fewer than 5,000 unique visitors per month. The unique visitor analysis, therefore, uses the subsample of website-instances with reported unique visitors in every month of the observation period: 7,965 website-instances (Table W2 in Web Appendix A.2), corresponding to 5,447 treatment websites.</p>
+<p><em>Description of variables.</em> Table W6 in Web Appendix B defines our variables of interest, which correspond to total usage, usage frequency, and usage intensity. Following Equation (1), weekly visits decompose into monthly unique visitors (available only at monthly resolution) and weekly visits per unique visitor; weekly page impressions decompose into weekly visits and page impressions per visit.</p>
+<p>Due to large differences in the values of each metric across websites and countries, we convert all total usage and usage frequency metrics (by adding 1 to avoid zero values) to their natural logarithms to capture relative (i.e., percentage) effects. Table W4 in Web Appendix A reports summary statistics and pairwise correlations on the final sample of 9,758 website-instances. Figure W2 in Web Appendix A shows the raw pre- and post-GDPR trends of weekly visits for the treatment and control groups.</p>
+<h3 id="description-of-approach-to-analyze-data">Description of Approach to Analyze Data</h3>
+<p>We examine GDPR’s effect on the various total usage metrics using a GSC estimator (Xu 2017). We estimate a separate GSC model for each treated website-instance and each metric; GDPR’s effect can thus vary freely across websites, forming the basis for our decomposition and heterogeneity analysis. We estimate GDPR’s effect on total usage and usage frequency metrics directly, and derive its effect on usage intensity from these estimates (see below).</p>
+<p><em>Description of methodology to analyze total usage and usage frequency metrics.</em> Following Xu (2017), we estimate the following regression model using the GSC to determine GDPR’s effect on online usage behavior:</p>
+<p>(2) <span class="math inline">\(\ln\left( Y_{m,t,wi} + 1 \right) = \ \delta_{m,wi,t}*Treated_{wi,t} + \alpha_{m,wi} + \gamma_{m,t} + \ \lambda_{m,wi}&#39;*f_{m,t} + \epsilon_{m,wi,t}\)</span></p>
+<p>where m indexes the total usage or usage frequency metric for<span class="math inline">\(\ Y\)</span> website-instance wi in week t (when the dependent variable is unique visitors, the scale of t is one month). <span class="math inline">\(Treated_{wi,t}\)</span> is a binary indicator variable: 1 if, in week t, website-instance wi needs to consider GDPR; otherwise, 0. The term <span class="math inline">\(\delta_{m,wi,t}\)</span> represents the GDPR’s effect on metric m for website-instance wi in week t, calculated as the gap between the observed outcome and the imputed counterfactual. Because we run separate models for each cumulative post-treatment period (e.g., 3 months, 18 months), we define <span class="math inline">\(\delta_{m,wi}\)</span> as the average treatment effect across the respective weeks within that specific window. The term <span class="math inline">\(\alpha_{m,wi}\)</span> is the website-instance fixed effect, and the term <span class="math inline">\(\gamma_{m,t}\)</span> is the time fixed effect. The term <span class="math inline">\(f_{t} = {\lbrack f_{1,t\ },f_{2,t},\ldots,f_{r,t}\rbrack\ }&#39;\)</span>is a vector of r unobserved common factors for metric m in week t, while <span class="math inline">\(\lambda_{wi}&#39; = \ {\lbrack\lambda_{1,wi\ },\lambda_{2,wi},\ldots,\lambda_{r,wi}\rbrack\ }&#39;\)</span> denotes the corresponding factor loadings for website-instance wi. Although the same factors influence the treated and control groups, each website-instance can have different factor loadings (<span class="math inline">\(f_{m,t} \in = \mathbb{R}^{r}\)</span>, <span class="math inline">\(\lambda_{m,wi}^{} \in \mathbb{R}^{r}\)</span>). We select the number of factors r by cross-validation, allowing between 1 and min (5, N-1) factors, where N is the number of website-instances included in the corresponding estimation sample.</p>
+<p>In all our model specifications, we impose additive two-way fixed effects: website-instance ﬁxed effects absorb time-constant cross-sectional differences, and time ﬁxed effects absorb common intertemporal changes (Xu 2017). <span class="math inline">\(\epsilon_{m,t,wi}\)</span> represents an unobserved idiosyncratic shock for metric m in week t for website-instance wi. We use Equation (2) and the control and treatment group assignment described in Figure 1 to calculate the treatment effect <span class="math inline">\(\delta_{m,wi,t}\)</span> for every website-instance wi, metric m, and post-treatment period t.</p>
+<p>To trace the treatment effect over time, we re-estimate the model for post-treatment windows of 3, 6, 9, 12, and 18 months after the GDPR’s enforcement, capturing GDPR’s short- and long-term effects.</p>
+<p>The GSC estimator constructs, for each treated website-instance, a synthetic control whose pre-treatment trajectory closely matches that of the treated instance, thereby relaxing the parallel-trends assumption (Abadie et al. 2010; Xu 2017). Following Abadie (2021), we build each donor pool from five control website-instances that belong to the same industry as the treated instance and exhibit the highest pre-treatment correlations with it (Web Appendix E.5 examines donor pool composition).</p>
+<p>We then determine GDPR’s effect on a website’s treated traffic, referred to as <span class="math inline">\(\mathrm{\Delta}_{m,w}\)</span>. For websites with one treated website-instance, the website-level effect equals the corresponding proportional instance effect, exp(<span class="math inline">\(\delta_{m,wi}\)</span>) - 1; for websites with two treated website-instances, it is the weighted average of the two proportional instance effects exp(<span class="math inline">\(\delta_{m,wi}\)</span>)-1 with the relative average sizes of the two treated website-instances in the entire pre-treatment period as weights. This weighting aggregates the instance-level proportional effects according to each treated instance’s pre-treatment share of the website’s treated traffic.</p>
+<p><em>Description of methodology to analyze usage intensity metrics.</em> Each usage intensity metric is the ratio of a total usage metric to a usage frequency metric (Table W6 in Web Appendix B). Because the treatment effects estimated with Equation (2) are on the log scale, we first convert them to proportional effects. We then construct a standardized index for the GDPR’s effect on each usage intensity metric by taking the ratio of these matched window-level proportional effects. (p indexes the post-treatment period, w the website):<br />
+<span class="math inline">\(\mathrm{\Delta}\ Visits\ per\ Unique\ Visitor_{p,w} = \frac{1\  + \ \mathrm{\Delta}\ Visits_{p,w}}{1\  + \ \mathrm{\Delta}\ Unique\ Visitors_{p,w}} - 1\)</span>, <span class="math inline">\({\mathrm{\Delta}\ Page\ Impressions\ per\ Visit}_{p,w} = \frac{1\  + \ \mathrm{\Delta}\ Page\ Impressions_{p,w}}{1\  + \ \mathrm{\Delta}\ Visits_{p,w}} - 1\)</span>. Web Appendix B derives the formulas.</p>
+<h2 id="results-of-empirical-study">RESULTS OF EMPIRICAL STUDY</h2>
+<h3 id="gdprs-effect-on-total-usage">GDPR’s Effect on Total Usage</h3>
+<p>In the 3 months following GDPR’s enforcement, treatment websites had 4.88% fewer mean weekly visits than control websites (see Table 2, Panel A). Over time, this decrease became even more substantial: by 18 months post-GDPR, mean weekly visits to treatment websites were 10.02% lower. The deepening is not an artifact of cumulating windows: re-estimated on non-cumulative periods, the effect peaks in months 7-9, coinciding with the CNIL’s €50 million Google fine, and the median effect shows no recovery (Web Appendix I).</p>
+<p>Because we estimate a separate treatment effect for each website, we characterize not only the average effect but also the entire distribution; the latter is unavailable in designs that recover only a single (average) effect. Three months post-GDPR, half the websites (50.06%) show no statistically detectable effect on weekly visits; by 18 months, only 21.17% remain undetected, while 54.87% show significantly negative and 23.96% significantly positive effects (p &lt; .05; Table 2, Panel A; Figure W3 in Web Appendix A). Two implications follow. First, analyses ending a few months after enforcement miss most of GDPR’s effect. Second, the GDPR widened the distribution rather than shifting it uniformly downward, and the persistence of a substantially positive affected share is informative: the privacy-salience channel predicts reallocation (see “Potential Mechanisms”).</p>
+<p>The results for page impressions are comparable: a 3.12% decrease (95% CI 2.37%–3.87%) at 3 months, a 9.28% decrease at 18 months, and an almost identical distributional shift (Table 2, Panel A; Web Appendix A). These findings resonate with Goldberg et al. (2024), who report an 11.7% decline in recorded page views at four months and estimate that the corresponding real effect lies between 0% and -8.1%. Lefrere et al. (2026), studying only news websites, report precisely estimated nulls for total traffic; our larger, cross-industry sample detects the decline.</p>
+<p>Together, these results support our expectation of an overall negative effect on total usage, with pronounced heterogeneity across websites.</p>
+<h3 id="decomposition-of-gdprs-effect-into-usage-frequency-and-usage-intensity">Decomposition of GDPR’s Effect into Usage Frequency and Usage Intensity</h3>
+<p>First, to understand the drivers of the overall decline in visits, we evaluate the relative trajectories of usage frequency (unique visitors) and usage intensity (visits per unique visitor) for the subsample of websites with available unique-visitor data. This analysis focuses on GDPR’s effect after 3 and 18 months (see Table 2, Panel B).</p>
+<ol type="1">
+<li><p><em>Unique Visitors</em>: Unique visitors decreased by 0.77%, three months post-GDPR, and by 6.61% after 18 months. Over time, total usage declines due to user loss.</p></li>
+<li><p><em>Visits per Unique Visitor</em>: Visits per unique visitor fell modestly, and the gap narrowed over time (-1.62% at 3 months to -0.59% at 18 months), indicating that remaining users were engaged nearly as much as before. The loss is one of users, not of engagement per user. We assess which mechanisms account for these patterns in the Potential Mechanisms section below.</p></li>
+</ol>
+<p>Next, we divided the websites into two groups based on whether they experienced an increase or a decrease in unique visitors (see Table 2, Panel B). By 18 months, 38.27% of websites gained unique visitors and 61.73% lost them. The direction of the average effect on visits per unique visitor is opposite across the two groups, and the opposing responses strengthen over time: Websites that gained unique visitors experienced a 6.46% average decrease in visits per unique visitor at 3 months, widening to 9.09% by 18 months. Conversely, websites that lost unique visitors experienced increases of 2.56% and 4.77%, respectively.</p>
+<p>Next, we decomposed the effect of the GDPR on page impressions into its effects on visits (usage frequency) and page impressions per visit (usage intensity). Average page impressions per visit increased by 1.97% (3 months) and 2.15% (18 months). The same offsetting directions hold (Table 2, Panel B): among websites with increased visits, page impressions per visit decreased (-4.58% at 18 months); among websites with decreased visits, page impressions per visit increased (+5.53%).</p>
+<p>Usage intensity thus partly counteracts usage frequency: among websites losing unique visitors, remaining users visited more often and engaged more per visit, while user-gaining websites experienced the opposite. This pattern also weighs against measurement error. GDPR-induced loss of cross-visit user identification would inflate unique visitor counts and mechanically depress per-user intensity (Lefrere et al. 2026). We observe the opposite, falling unique visitors alongside stable or rising intensity, which is inconsistent with this specific user-identification measurement error.</p>
+<p>Prior studies have not decomposed total usage into frequency and intensity. Hence, they could not have revealed these opposing trends. Yet their findings hint at them: Lefrere et al. (2026) find page views per user decline by roughly 3.9%, only in the long run, mirroring the slow build-up we document; and Goldberg et al. (2024) find recorded page views per visit increase by 4.50% at 4 months, the same compensating intensity pattern we find among websites losing visitors.</p>
+<h3 id="heterogeneity-of-gdprs-effect-across-website-characteristics">Heterogeneity of GDPR’s Effect Across Website Characteristics</h3>
+<p>The previous section showed that GDPR’s impact varied widely across websites. We now characterize this variation using website size (Table W5 in Web Appendix A) and six additional pre-GDPR website characteristics (Figure 2). The six characteristics capture users’ relationship to content (data-type sensitivity; hedonic versus utilitarian orientation), the website’s dependence on data (ad reliance; tracking intensity), and its institutional context (regulatory strictness; DPA enforcement capability). We interpret all estimates as descriptive associations: pre-GDPR characteristics are not randomly assigned, so the splits identify where GDPR effects concentrate, not causal moderation. Full definitions and decompositions appear in Web Appendix H.</p>
+<p>Table 2. Summary of the Effect of GDPR on Total Usage (Panel A) and Its Decomposition into Usage Frequency and Usage Intensity (Panel B)</p>
+<p><strong>Panel A. Total usage across post-treatment periods</strong></p>
+<div class="table-scroll"><table style="width:96%;">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 24%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 11%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th rowspan="2" style="text-align: center;"><strong>Metric</strong></th>
+<th rowspan="2" style="text-align: center;"><strong>Statistic</strong></th>
+<th colspan="5" style="text-align: center;"><strong>Post-Treatment Period</strong></th>
+</tr>
+<tr>
+<th style="text-align: center;"><strong>3 months</strong></th>
+<th style="text-align: center;"><strong>6 months</strong></th>
+<th style="text-align: center;"><strong>9 months</strong></th>
+<th style="text-align: center;"><strong>12 months</strong></th>
+<th style="text-align: center;"><strong>18 months</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="5">Visits</td>
+<td>Mean</td>
+<td style="text-align: right;">-4.88%</td>
+<td style="text-align: right;">-7.22%</td>
+<td style="text-align: right;">-9.07%</td>
+<td style="text-align: right;">-9.57%</td>
+<td style="text-align: right;">-10.02%</td>
+</tr>
+<tr>
+<td>Median</td>
+<td style="text-align: right;">-3.49%</td>
+<td style="text-align: right;">-5.54%</td>
+<td style="text-align: right;">-7.54%</td>
+<td style="text-align: right;">-8.24%</td>
+<td style="text-align: right;">-8.91%</td>
+</tr>
+<tr>
+<td>Share sig. positive</td>
+<td style="text-align: right;">17.74%</td>
+<td style="text-align: right;">19.97%</td>
+<td style="text-align: right;">20.16%</td>
+<td style="text-align: right;">20.80%</td>
+<td style="text-align: right;">23.96%</td>
+</tr>
+<tr>
+<td>Share sig. negative</td>
+<td style="text-align: right;">32.20%</td>
+<td style="text-align: right;">42.81%</td>
+<td style="text-align: right;">50.48%</td>
+<td style="text-align: right;">53.25%</td>
+<td style="text-align: right;">54.87%</td>
+</tr>
+<tr>
+<td>Share not significant</td>
+<td style="text-align: right;">50.06%</td>
+<td style="text-align: right;">37.22%</td>
+<td style="text-align: right;">29.36%</td>
+<td style="text-align: right;">25.95%</td>
+<td style="text-align: right;">21.17%</td>
+</tr>
+<tr>
+<td rowspan="5">Page Impressions</td>
+<td>Mean</td>
+<td style="text-align: right;">-3.12%</td>
+<td style="text-align: right;">-4.83%</td>
+<td style="text-align: right;">-6.33%</td>
+<td style="text-align: right;">-6.48%</td>
+<td style="text-align: right;">-9.28%</td>
+</tr>
+<tr>
+<td>Median</td>
+<td style="text-align: right;">-2.75%</td>
+<td style="text-align: right;">-3.92%</td>
+<td style="text-align: right;">-5.44%</td>
+<td style="text-align: right;">-6.04%</td>
+<td style="text-align: right;">-9.29%</td>
+</tr>
+<tr>
+<td>Share sig. positive</td>
+<td style="text-align: right;">18.79%</td>
+<td style="text-align: right;">22.73%</td>
+<td style="text-align: right;">23.98%</td>
+<td style="text-align: right;">25.61%</td>
+<td style="text-align: right;">24.64%</td>
+</tr>
+<tr>
+<td>Share sig. negative</td>
+<td style="text-align: right;">27.74%</td>
+<td style="text-align: right;">35.83%</td>
+<td style="text-align: right;">42.23%</td>
+<td style="text-align: right;">44.90%</td>
+<td style="text-align: right;">51.44%</td>
+</tr>
+<tr>
+<td>Share not significant</td>
+<td style="text-align: right;">53.47%</td>
+<td style="text-align: right;">41.44%</td>
+<td style="text-align: right;">33.79%</td>
+<td style="text-align: right;">29.49%</td>
+<td style="text-align: right;">23.92%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Panel B. Decomposition into usage frequency and usage intensity</strong></p>
+<div class="table-scroll"><table style="width:96%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 11%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th rowspan="2" style="text-align: center;"><strong>Component</strong></th>
+<th rowspan="2" style="text-align: center;"><strong>Metric</strong></th>
+<th rowspan="2" style="text-align: center;"><strong>Websites</strong></th>
+<th colspan="3" style="text-align: center;"><strong>3 months</strong></th>
+<th colspan="3" style="text-align: center;"><strong>18 months</strong></th>
+</tr>
+<tr>
+<th style="text-align: center;"><strong>Share of Websites</strong></th>
+<th style="text-align: center;"><strong>Median Effect</strong></th>
+<th style="text-align: center;"><strong>Mean Effect</strong></th>
+<th style="text-align: center;"><strong>Share of Websites</strong></th>
+<th style="text-align: center;"><strong>Median Effect</strong></th>
+<th style="text-align: center;"><strong>Mean Effect</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="9"><em><strong>Visits = Unique Visitors × Visits per Unique Visitor</strong></em></td>
+</tr>
+<tr>
+<td>Usage Frequency</td>
+<td>Unique Visitors</td>
+<td>–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">-1.24%</td>
+<td style="text-align: right;">-0.77%</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">-6.65%</td>
+<td style="text-align: right;">-6.61%</td>
+</tr>
+<tr>
+<td rowspan="3">Usage Intensity</td>
+<td rowspan="3">Visits per Unique Visitor</td>
+<td>All treatment websites</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">-2.62%</td>
+<td style="text-align: right;">-1.62%</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">-2.81%</td>
+<td style="text-align: right;">-0.59%</td>
+</tr>
+<tr>
+<td>Websites gaining unique visitors</td>
+<td style="text-align: right;">46.60%</td>
+<td style="text-align: right;">-6.19%</td>
+<td style="text-align: right;">-6.46%</td>
+<td style="text-align: right;">38.27%</td>
+<td style="text-align: right;">-9.37%</td>
+<td style="text-align: right;">-9.09%</td>
+</tr>
+<tr>
+<td>Websites losing unique visitors</td>
+<td style="text-align: right;">53.40%</td>
+<td style="text-align: right;">+1.23%</td>
+<td style="text-align: right;">+2.56%</td>
+<td style="text-align: right;">61.73%</td>
+<td style="text-align: right;">+1.39%</td>
+<td style="text-align: right;">+4.77%</td>
+</tr>
+<tr>
+<td colspan="9"><em><strong>Page Impressions = Visits × Page Impressions per Visit</strong></em></td>
+</tr>
+<tr>
+<td>Usage Frequency</td>
+<td>Visits</td>
+<td>–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">-3.49%</td>
+<td style="text-align: right;">-4.88%</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">-8.91%</td>
+<td style="text-align: right;">-10.02%</td>
+</tr>
+<tr>
+<td rowspan="3">Usage Intensity</td>
+<td rowspan="3">Page Impressions per Visit</td>
+<td>All treatment websites</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">+0.56%</td>
+<td style="text-align: right;">+1.97%</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">+0.28%</td>
+<td style="text-align: right;">+2.15%</td>
+</tr>
+<tr>
+<td>Websites gaining visits</td>
+<td style="text-align: right;">40.69%</td>
+<td style="text-align: right;">-2.92%</td>
+<td style="text-align: right;">-2.44%</td>
+<td style="text-align: right;">33.30%</td>
+<td style="text-align: right;">-4.87%</td>
+<td style="text-align: right;">-4.58%</td>
+</tr>
+<tr>
+<td>Websites losing visits</td>
+<td style="text-align: right;">59.31%</td>
+<td style="text-align: right;">+3.07%</td>
+<td style="text-align: right;">+5.05%</td>
+<td style="text-align: right;">66.70%</td>
+<td style="text-align: right;">+3.11%</td>
+<td style="text-align: right;">+5.53%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notes: Panel A reports the effect of GDPR on total usage across the five post-treatment periods; Panel B decomposes the effect into usage frequency and usage intensity (Total Usage = Usage Frequency × Usage Intensity; Table W6 in Web Appendix B) for the 3- and 18-month periods. We estimate one GSC model per treated website-instance and aggregate into a website-level effect via a traffic-share-weighted average. Mean and median effects are computed across all treated websites. In Panel A, the shares are the fractions of websites with significantly positive, significantly negative, and no significant effect (p &lt; .05). In Panel B, websites are classified as gaining or losing users (visits) by the sign of the website’s estimated GSC treatment effect on the usage frequency metric; “Share of Websites” is the fraction of treated websites in each group. N = 5,790 treated websites for visits and page impressions (Tables W2 and W3 in Web Appendix A.2); unique-visitor-based metrics use the subsample of websites whose unique visitors are reported in every month of the observation period (5,447 treated websites; Table W2 in Web Appendix A.2). Because Panel B is multiplicative at the website level and the frequency metrics use the unique visitor subsample, the averaged percentages are not additive across the decomposition.</p>
+<p><em>Website size.</em> We divided websites into deciles by global, country, and industry ranks; Table W5 in Web Appendix A reports the industry-rank decile profile (global and country ranks yield similar results). These size patterns are descriptive: we cannot fully disentangle the resource- and compliance-based explanation from differential measurement quality across the size distribution, although the non-monotone profile and the near-absence of direct SimilarWeb integration among large websites leave little room for a measurement account (Web Appendix D).</p>
+<p>The size effect is non-monotone. The smallest websites suffered by far the most: the bottom decile lost 21.49% of visits after 18 months. But the largest websites were not spared: the top decile declined by 9.04% at 18 months, more than the mid-sized deciles, which were least affected (deciles two through five: -5.8% to -7.3% at 18 months).</p>
+<p>Re-estimating without the 1,000-weekly-visits threshold yields even more negative effects, confirming that low-traffic websites were hit hardest (Web Appendix C).</p>
+<p>The vulnerability of small websites aligns with prior evidence of regulatory burdens concentrated among smaller players; only the decile partition reveals the upper tail, and the pattern is consistent with pressure toward increased market concentration (Campbell et al. 2015; Goldberg et al. 2024; Johnson et al. 2023; Peukert et al. 2022).</p>
+<p>Users of larger, more valued websites have stronger reasons to continue, and larger websites more readily obtained consent (Campbell et al. 2015; Goldberg et al. 2024); that the largest websites nevertheless declined more is consistent with public scrutiny concentrating on the most prominent data collectors (see “Potential Mechanisms”).</p>
+<p>Figure 2 compares websites with high versus low values of the six characteristics across the five post-treatment windows. Two patterns organize the results: the heterogeneity concerns magnitude rather than direction (both groups decline for every characteristic), and the gaps are persistent—none disappear by 18 months.</p>
+<p><em>Content</em>. The content characteristics provide the clearest signal. Hedonic websites declined substantially more than utilitarian websites from the outset, with a persistent gap (-15.2% versus -8.1% at 18 months). Websites in privacy-sensitive industries declined less across all horizons, and the gap widened (-7.3% versus -12.4% at 18 months). These patterns point to a privacy-calculus mechanism: users move away from discretionary, easily substitutable content while remaining with websites whose services justify the data relationship. The smaller decline among privacy-sensitive websites is consistent with a privacy-control channel (reassurance where data are most sensitive). Because data-type sensitivity is measured at the industry level, this pattern reflects a between-industry association (Web Appendix H).</p>
+<p><em>Business model</em>. The raw splits are counterintuitive: ad-light websites declined more than ad-heavy websites at every horizon (-10.6% versus -7.5% at 18 months), and low-tracking websites more than high-tracking websites (-9.7% versus -7.8% at 18 months). Rather than a simple exposure account, ad reliance and tracking intensity appear to proxy for commercial maturity: ad- and tracker-heavy websites are larger, more professionalized, and better able to implement consent and adapt. Conditional on size, EU-user share, and industry, the ad-reliance and tracking gaps attenuate, whereas the hedonic and sensitivity associations persist (Web Appendix H).</p>
+<p><em>Regulatory environment.</em> Websites facing stricter regulations declined somewhat more (-9.7% versus -7.7% at 18 months). Websites answering to better-resourced data-protection authorities were indistinguishable in the first months (-4.3% versus -4.1%), but a gap emerges as the decline deepens. Thus, institutional pressure gradually amplifies GDPR’s effects rather than discontinuously upon enforcement.</p>
+<p>Figure 2 concerns weekly visits; Web Appendix H repeats the analysis for the remaining metrics. The heterogeneity operates primarily through usage frequency: where a characteristic separates websites, it separates them by how many users they lose, not by how intensively remaining users engage. For example, hedonic websites lose 12.5% of their unique visitors within 18 months, compared with 4.0% for utilitarian websites. Usage-intensity effects are generally close to zero, with one exception: among hedonic websites, visits per unique visitor increase in the unconditional split; the pattern is not robust to conditioning or precision weighting, and we do not interpret it (Web Appendix H).</p>
+<figure>
+<img loading="lazy" src="fig/media/image1.png" />
+<figcaption><p>Figure 2. Comparison of GDPR’s Effect on Weekly Visits for Values of Six Website Characteristics</p></figcaption>
+</figure>
+<p>Notes: Each panel shows the average effect of GDPR on weekly visits, in percent, for websites with high versus low values of a single pre-GDPR website characteristic, across the five cumulative post-treatment periods. Effects are website-level GSC estimates; error bars = 95% confidence intervals. Websites are split at the median of each characteristic, except homepage ad intensity (top quartile) and content orientation (High = hedonic). The splits are descriptive, not causal. Group means equal the entries of Table W23 in Web Appendix H.</p>
+<p><em>Treatment intensity: EU-user share</em>. The most direct characteristic is a website’s exposure to the regulation itself: the share of its pre-GDPR traffic from EU users. Because websites with different EU-user shares differ systematically in domicile, industry, and size, cross-website comparisons conflate exposure with composition. We therefore exploit variation within websites: for the 1,104 non-EU websites with both EU-user and non-EU-user traffic (Web Appendices G and E), we compare each website’s EU traffic with its own non-EU traffic, so that any website-level effect affects both streams alike. Grading this contrast by EU-user share (276 websites per quartile) yields a strictly monotone exposure effect in the quartile medians: in group means, the lowest quartile shows no significant effect at 3 months (-0.9%), while the highest quartile loses 19.2%. Unlike the descriptive splits, this contrast has a causal interpretation: a confounding effect would have to differentially affect the same website’s EU and non-EU traffic, in proportion to EU exposure (for the same geographic-source identification using comparable SimilarWeb data, see Congiu et al. 2022). Any spillover on non-EU traffic would shrink the gap, so the estimates are conservative (Robustness). In short, the more a website depended on EU users, the more usage it lost—providing strong evidence that the decline follows the regulation itself, rather than generic unobserved shocks hitting particular websites.</p>
+<h3 id="potential-mechanisms">Potential Mechanisms</h3>
+<p>The evidence assembled so far—the aggregate decline and its deepening (Table 2, Panel A), the decomposition (Table 2, Panel B), heterogeneity (Figure 2), and the exposure gradient—allows us to assess the mechanisms (Table 1). We consider each in turn.</p>
+<p><em>Consent friction</em>. Websites responded to the regulation visibly and quickly: the share of websites displaying a cookie consent banner jumped by 23 percentage points at the enforcement of the GDPR (from 38.9% to 61.9%; Web Appendix J). Yet the friction these interfaces create explains little of the decline. The weeks around a website’s own cookie consent banner adoption carry a usage cost on the order of one to two percent, an association we do not read causally, and privacy-policy adoption, which changes no interface, shows no effect at all, an informative placebo test. Bounce rates, the most direct behavioral trace of users turned away at the door, remain essentially flat (median change of -0.6 to -1.0 percentage points), while the number of bouncing visitors falls in step with total traffic: websites lost arrivals, not arrivals-who-bounce. Mobile-heavy websites, where consent dialogs are most intrusive, declined no more than desktop-oriented ones (equivalence tests; Web Appendix H). Pre- and post-GDPR adopters of consent infrastructure are statistically indistinguishable across all post-treatment periods (Web Appendix J). If consent friction drove the decline, usage should have dropped most sharply at enforcement and recovered as users habituated. We observe the opposite: no break at the enforcement cookie consent banner wave, and the decline deepens for another year. Consent friction is real, but it shaped the transition, not the trajectory.</p>
+<p><em>Restricted user acquisition</em>. The anatomy of the decline is consistent with restricted user acquisition: the loss runs through usage frequency; websites shed unique visitors, while the users who remain engage, if anything, more intensively; and every characteristic gap in Figure 2 operates through usage frequency rather than intensity (Web Appendix H). Together with the flat visit duration and the unchanged bounce rate (Web Appendix J), this pattern is difficult to reconcile with degraded retention or with consent friction, which would surface as users turned away at the door rather than as fewer arrivals. What the usage frequency pattern cannot do is separate restricted acquisition from privacy salience, because both operate by reducing the number of users. Distinguishing a mechanical loss of acquisition channels from users’ deliberate re-sorting would require data linking traffic sources or individual consent choices to subsequent visits, which our data do not permit.</p>
+<p><em>Privacy salience.</em> Three patterns suggest that part of the response reflects users deliberately re-sorting their usage as the regulation made data relationships salient. First, the GDPR produced winners: by 18 months, roughly a quarter of websites show significantly positive effects, while the share without a detectable effect more than halves. Usage was reallocated rather than uniformly suppressed. Second, the sorting follows content: hedonic websites lose the most, privacy-sensitive industries lose the least, and the largest websites, the most scrutinized data collectors, decline more than mid-sized ones. Third, the timing tracks the enforcement regime: the decline deepens through the first enforcement wave, peaking in months 7-9 around the first major fine, whose association with usage operated EU-wide rather than only in France (Web Appendix J). The deepening at the fine is not a second wave of consent friction: consent-interface adoption concentrated at enforcement and rose only gradually thereafter, with no discrete jump around the fine (Web Appendix J). The salience at work is thus the sustained attention that enforcement and its coverage maintain over data practices, acting upstream on whether a user visits, rather than the momentary awareness resolved at the cookie consent banner. These patterns are consistent with a privacy-salience mechanism operating through the privacy calculus (Dinev and Hart 2006).</p>
+<p><em>Privacy control.</em> The positive side of the distribution bears on the privacy control effect (Table 1). The websites that saw usage increase over 18 months, the smaller declines in privacy-sensitive industries, and the rising intensity among remaining users are the patterns this effect predicts. Because privacy control and the reassuring branch of privacy salience both operate through trust, our website-level data cannot distinguish between the two channels.</p>
+<p><em>Retention.</em> We find little evidence supporting degraded retention as an important lasting mechanism: duration per visit is essentially unchanged (Web Appendix J), and pages per visit rise, most among websites losing users (Table 2, Panel B).</p>
+<p>The persistence of the decline sharpens this picture. Websites’ compliance activity largely normalized within months (Johnson et al. 2023), yet usage never recovered, which reflects a persistent effect rather than a temporary transition cost. We return to the acquisition-versus-salience limitation in the Discussion.</p>
+<h2 id="robustness-of-results-of-empirical-study">ROBUSTNESS OF RESULTS OF EMPIRICAL STUDY</h2>
+<h3 id="identifying-assumptions-and-robustness-tests">Identifying Assumptions and Robustness Tests</h3>
+<p>The validity of the GSC estimator relies on several key identifying assumptions. Table W16 in Web Appendix G summarizes the assumptions, challenges, and the full set of tests; here, we highlight the most consequential.</p>
+<p><em>Donor Pool</em>. The donor pool must yield a good synthetic control group (Abadie et al. 2010; Abadie 2021). We match each treated website-instance to five industry peers by pre-treatment correlation, and confirm the effect is unchanged when we drop the industry requirement, match on EU-user share, or use ten controls instead of five (Web Appendix E.5).</p>
+<p><em>No Anticipation.</em> The treatment coincides with the GDPR’s enforcement (May 25th, 2018). Because a few websites may have complied early or late (Perunicic 2018), we re-estimate after removing the 30 days before and after enforcement; both the short- and long-term effects on weekly visits are unchanged (Web Appendix I).</p>
+<p><em>No Interference (SUTVA).</em> The control group, non-EU websites’ non-EU user traffic (Cell 4 in Figure 1), must be unaffected by the GDPR. The central threat is that non-EU websites voluntarily adopt uniform GDPR-compliant standards, thereby spilling over onto the control group.</p>
+<p>First, a panel-differences estimator (Eichenbaum et al. 2024) uses each website as its own control (the same calendar week of the previous year), relying on no cross-website control group; it reproduces our main estimate to within 0.2 percentage points at 12 months (-9.76% versus -9.57% in Table 2; Web Appendix G.3).</p>
+<p>Second, a within-website difference-in-differences comparing non-EU websites’ EU-user traffic (Cell 3) with their own non-EU user traffic (Cell 4) yields slightly more negative effects (Web Appendix G.1), the opposite of what a contaminated control group would produce.</p>
+<p>Further tests in Table W16—dose-response in pre-GDPR EU exposure and a regression of control-group traffic on it—are consistent with limited spillover (Web Appendix E.3). Any residual spillover would attenuate the measured gap, so our estimates are conservative. The converse threat—EU websites relocating to non-EU domains—is addressed with a stricter control group of confirmed non-EU-domain websites, again finding no significant difference (Web Appendix E.4).</p>
+<p><em>Unconfoundedness:</em> We finally assume the GDPR did not coincide with other major changes in confounding factors. We find no differential EU versus non-EU changes in internet speed, internet access, or device usage (Web Appendix F.1), and an inventory of contemporaneous privacy regulations and salience events (e.g., the CCPA) confirms that none binds the control group in a way confounded with the enforcement date (Web Appendix F.2). As in any non-experimental design, we cannot fully rule out unobserved contemporaneous factors.</p>
+<p><em>Estimator and Specification Robustness</em></p>
+<p>Table W16 in Web Appendix G reports five further estimator- and specification-robustness checks, all pointing the same way. The effect is unchanged under the original synthetic control estimator (Web Appendix G.2) and under a pooled GSC (common factor structure across all website-instances; within 3 percentage points at every time horizon; Web Appendix G.3). It is robust to functional form: OLS on log(Y), Poisson, and Negative Binomial (addressing the log(Y+1) transformation and structural zeros) all overlap the baseline, as does re-estimating at monthly rather than weekly resolution (Web Appendices G.4 and G.5). Finally, in-time placebo tests with fake enforcement dates from October 2017 to April 2018 produce effects indistinguishable from zero (Web Appendix G.6).</p>
+<h2 id="general-discussion">GENERAL DISCUSSION</h2>
+<p>We analyzed the impact of the GDPR on online usage behavior, using data from 6,387 websites across 24 industries over 18 months post-GDPR. Covering over 2.6 trillion website visits, our data enabled a detailed exploration of the effect’s heterogeneity and its development over time.</p>
+<p>Overall, the GDPR reduced usage, and the effect deepened over time—weekly visits fell by 4.88% at 3 months and 10.02% at 18 months post-GDPR, with page impressions showing similar patterns—yet nearly a quarter of websites ultimately showed significant positive effects. The average decline itself confirms the direction documented in prior work (Goldberg et al. 2024; Lefrere et al. 2026); our contribution lies in decomposing that average and documenting its persistence. Decomposing total usage revealed opposing effects: usage frequency declined increasingly over time while the intensity decline moderated, and websites that gained (lost) users experienced decreasing (increasing) intensity—websites either struggle to attract users or to keep them engaged. Effects also varied systematically with the mechanisms’ proxies: declines concentrated among hedonic websites and the smallest websites (consistent with increased market concentration), were attenuated where data are most sensitive, and deepened with enforcement, not with the GDPR compliance deadline.</p>
+<p>Because usage metrics such as visits and page impressions are key revenue drivers for e-commerce and ad-financed websites (Zhou et al. 2025), the persistent usage decline points to the trade-off privacy laws bring to the fore: designed to strengthen privacy protection, they can also impose business costs that may ultimately be passed on to users.</p>
+<h3 id="theoretical-implications">Theoretical Implications</h3>
+<p>Together, our findings provide an important assessment of how privacy laws such as the GDPR alter user interactions with websites. Though we find an overall decline in usage frequency, the heterogeneity of the effects across websites suggests that rather than uniformly reducing their browsing, users may be reallocating some of their online activity, potentially spending more time on websites they trust or perceive as offering greater value (for related evidence that GDPR transparency can positively affect consumer engagement and consent, see Godinho de Matos and Adjerid 2022). This potential reallocation is consistent with two usage frequency-effect channels—restricted user acquisition and enforcement-driven salience—while the evidence provides little support for consent friction and degraded retention as lasting drivers. Post-GDPR, users may also prefer websites where they have already “paid” a cost in data or granted consent (Arkes and Blumer 1985).</p>
+<p>Our findings also underscore the importance of a long-term perspective: the effects intensified well into the second year. In contrast to Lefrere et al. (2026), who find a rebound in third-party cookie usage, we observe no rebound in total usage or usage frequency—the challenges may be longer-lasting than previously thought. Only usage intensity rebounds, suggesting that the remaining users engage more deeply with websites. That the decline deepens rather than fades contradicts a simple adaptation account and is consistent with enforcement-driven privacy salience.</p>
+<h3 id="managerial-implications">Managerial Implications</h3>
+<p>Our findings carry implications for all stakeholders in the online ecosystem. Websites face persistent rather than transitory losses, concentrated among smaller players, and diverge in which effect they lose. So mitigation strategies could explore targeting the failing effect: potential acquisition remedies (e.g., rebuilding consented acquisition channels such as contextual advertising, owned media, and opt-in email) where users are lost; engagement remedies where usage intensity falls; and revenue diversification where ad-financed models come under pressure. Advertisers face smaller reachable audiences but can exploit heterogeneity by combining large, resilient websites with niche websites that exhibit higher average usage intensity and thus, potentially, more attentive remaining users. Users gained control and awareness of the data “price” of free services, purchased with some consent friction. Regulators, finally, should weigh the persistence and unevenness of the effects: one-size-fits-all rules risk disproportionately burdening smaller businesses as GDPR-style regulations spread.</p>
+<h3 id="limitations-and-directions-for-future-research">Limitations and Directions for Future Research</h3>
+<p>Our results rest on the assumption that our control group was unaffected by GDPR. While we find substantial support for this assumption, particularly when analyzing data 18 months post-GDPR, a moderate spillover effect may have occurred during the earlier stages of GDPR implementation (within the first 3 months post-GDPR), particularly for websites with a high share of EU users. As a result, our estimates could be a lower bound of GDPR’s true effect. Two potential biases run in opposite directions: GDPR-induced measurement error would overstate the decline, whereas control-group spillover would understate it, so they exert countervailing pressures on our net estimate (Web Appendix E.6).</p>
+<p>Moreover, a potential source of measurement error arises from non-consenting users post-GDPR. The regulation allows users to decline consent for data collection, which could create discrepancies between actual and recorded online user behavior. Researchers have addressed this in various ways: Goldberg et al. (2024) use a selection model; Lefrere et al. (2026) rely on Alexa data gathered without cookies. We similarly use SimilarWeb, which aggregates its browser extension and first-party web analytics data and is designed to account for non-consenting users (Web Appendix D). SimilarWeb yields results similar to a selection model, and consent-independent AGOF ground-truth data provide corroborating evidence against a large measurement error (Web Appendix D).</p>
+<p>Finally, our evidence for the mechanism is constrained by the website-level nature of our data. The decline in usage frequency is consistent with both restricted user acquisition and enforcement-driven privacy salience, and the two cannot be separated at the website level. Distinguishing them conclusively would require data linking traffic sources or individual users’ consent choices to their subsequent browsing—for example, panel data on new versus returning visitors. Such data would also enable future work to directly test the selection logic behind the intensity offset. Our heterogeneity estimates, though mechanism-guided, remain descriptive associations rather than causal moderation effects.</p>
+<h2 id="references">REFERENCES</h2>
+<p>Abadie A (2021) Using synthetic controls: Feasibility, data requirements, and methodological aspects. <em>J. Econom. Literature</em>. 59(2):391-425.</p>
+<p>Abadie A, Diamond A, Hainmueller J (2010) Synthetic control methods for comparative case studies: Estimating the effect of California’s tobacco control program. <em>J. Amer. Statist. Assoc</em>. 105(490):493-505.</p>
+<p>Acquisti A (2024) The economics of privacy at a crossroads. In: Goldfarb A, Tucker CE, eds. <em>The Economics of Privacy</em>. Univ. Chicago Press, Chicago.</p>
+<p>Aridor G, Che Y-K, Salz T (2023) The effect of privacy regulation on the data industry: Empirical evidence from GDPR. <em>RAND J. Econom.</em> 54(4):695-730.</p>
+<p>Arkes HR, Blumer C (1985) The psychology of sunk cost. <em>Organ. Behav. Human Decision Processes</em>. 35(1):124-140.</p>
+<p>Bradford A (2020) <em>The Brussels effect: How the European Union rules the world.</em> Oxford University Press, USA.</p>
+<p>Campbell J, Goldfarb A, Tucker CE (2015) Privacy regulation and market structure. <em>J. Econom. Management Strategy</em>. 24(1):47-73.</p>
+<p>Congiu R, Sabatino L, Sapi G (2022) The impact of privacy regulation on web traffic: Evidence from the GDPR. <em>Inform. Econom. Policy</em> 61:101003.</p>
+<p>Degeling M, Utz C, Lentzsch C, Hosseini H, Schaub F, Holz T (2019) We value your privacy ... now take some cookies: Measuring the GDPR’s impact on web privacy. <em>Proc. 2019 Network and Distributed System Security Sympos</em>.</p>
+<p>Dinev T, Hart P (2006) An extended privacy calculus model for e-commerce transactions. <em>Inform. Systems Res</em>. 17(1):61-80.</p>
+<p>Dubé JP, Lynch JG, Bergemann D, Demirer M, Goldfarb A, Johnson G, Lambrecht A, Lin T, Tuchman A, Tucker C (2025) The intended and unintended consequences of privacy regulation for consumer marketing. <em>Marketing Sci. 44(5):975-984.</em></p>
+<p>Eichenbaum M, Godinho de Matos M, Lima F, Rebelo S, Trabandt M (2024) Expectations, infections, and economic activity. <em>J. Political Econom.</em> 132(8):2571-2611.</p>
+<p>European Commission (2008) Flash Eurobarometer 226: Data protection in the European Union - Data controllers’ perceptions. Analytical report. The Gallup Organization, Brussels. Available from <a href="https://europa.eu/eurobarometer/surveys/detail/666">https://europa.eu/eurobarometer/surveys/detail/666</a>.</p>
+<p>Godinho de Matos M, Adjerid I (2022) Consumer consent and firm targeting after GDPR: The case of a large telecom provider. <em>Management Sci.</em> 68(5):3330-3378.</p>
+<p>Goldberg S, Johnson G, Shriver S (2024) Regulating privacy online: An economic evaluation of the GDPR. <em>Amer. Econom. J.: Econom. Policy</em>. 16(1):325-358.</p>
+<p>Goldfarb A, Tucker CE (2011) Privacy regulation and online advertising. <em>Management Sci</em>. 57(1):57-71.</p>
+<p>Jia J, Jin GZ, Wagman L (2021) The short-run effects of the General Data Protection Regulation on technology venture investment. <em>Marketing Sci.</em> 40(4):661-684.</p>
+<p>Johnson G (2023) Economic research on privacy regulation: Lessons from the GDPR and beyond. In: Goldfarb A, Tucker CE, eds. <em>The Economics of Privacy</em>. Univ. Chicago Press, Chicago.</p>
+<p>Johnson G, Shriver S, Goldberg SG (2023) Privacy &amp; market concentration: Intended &amp; unintended consequences of the GDPR. <em>Management Sci</em>. 69(10):5695-5721.</p>
+<p>Lee D, Hosanagar K (2019) How do recommender systems affect sales diversity? A cross-category investigation via randomized field experiment. <em>Inform. Systems Res.</em> 30(1):239-259.</p>
+<p>Lefrere V, Warberg L, Cheyre C, Marotta V, Acquisti A (2026) Does privacy regulation harm content providers? A longitudinal analysis of the impact of the GDPR. <em>Management Sci.</em> 72(3):1727-1747.</p>
+<p>Libert T, Graves L, Kleis Nielsen R (2018) Changes in third-party content on European news websites post-GDPR. <em>Reuters Institute for the Study of Journalism</em>.</p>
+<p>Ma D, Hashim MJ, Wang Q (2026) Mitigating privacy tension: The role of active privacy transparency in privacy granting, trust decline, and negative word-of-mouth. <em>Inform. Systems Res</em>. Forthcoming.</p>
+<p>Miller KM, Lukic K, Skiera B (2026) The impact of the General Data Protection Regulation (GDPR) on online tracking. <em>Internat. J. Res. Marketing</em> 43(1):48-70.</p>
+<p>Perunicic K (2018) Report: Only 34% of websites in the EU are ready for GDPR. Available from https://www.vpnmentor.com/blog/report-only-34-percent-of-websites-in-the-eu-are-ready-for-gdpr.</p>
+<p>Peukert C, Bechtold S, Batikas M, Kretschmer T (2022) Regulatory spillovers and data governance: Evidence from the GDPR. <em>Marketing Sci.</em> 41(4):746-768.</p>
+<p>Tucker CE (2013) Social networks, personalized advertising, and privacy controls. <em>J. Marketing Res.</em> 50(5):546-562.</p>
+<p>Utz C, Degeling M, Fahl S, Schaub F, Holz T (2019) (Un)informed consent: Studying GDPR consent notices in the field. <em>Proc. 2019 ACM SIGSAC Conf. Comput. Comm. Security</em> (ACM, New York), 973-990.</p>
+<p>Wang P, Jiang L, Yang J (2024) The early impact of GDPR compliance on display advertising: The case of an ad publisher. <em>J. Marketing Res</em>. 61(1):70-91.</p>
+<p>Warberg L, Lefrere V, Cheyre C, Acquisti A (2023) Trends in privacy dialog design after the GDPR: The impact of industry and government actions. <em>Proc. 22nd Workshop Privacy Electronic Soc.</em> (ACM, New York), 107-121.</p>
+<p>Xu H, Dinev T, Smith HJ, Hart P (2011) Information privacy concerns: Linking individual perceptions with institutional privacy assurances. <em>J. Assoc. Inform. Systems</em> 12(12):798-824.</p>
+<p>Xu Y (2017) Generalized synthetic control method: Causal inference with interactive fixed effects models. <em>Political Anal</em>. 25(1):57-76.</p>
+<p>Zhou M, Abhishek V, Kennedy EH, Srinivasan K, Sinha R (2025) Linking clicks to bricks: Understanding the effects of email advertising on multichannel sales. <em>Inform. Systems Res.</em> 36(1):225-238.</p>
+            </article>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Klaus Miller</p>
+        </footer>
+    </div>
+</body>
+</html>
