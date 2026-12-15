@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Much Ad Viewability is Enough? The Effect of Display Ad Viewability on Advertising Effectiveness (full text) - Klaus Miller</title>
+    <meta name="description" content="Full text of &quot;How Much Ad Viewability is Enough? The Effect of Display Ad Viewability on Advertising Effectiveness&quot; by Christina Uhl, Nadia Abou Nabout, Klaus M. Miller.">
+    <meta name="citation_title" content="How Much Ad Viewability is Enough? The Effect of Display Ad Viewability on Advertising Effectiveness">
+    <meta name="citation_author" content="Uhl, Christina">
+    <meta name="citation_author" content="Abou Nabout, Nadia">
+    <meta name="citation_author" content="Miller, Klaus M.">
+    <meta name="citation_publication_date" content="2020">
+    <meta name="citation_pdf_url" content="https://klausmiller.github.io/papers/pdf/how-much-ad-viewability-is-enough.pdf">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../fulltext.css">
+    <script>
+      window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' }, chtml: { scale: 0.95 } };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" async></script>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="../../index.html" class="name">Klaus Miller</a>
+            <ul>
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../research.html" class="active">Research</a></li>
+                <li><a href="../../talks.html">Talks</a></li>
+                <li><a href="../../awards.html">Awards &amp; Service</a></li>
+                <li><a href="../../teaching.html">Teaching</a></li>
+                <li><a href="../../media.html">Impact</a></li>
+                <li><a href="../../contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <main class="fulltext">
+            <p class="ft-back"><a href="../../research.html">&larr; All papers</a></p>
+            <h1 class="ft-title">How Much Ad Viewability is Enough? The Effect of Display Ad Viewability on Advertising Effectiveness</h1>
+            <p class="ft-authors">Christina Uhl, Nadia Abou Nabout, Klaus M. Miller</p>
+            <p class="ft-status">Working paper, August 2020</p>
+            <p class="ft-links"><a href="../pdf/how-much-ad-viewability-is-enough.pdf">PDF</a> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3680492">SSRN</a> <a href="https://arxiv.org/abs/2008.12132">arXiv</a></p>
+            <p class="ft-note">Working paper (August 2020). This web version is based on the original paper; if anything differs, the <a href="../pdf/how-much-ad-viewability-is-enough.pdf">PDF</a> is the authoritative version.</p>
+            <details class="ft-authornote">
+                <summary>Author information and acknowledgments</summary>
+                <p>The authors acknowledge helpful comments from Elea Feit, PK Kannan, Carl Mela, and Bernd Skiera, as well as conference participants at EMAC 2017 and 2018 and EMAC 2018 Doctoral Colloquium, Marketing Science Conference 2017 and 2018, Passau Digital Marketing Conference 2018, Theory + Practice in Marketing (TPM) Conference 2018, and seminar participants at Goethe University Frankfurt 2018 and Facebook 2018. The authors did not receive any third-party funding for this project. All remaining errors are our own.</p>
+            </details>
+            <section class="ft-abstract">
+                <h2>Abstract</h2>
+<p>A large share of all online display advertisements (ads) are never seen by a human. For instance, an ad could appear below the page fold, where a user never scrolls. Yet, an ad is essentially ineffective if it is not at least somewhat viewable. Ad viewability - which refers to the pixel percentage-in-view and the exposure duration of an online display ad - has recently garnered great interest among digital advertisers and publishers. However, we know very little about the impact of ad viewability on advertising effectiveness. We work to close this gap by analyzing a large-scale observational data set with more than 350,000 ad impressions similar to the data sets that are typically available to digital advertisers and publishers. This analysis reveals that longer exposure durations (<span class="math inline">\(&gt;\)</span>10 seconds) and 100% visible pixels do not appear to be optimal in generating view-throughs. The highest view-through rates seem to be generated with relatively lower pixel/second-combinations of 50%/1, 50%/5, 75%/1, and 75%/5. However, this analysis does not account for user behavior that may be correlated with or even drive ad viewability and may therefore result in endogeneity issues. Consequently, we manipulated ad viewability in a randomized online experiment for a major European news website, finding the highest ad recognition rates among relatively higher pixel/second-combinations of 75%/10, 100%/5 and 100%/10. Everything below 75% or 5 seconds performs worse. Yet, we find that it may be sufficient to have either a long exposure duration <em>or</em> high pixel percentage-in-view to reach high advertising effectiveness. Our results provide guidance to advertisers enabling them to establish target viewability rates more appropriately and to publishers who wish to differentiate their viewability products.</p>
+<p><strong>Keywords</strong> online advertising, display advertising, ad viewability, advertising effectiveness, randomized online experiment</p>
+            </section>
+            <article class="ft-body">
+<section id="sec:intro" class="level2 unnumbered">
+<h2 class="unnumbered">Introduction</h2>
+<p>According to the Interactive Advertising Bureau <span class="citation" data-cites="iab2019internet">(IAB 2020)</span>, online advertising spending in the United States totaled $124.6 billion in 2019, an increase of 15.9% compared with 2018. Consequently, both researchers and practitioners have become greatly interested in online display advertising that enables user-level targeting and tracking <span class="citation" data-cites="choi2019online eckles2018field goldfarb2011online goldfarb2014standardization gordon2019comparison johnson2016less lambrecht2013does">(Choi et al. 2019; Eckles et al. 2018; Goldfarb and Tucker 2011; Goldfarb and Tucker 2014; Gordon et al. 2019; Johnson et al. 2016; Lambrecht and Tucker 2013)</span>. Most online advertising consists of display advertising in several formats, such as banner advertisements (ads), videos, and so forth. However, these formats invoke serious concerns over ad viewability; a measure of the extent to which display ads are viewable to online users <span class="citation" data-cites="emarketer2016a">(<span class="nocase">eMarketer</span> 2016)</span>. The common industry practice is to pay for ads served, regardless of where they appear on the page, according to a cost-per-mille (CPM).<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Yet, an ad served does not necessarily mean that it has been viewed; the ad could appear below the page fold, where a user never scrolls. Case in point: Industry reports suggest that more than half of all display ads are never seen by a human <span class="citation" data-cites="Bounie2017 marvin2014 vollman2013">(Bounie et al. 2017; Marvin 2014; Vollman 2013)</span>.</p>
+<p>However, relative to traditional advertising, display ad viewability has the advantage of being measurable: Viewability tracking software precisely documents how many pixels of each ad is within the user’s view and for how many seconds. This technology makes the display advertising market more transparent, and accordingly, advertisers who care about display ad viewability demand that publishers document the viewability of advertising displayed on their websites, rather than just served impressions. As a result, new trading currency relies on viewable CPM (vCPM), with pricing established by the number of impressions viewed by Internet users. These attention-based pricing models for display banner ads have gained even greater importance since Google announced that it would restrict third-party tracking in its Chrome browser <span class="citation" data-cites="joseph2020">(Joseph 2020)</span>. Advertisers are increasingly concerned that the tracking of advertising effectiveness metrics (e.g., clicks, conversions) will be limited by the restriction of third-party cookies. Against this backdrop, advertisers have increasingly turned to the metric of viewability.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>Yet, the big question for advertisers is: How much ad viewability is enough from an advertising effectiveness stance? Targeting a maximum ad viewability may be tempting, but expensive as publishers may charge advertisers depending on ad viewability. In addition, ads might be effective even if they are not fully viewable. Specifically, one might believe that more viewability is always better, which might be justified by a mere exposure effect and perceptual fluency <span class="citation" data-cites="fang2007examination">(Fang et al. 2007)</span>. On the other hand, fully viewable ads might come across as obtrusive leading to reactance behavior <span class="citation" data-cites="goldfarb2011online">(Goldfarb and Tucker 2011)</span>. Finally, one might even find some sort of saturation plausible <span class="citation" data-cites="vriens2006handbook">(Vriens 2006)</span>, where ad viewability increases advertising effectiveness until a certain threshold is reached. Because these scenarios would lead to vastly different recommendations for advertisers and publishers, we need a better understanding of the effects of ad viewability on advertising effectiveness. On this point, the extant marketing literature has uncovered some effects of exposure duration on advertising effectiveness, particularly in relation to ad recall for print ads <span class="citation" data-cites="houston1987picture">Houston et al. (1987)</span> and ad recall and evaluations for online ads <span class="citation" data-cites="goldstein2011effects pieters2012ad elsen2016thin">(Goldstein et al. 2011; Pieters and Wedel 2012; Elsen et al. 2016)</span>. However, the precise impact of the number of pixels-in-view, in combination with exposure duration, has not been analyzed. For this reason, <span class="citation" data-cites="kannan2016path">Kannan et al. (2016)</span> and <span class="citation" data-cites="choi2019online">Choi et al. (2019)</span> cited the effect of ad viewability metrics as an imminent question for marketing researchers. We work to close this gap by answering how the aforementioned combination of pixel percentage-in-view and exposure duration affects display advertising effectiveness. Because ad viewability is a prerequisite for attention, this topic is also of great interest to research on the so-called “attention economy” <span class="citation" data-cites="orquin2020contributions">(Orquin and Wedel 2020)</span>. At the extreme, there is no attention without ad viewability.</p>
+<p>To answer our research question, we analyzed a large-scale observational data set that is typically accessible to digital advertisers and publishers and features more than 350,000 ad impressions (Study 1). This analysis revealed that longer exposure durations (<span class="math inline">\(&gt;\)</span>10 seconds) and 100% of the pixels-in-view do not seem to be optimal in generating view-throughs (defined as a visit to the advertiser’s website on the same day as the ad exposure). The highest view-through rates are generated with relatively lower pixel/second-combinations of 50%/1, 50%/5, 75%/1, and 75%/5. However, such an analysis can only weakly account for potential endogeneity concerns that stem from the fact that user behavior and specific surfing goals may be correlated with or even drive ad viewability. Consequently, we conducted an online experiment (Study 2) under controlled conditions and exogenously manipulated ad viewability. Participants responded to a post-exposure survey about ad recognition. Here, we see that relatively higher pixel/second-combinations of 75%/10, 100%/5 and 100%/10 showed the highest ad recognition rates. Everything below 75% or 5 seconds seems to perform worse. Yet, we find that it may be sufficient to have either a long exposure duration <em>or</em> high pixel percentage-in-view to reach high advertising effectiveness.</p>
+</section>
+<section id="sec:definition" class="level2 unnumbered">
+<h2 class="unnumbered">Definition and Recent Market Developments</h2>
+<p>Using modern advertising technologies, publishers and advertisers increasingly rely on ad servers to provide automatic ad delivery. To determine how many ads get delivered to a website’s users, the systems use ad tags–small pieces of HTML or JavaScript code placed on each ad. The ad tags often come from an ad viewability measurement provider that tracks the number of ad impressions served and viewed by users of a specific website. The number of served impressions is the number of tagged impressions. However, not all served impressions get measured by these ad viewability measurement providers, due to network failures and invalid (non-human, bot) traffic issues. Thus, a second measure of the number of impressions is used, to clean the data of invalid traffic and non-served impressions. Even in this case, though, correctly served ads might not reach users, because they appear below the fold (i.e., outside the viewable browser space) or are blocked by an ad blocking software installed in the user’s browser. Consequently, according to the Media Rating Council’s (MRC) Viewable Ad Impression Measurement Guidelines, which initially distinguished a viewable ad impression from an impression served <span class="citation" data-cites="mrc2014 mrc2016">(MRC 2014, 2016)</span>, “a served ad impression can be classified as a viewable impression if the ad is contained in the viewable space of the browser window, on an in focus browser tab, based on pre-established criteria such as the percent of ad pixels within the viewable space and the length of time the ad is in the viewable space of the browser” <span class="citation" data-cites="mrc2014">(MRC 2014)</span>. The viewability rate refers to the ratio of the number of viewable impressions over the number of measured impressions.</p>
+<p>The MRC suggests that display banner ads can be considered viewable if 50% of their pixels are in view for a minimum of 1 second; for desktop video, it must be 50% of pixels-in-view for 2 seconds. In addition, for larger desktop ads (i.e., 242,500 pixels, equivalent to the size of a 970 <span class="math inline">\(\times\)</span> 50 pixel display ad, or larger), 30% of pixels must be in view for 1 continuous second <span class="citation" data-cites="mrc2014">(MRC 2014)</span>. For mobile ads, the MRC recommends treating smartphone and desktop ads similarly: 50% of the pixels must be in view for at least 1 continuous second. The MRC argues that a viewable ad impression is one that <em>could</em> be seen by Internet users, regardless of whether it actually is seen.</p>
+<p>While these standards represent guidelines and not regulations, several major industry players (e.g., comScore, and Google) have adopted them. For example, in real-time bidding auctions that allow advertisers to purchase ad inventory, marketers can target a specific viewability rate across publishers and ad placements. This viewability rate reflects the percentage of ad impressions counted as viewable, according to the MRC 50%/1 second standard (which we abbreviate hereafter as 50/1), while targeting relies on predictions based on prior empirical data <span class="citation" data-cites="doubleclick2018">(DoubleClick 2018)</span>. Some platforms, such as Google, allow advertisers to pay solely for viewable impressions (according to the MRC standard), which gives advertisers a choice of two pricing schemes: a traditional CPM method or a method that charges solely for viewable impressions, or vCPM <span class="citation" data-cites="GoogleAdWords2018">(AdWords 2018)</span>. Google thereby recommends advertisers to bid higher when placing a bid for viewable impressions because those are more attractive to advertisers. In a cooperation of Meetrics, a leading ad verification provider, and Platform161, advertisers are even able to target expected viewability by combining three levels of viewable minimum areas (50%, 75%, or 90% of pixels-in-view) with four minimum duration classes <span class="citation" data-cites="Rowntree2016">(1, 3, 5, or 10 seconds; Rowntree 2016)</span>. Furthermore, even as many companies adopt the MRC standard, some propose going beyond it: GroupM, for example, defines an ad as viewable only if 100% of the pixels are in view for at least 1 second. <em>The Financial Times</em> and <em>The Economist</em> both offer a viewability-based pricing scheme, only charging for ads if they meet the 50% pixel criterion and are in view for a minimum of 5 seconds <span class="citation" data-cites="Davies2015 Moses2015 Sanghvi2015">(Davies 2015; Moses 2015; Sanghvi 2015)</span>. Another ad management platform has suggested selling ad inventory using time-based pricing schemes according to a cost-per-second trading model <span class="citation" data-cites="Rowntree2017">(Rowntree 2017)</span>.</p>
+<p>Our findings clearly speak to these recent industry developments. While the highest view-through rates appear to be generated with relatively lower pixel/second-combinations of 50%/1, 50%/5, 75%/1, and 75%/5 in the observational study, the randomized online experiment reveals that relatively higher pixel/second-combinations of 75%/10, 100%/5 and 100%/10 showed the highest ad recognition rates. Everything below 75% or 5 seconds seems to perform worse. The observational study therefore suggests that the MRC standard is sufficient to ensure high advertising effectiveness. However, our randomized online experiment does not support this finding. Instead it shows that one either needs a long exposure duration (i.e., 10 seconds) <em>or</em> high pixel percentage-in-view (i.e., 100%) to reach high advertising effectiveness. Given that users spend on average about 2-3 seconds on a site <span class="citation" data-cites="Baker2017 digishuffle2019 albright2019">(Baker 2017; Digishuffle 2019; Albright 2019)</span>, these findings are important for advertisers and publishers alike. Advertisers may demand target viewability rates that go beyond the MRC standard. Publishers may decide to differentiate their viewability products further with the MRC standard just being their most basic product.</p>
+</section>
+<section id="sec:lit_rev" class="level2 unnumbered">
+<h2 class="unnumbered">Related Literature and Contribution</h2>
+<p>By investigating ad viewability in the context of online display advertising, the current research adds to three streams of literature.</p>
+<p>First, our research addresses the general role of display ad exposures in online advertising effectiveness. For example, <span class="citation" data-cites="manchanda2006effect">Manchanda et al. (2006)</span> studied the effect of display ad exposures on purchase behavior; the authors found that the number of ad exposures, websites visited, and individual webpages visited all have positive effects on repeat purchase probabilities, whereas the number of unique creatives has a negative effect. In <span class="citation" data-cites="rutz2012does">(Rutz and Bucklin 2012)</span> assessment of the effect of display ads on a user’s website browsing behavior, they found that display ads influence subsequent browsing choices during the current browsing session, but do not affect later browsing sessions. <span class="citation" data-cites="sahni2015effect">Sahni (2015)</span> also outlined the impact of temporal spacing between ad exposures on purchase likelihood.</p>
+<p>Second, one important dimension of an ad exposure is its duration, which is why we draw on research in this domain. In particular, we note <span class="citation" data-cites="goldstein2011effects">(Goldstein et al. 2011)</span> finding that exposure duration exerts a strong, causal influence on ad recognition and recall for durations of up to one minute, but diminishing marginal effects at longer durations. Similarly, <span class="citation" data-cites="pieters2012ad">Pieters and Wedel (2012)</span> investigated the impact of adverse exposure conditions (i.e., single eye fixation) on advertising effectiveness, demonstrating that consumers already know whether something is an ad or editorial material, as well as which product is being advertised, after an exposure of less than 100 milliseconds (ms). Even after an extremely coarse visual presentation of 100 ms, participants identify the advertised product and brand at well above chance levels. <span class="citation" data-cites="elsen2016thin">Elsen et al. (2016)</span> took this analysis further to show that upfront ads, which instantly convey what they promote, prompt more positive evaluations after both brief and longer exposure durations. Mystery ads, which avoid conveying what they promote, evoke negative views after brief exposures, but positive assessments after longer exposures. False front ads, which initially convey a different identity, reveal opposite trends: positive evaluations after brief exposures but negative ones after longer exposures.</p>
+<p>Third, we investigate a novel dimension of ad exposures: pixels-in-view. Thus, we contribute to the relatively small, but growing literature on ad viewability. Despite this factor’s practical importance <span class="citation" data-cites="emarketer2016a">(<span class="nocase">eMarketer</span> 2016)</span>, few academic studies challenge the assumption that ads are always viewable. One important sub-domain addresses how to predict ad viewability <span class="citation" data-cites="wang2015viewability wang2017probabilistic wang2018webpage wang2017viewability">(Wang et al. 2015, 2017, 2018; Wang 2017)</span>. Furthermore, <span class="citation" data-cites="Bounie2017">Bounie et al. (2017)</span> and <span class="citation" data-cites="bounie2016advertising">Bounie et al. (2016)</span> studied how adopting ad viewability technologies alters the economics of online advertising in a theoretical setting. Finally, only a few studies have sought to investigate the impact of ad viewability on online advertising effectiveness: Using eye-tracking devices, <span class="citation" data-cites="zhang2015empirical">Zhang et al. (2015)</span> determined the impact of ad viewability on ad recall. However, their study had only 20 participants and did not exogenously vary ad viewability across experimental participants. <span class="citation" data-cites="hill2015measuring">Hill et al. (2015)</span> measured the effect of display ad exposures on advertising effectiveness, with ad viewability as a mediator, and revealed that approximately 45% of display ad impressions never make it into a viewable portion of the user’s browser. Including ad viewability as a mediator also substantially reduces the amount of bias in estimates of campaign lift. <span class="citation" data-cites="ghose2016towards">Ghose and Todri (2016)</span> used a similar framework to empirically demonstrate that exposure to a display ad influences a wide range of consumer responses, including clicks, direct visits, search triggered visits, and conversions. Granted, it is difficult to identify causal effects because display ads are highly targeted <span class="citation" data-cites="lewis2015unfavorable">(Lewis and Rao 2015)</span>. Nonetheless, <span class="citation" data-cites="ghose2016towards">Ghose and Todri (2016)</span> argued that actual ad viewability serves as an exogenous shock and simulates a quasi-experiment by creating two groups: users who do and do not view the ad. The authors argue that the assignment to these groups is random because both groups are initially targeted by the same marketing campaign. Thus, they can serve as treatment and control groups in an individual-level difference-in-differences analysis. These authors focus on the effect of exposure duration and found that longer exposures increase the likelihood that consumers directly visit the website rather than performing a search engine inquiry. However, their study did not consider the effect of pixels-in-view.</p>
+<p>We seek to extend these different research streams in three main ways. First, previous studies focused on the effect of exposure duration on advertising effectiveness; we add the important dimension pixel percentage-in-view to this discussion. Second, to determine the causal effects of both these ad viewability dimensions on advertising effectiveness, we exogenously vary both ad viewability dimensions in an experimental setting. Third, this study is the first to compare observational and experimental data on ad viewability. With this effort, our results contribute to the academic literature on advertising effectiveness and ad viewability, but also provide advertisers and publishers with guidance on the ideal level of viewability.</p>
+</section>
+<section id="sec:emp_studies" class="level2 unnumbered">
+<h2 class="unnumbered">Empirical Studies</h2>
+<section id="measuring-the-causal-effect-of-ad-viewability-on-advertising-effectiveness" class="level3 unnumbered">
+<h3 class="unnumbered">Measuring the Causal Effect of Ad Viewability on Advertising Effectiveness</h3>
+<p>For our research, we relied on two unique data sets. In the observational study (Study 1), we analyzed view-throughs (i.e., a visit to the advertiser’s website on the same day as the ad exposure) for various ad viewability values. View-throughs are a common industry metric and have already been analyzed by <span class="citation" data-cites="bleier2015personalized">Bleier and Eisenbeiss (2015)</span> in the context of individually personalized banners.</p>
+<p>This type of observational data is readily accessible to advertisers and publishers who work together with a viewability tracking software provider. However, using this observational data to quantify the causal effect of ad viewability on advertising effectiveness is a non-trivial task <span class="citation" data-cites="gordon2019comparison johnson2016less eckles2018field">(see Gordon et al. 2019; Johnson et al. 2016; Eckles et al. 2018, on the overall challenges of measuring advertising effectiveness)</span>.</p>
+<p>The reason is that ad viewability is the outcome of multiple factors: (1) user behavior, (2) website design and ad placement, (3) display size and browser settings, and (4) ad size and format. First, any given ad placement on a website might be more or less viewable depending on whether and how quickly the user scrolls down the page or leaves the website (e.g., by clicking on a link or closing the browser). In other words, an Internet user self-selects into different ad viewability classes through her browsing behavior. Second, an ad might be more or less viewable depending on where it is placed and how the website itself is designed. Some ad placements are located above the page fold and others below, which drives viewability. But even above-the-fold placements do not guarantee viewability, since website visitors might scroll down too quickly, making below-the-fold placements more viewable than those at the very top of the page <span class="citation" data-cites="Moses2013">(Moses 2013)</span>. Third, display size and browser settings drive ad viewability. A user with a 17.3-inch laptop may be exposed to larger parts of a website and has a higher probability of seeing an ad compared to a user with a 11.6-inch laptop. In addition, individual browser settings may have an influence on ad viewability. A user who adopts a larger font size, is zoomed in on the website, or simply decreases the size of the browser window is exposed to smaller parts of the website, which then lowers the probability of an ad being in the visible area of the browser window. Finally, smaller ads might have a higher propensity of being viewable as they fit more easily into the browser’s viewable area.</p>
+<p>Since ad viewability is driven by the factors outlined above, answering the question of how ad viewability affects advertising effectiveness is not straightforward. Indeed, one can easily reduce noise in the data by only looking at one specific ad placement on a certain website and under very specific browser settings. However, it is less clear how user behavior should be dealt with since it drives ad viewability and might additionally be correlated with advertising effectiveness. For instance, a user might go to a website to read a news article. In that case, the user’s time spent on the webpage - and by extension, ad viewability - will very likely be high. However, even though the ad was fully viewable, advertising effectiveness might have been low because that specific user had the goal of reading the news article and was not receptive to ads. Therefore, it might be misleading to attribute the low advertising effectiveness to ad viewability. Yet, advertisers are often limited to data that suffers from such shortcomings. The big question is whether analyzing observational data (Study 1) would result in substantially different recommendations than an actual, randomized experiment (Study 2).</p>
+<p>Given the shortcomings that come with observational data, conducting an exogenous variation of ad viewability (i.e., ensuring that user behavior cannot drive viewability) is important for understanding the causal effect of ad viewability on advertising effectiveness. To this end, we ran an online experiment (Study 2) in which we control for user behavior by exogenously manipulating exposure duration and pixel percentage-in-view. We then measured ad recognition in a post-exposure survey.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> In order to further reduce noise in the data, we decided to study a very specific, but popular, setting in the online experiment: Specifically, we use the website of a nationwide online news website and their most commonly booked ad format since innovative viewability products have first been developed in the news industry (e.g., by the textit<span>The Financial Times</span> and <em>The Economist</em>).</p>
+<p>Both studies include display ads from telecommunication providers: Study 1 uses data from the display ad campaign of a major European telecommunications provider that ran from January to April 2016. Study 2, which was conducted in November 2017, features an ad from a fictional brand that we specifically designed for this research.</p>
+</section>
+<section id="sec:observational_data" class="level3 unnumbered">
+<h3 class="unnumbered">Study 1: Observational Study</h3>
+<p>The type of data we employed in Study 1 is often readily available to advertisers and publishers who use viewability tracking software. To conduct the analysis, we had to combine display advertising data with website visit data (known as view-throughs). Our data comes from a major European telecommunications provider; the ad viewability of each individual ad exposure was tracked by a well-known ad viewability measurement provider.</p>
+<section id="data" class="level4 unnumbered">
+<h4 class="unnumbered">Data</h4>
+<p>A European media planning agency collected the data between January and April 2016. This data collection produced 371,954 individual ad impressions by 17,480 unique users across 28 campaigns. The data contain 41 ad formats and includes above- and below-the-fold placements. The websites in our data set range from categories such as news and general interest to special interest as well as sites sold via programmatic advertising where the exact URL is unknown to the advertiser. To measure ad viewability, we obtained 10 viewability classes which contain distinct combinations of exposure duration and pixel percentage-in-view from the viewability tracking software provider, involving three minimum viewable areas (50%, 75%, and 100% of pixels-in-view) and three minimum duration classes (1 second, 5 seconds, and 10 seconds of exposure duration). In the following, we will refer to the 10 resulting viewability classes as <span class="math inline">\(&lt;\)</span>50/1, 50/1, 50/5, 50/10, 75/1, 75/5, 75/10, 100/1, 100/5 and 100/10. Unlike in Study 2 (see below), we cannot confirm exact viewability with this data set. The actual viewability of these ads could lie anywhere between the respective classes for which we measure viewability; for example, an ad with a viewability of 50/5 could have an actual pixel percentage-in-view of anywhere between 50% and 74% and an actual exposure duration of anywhere between 5 and 9.99 seconds. An ad that doesn’t reach a minimum of 50% of pixels-in-view or a minimum of 1 second of exposure duration ends up in the <span class="math inline">\(&lt;\)</span>50/1 category. Even though not ideal, this type of measurement corresponds to common industry reporting standards.</p>
+<div class="table-wrap" id="table:n_obs">
+<p class="table-caption"><span class="tab-label">Table 1.</span> Frequency Table for Viewability Values in Observational Data</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr><th><strong>Viewability</strong></th><th><strong>Frequencies</strong></th><th><strong>Shares</strong></th></tr>
+</thead>
+<tbody>
+<tr><td><strong><span class="math inline">\(&lt;\)</span>50\1</strong></td><td>113,153</td><td>30.4%</td></tr>
+<tr><td><strong>50\1</strong></td><td>9,397</td><td>2.5%</td></tr>
+<tr><td><strong>50\5</strong></td><td>5,615</td><td>1.5%</td></tr>
+<tr><td><strong>50\10</strong></td><td>13,848</td><td>3.7%</td></tr>
+<tr><td><strong>75\1</strong></td><td>32,918</td><td>8.9%</td></tr>
+<tr><td><strong>75\5</strong></td><td>9,217</td><td>2.5%</td></tr>
+<tr><td><strong>75\10</strong></td><td>28,782</td><td>7.7%</td></tr>
+<tr><td><strong>100\1</strong></td><td>52,967</td><td>14.2%</td></tr>
+<tr><td><strong>100\5</strong></td><td>23,910</td><td>6.4%</td></tr>
+<tr class="rule-below"><td><strong>100\10</strong></td><td>104,867</td><td>28.2%</td></tr>
+<tr><td><strong>Sum</strong></td><td>394,674</td><td>100%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="exhibit-notes"><em>Notes:</em> 371,952 observations. Overall number of viewability values does not equal overall number of ads because one ad exposure can exhibit multiple viewability values.</p>
+</div>
+<p>Table 1 gives an overview of the viewability of our ads in the observational data set. Evidently, 30.4% of the ads have a viewability value below 50/1 and are non-viewable by the MRC standard. A relatively big share of the ads, however, has a good viewability in excess of of 100/10 (i.e., 28.2%). In general, the proportion of ads with 100% of their pixels-in-view is relatively large in this specific data set (i.e., 48.8% of total).</p>
+</section>
+<section id="model-free-evidence" class="level4 unnumbered">
+<h4 class="unnumbered">Model-free Evidence</h4>
+<figure class="exhibit" id="fig:obs_heatmap_rawdata">
+<figcaption><span class="fig-label">Figure 1.</span> View-through-rates per Viewability Value - Model-free Evidence from Observational Data</figcaption>
+<img src="fig/obs_heatmap_rawdata_20200715.png" alt="Figure 1: View-through-rates per Viewability Value - Model-free Evidence from Observational Data" loading="lazy">
+<p class="exhibit-notes"><em>Notes:</em> 371,952 observations. A view-through is defined as a visit to the advertising website that occurred on the same day as the ad exposure. Share of view-throughs in <span class="math inline">\(&lt;\)</span>50/1 condition is 1.3% (not in graph). Significant differences to <span class="math inline">\(&lt;\)</span>50/1 viewability are in bold (given a 5% significance level based on a chi-square test). Significance codes: <span class="math inline">\(*** &lt; .001\)</span>; <span class="math inline">\(** &lt; .01\)</span>; <span class="math inline">\(* &lt; .05\)</span>; <span class="math inline">\(. &lt; .1\)</span>.</p>
+</figure>
+<p>The matrix in Figure 1 shows the view-through rates for nine pixel/seconds combinations, where a darker color indicates a higher view-through rate. Additionally, significant differences to the <span class="math inline">\(&lt;\)</span>50/1 condition (which has a view-through rate of 1.3% and is not depicted in the figure) are in bold, given a 5% significance level based on a chi-square test. Figure 1 reveals that view-through-rates are not necessarily higher for higher viewability rates. More precisely, ads with a pixel percentage-in-view of anywhere between 50% and 75% feature the highest view-through rates. In addition, ads with a viewability of 50/10 or 100/10 perform significantly worse than those in the <span class="math inline">\(&lt;\)</span>50/1 group in terms of view-through rates, which is at least somewhat unexpected.</p>
+</section>
+<section id="empirical-findings" class="level4 unnumbered">
+<h4 class="unnumbered">Empirical Findings</h4>
+<div class="table-wrap" id="table:observational_results">
+<p class="table-caption"><span class="tab-label">Table 2.</span> Influence of Viewability on View-Throughs - Evidence from Observational Data</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr><th>Variable</th><th>Posterior Mean</th><th>Standard Deviation</th><th>95% Credible Interval</th></tr>
+</thead>
+<tbody>
+<tr><td>Intercept</td><td><strong>-6.97***</strong></td><td>0.08</td><td>(-7.11, -6.81)</td></tr>
+<tr><td>Viewability</td><td></td><td></td></tr>
+<tr><td>50\1</td><td>0.13</td><td>0.09</td><td>(-0.05, 0.31)</td></tr>
+<tr><td>50\5</td><td>0.14</td><td>0.11</td><td>(-0.08, 0.36)</td></tr>
+<tr><td>50\10</td><td><strong>-0.21***</strong></td><td>0.08</td><td>(-0.37, -0.05)</td></tr>
+<tr><td>75\1</td><td><strong>0.18***</strong></td><td>0.05</td><td>(0.08, 0.27)</td></tr>
+<tr><td>75\5</td><td>0.13</td><td>0.08</td><td>(-0.04, 0.28)</td></tr>
+<tr><td>75\10</td><td>0.08</td><td>0.05</td><td>(-0.03, 0.17)</td></tr>
+<tr><td>100\1</td><td>-0.04</td><td>0.04</td><td>(-0.12, 0.05)</td></tr>
+<tr><td>100\5</td><td><strong>-0.17***</strong></td><td>0.06</td><td>(-0.29 -0.05)</td></tr>
+<tr><td>100\10</td><td><strong>-0.15***</strong></td><td>0.04</td><td>(-0.22, -0.08)</td></tr>
+<tr><td>Controls</td><td></td><td></td></tr>
+<tr><td>Above the Fold</td><td><strong>0.16***</strong></td><td>0.03</td><td>(0.10, 0.23)</td></tr>
+<tr><td>Branding Campaign</td><td><strong>1.21***</strong></td><td>0.06</td><td>(1.10, 1.33)</td></tr>
+<tr><td>Number of Previous Ad Exposures</td><td><strong>0.88***</strong></td><td>0.03</td><td>(0.83, 0.93)</td></tr>
+<tr><td>Number of Previous Ad Exposures squared</td><td><strong>-0.71***</strong></td><td>0.03</td><td>(-0.76, -0.65)</td></tr>
+<tr><td>Area of the Ad</td><td><strong>1.63***</strong></td><td>0.07</td><td>(1.49, 1.77)</td></tr>
+<tr><td>Area of the Ad squared</td><td><strong>-2.02***</strong></td><td>0.07</td><td>(-2.16, -1.87)</td></tr>
+<tr><td>Programmatic</td><td><strong>1.73***</strong></td><td>0.04</td><td>(1.66, 1.82</td></tr>
+<tr><td>Retargeting</td><td><strong>2.19***</strong></td><td>0.13</td><td>(1.93, 2.43)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="exhibit-notes"><em>Notes:</em> 371,952 observations. <span class="math inline">\(&lt;50/1\)</span> Viewability is used as a baseline. We report posterior means of the parameters, along with their 95% credible intervals based on the posterior quantiles in parentheses. <span class="math inline">\(***\)</span> indicates 99% credible interval excludes zero. <span class="math inline">\(**\)</span> indicates 95% credible interval excludes zero. Boldface and <span class="math inline">\(*\)</span> indicate 90% credible interval excludes zero.</p>
+</div>
+<p>In this section, we analyze the effect of viewability on view-throughs in a regression model framework. In the observational study, we analyzed view-throughs (= 1 if a user visits the advertiser’s website on the same day as the ad exposure, = 0 otherwise) by specifying a logistic regression model for a binary response variable. The viewability values are represented as dummy variables in the regression equation, while the <span class="math inline">\(&lt;\)</span>50/1 group is used as a baseline. We additionally controlled for the ad’s placement (above or below the fold), the campaign (branding or performance), the number of previous ad exposures on a user level, as well as the size of the ad. Additionally, we controlled for programmatic and retargeted ads. We employed a Bayesian framework with uninformative priors and Markov chain Monte Carlo techniques. We used four independent chain runs of 500 iterations, with the first 250 iterations discarded as a burn-in sample. The inferences are based on the remaining 250 draws from each chain, which converge well. The coefficient estimates (i.e., posterior means along with their 95% credible interval) are presented in Table 2 and confirm the main statements of the model-free evidence: high viewability values are associated with relatively low view-through rates. Yet, the performance of viewability values with 100% of their pixels-in-view is even worse than the model-free evidence suggests. Specifically, neither the 100% viewability values nor any of the 10-second viewability values generate higher predicted view-through rates than the <span class="math inline">\(&lt;50/1\)</span> group.</p>
+<figure class="exhibit" id="fig:observational_beanplots">
+<figcaption><span class="fig-label">Figure 2.</span> Predicted Influence of Viewability on View-through rate - Evidence from Observational Data</figcaption>
+<img src="fig/observational_beanplots_20200715.png" alt="Figure 2: Predicted Influence of Viewability on View-through rate - Evidence from Observational Data" loading="lazy">
+<p class="exhibit-notes"><em>Notes:</em> 371,952 observations. Predictions are based on regression results from Table 2 and assume above-the-fold placement, branding campaign, no previous ad exposures and a banner size of 300x600 pixel. Solid lines denote respective means, dotted lines denote overall mean.</p>
+</figure>
+<p>Based on our regression results, we built predictions that are presented as bean plots in Figure 2.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> We chose to arrange the bean plots by showing the posterior densities of the predicted view-through rates in two ways. The first row of plots is organized by pixel percentage-in-view across plots and by exposure duration within plots. The first three plots are thereby intended to demonstrate the impact of exposure duration on predicted view-through rates. The second row is organized by exposure duration across plots and by pixels-in-view within plots; it is intended to show the impact of pixel percentage-in-view on predicted view-trough rates. The first row of plots shows a slightly negative relationship between exposure duration and view-through rate. As pixel percentage-in-view increases the relationship gets weaker. Thus, predicted view-through rates for 100/5 and 100/10 viewability are approximately the same. In contrast to the negative relationship between exposure duration and view-through rates, the second row reveals a slightly different picture. Here we see an inverse u-shaped relationship between pixel percentage-in-view and view-through rates, with the effect expanding as exposure duration increases. Taken together, these findings would encourage advertisers to apply viewability targeting based on the MRC standard, as it is offered by several popular platforms (e.g., Google DoubleClick). Ultimately, ad viewability beyond 75% or 5 seconds does not seem to perform better. The highest view-through rates come from pixel/second-combinations of 50%/1, 50%/5, 75%/1, and 75%/5, suggesting that the MRC standard is sufficient for high advertising effectiveness.</p>
+</section>
+</section>
+<section id="sec:study1" class="level3 unnumbered">
+<h3 class="unnumbered">Study 2: Online Experiment</h3>
+<p>Because ad viewability was not exogenously manipulated in Study 1, we cannot make any causal claims about its effect on advertising effectiveness. Accordingly, we investigated how display ad viewability affects advertising effectiveness in an online experiment in which we controlled for user behavior by exogenously manipulating exposure duration and pixel percentage-in-view. Online participants received a reading comprehension task, with the focal ad displayed on a news website. We decided to use the website of a nationwide news publisher and their most commonly booked ad format since innovative viewability products have first been developed in the news industry (e.g., by the textit<span>The Financial Times</span> and <em>The Economist</em>). To manipulate viewability exogenously, the ad was sticky (i.e., visibly fixed while the user scrolls), but it either prematurely faded out or was truncated from the right. We randomly assigned the participants to 1 of 10 viewability test cells (see below for details) and asked them to complete a post-exposure survey with various outcome metrics. Thus, we avoided the possibility that user behavior can drive advertising effectiveness and instead measured the causal effect of ad viewability.</p>
+<section id="experimental-design" class="level4 unnumbered">
+<h4 class="unnumbered">Experimental Design</h4>
+<section id="sec:study1_participants" class="level5 unnumbered">
+<h5 class="unnumbered">Participants.</h5>
+<p>We conducted this online experiment in November 2017, in collaboration with a well-known European ad viewability tracking software provider and a major European news website. To recruit participants, we sent approximately 23,000 invitation emails to the entire student body of a large European business school, offering a chance to win an Apple iPhone 8 in a raffle (the chances of winning the raffle were independent of their experimental responses). We gathered a total of 2,291 participants and predetermined that the data collection would end after 10 days. We had to exclude some participants due to technical problems (e.g., we could not track the viewability of their display ads accurately), leaving a sample of 2,154 respondents.</p>
+</section>
+<section id="sec:study1_stimuli" class="level5 unnumbered">
+<h5 class="unnumbered">Stimuli.</h5>
+<p>The online display ad represents a half-page ad, with 300 <span class="math inline">\(\times\)</span> 600 pixels (see Figure 3), which is a standard format <span class="citation" data-cites="adsense_formats">(AdSense 2018)</span> and frequently appears on the website of our collaborating news publisher. All experimental conditions featured the same ad format and placement (above the fold) for comparability. As we noted previously, the sticky ad remained fixed and visible while users scrolled. Designed exclusively for this study, the ad referred to an unknown mobile telecommunications provider, which did not exist in the market at the time of our study, to avoid the potential confounding effects of using an existing brand. To ensure the applicability of the findings, the brand’s name and logo were centrally placed in the ad. Because students represent a key target segment for mobile telecommunications, we thought they would find this brand interesting and relevant. Advertising for and purchases of telecommunication services are also common online, so this distribution channel is well known and accepted. Participants did not see any particular ad more than once.</p>
+</section>
+<section id="sec:study1_design" class="level5 unnumbered">
+<h5 class="unnumbered">Randomization into Experimental Conditions.</h5>
+<p>We randomly assigned participants to 1 of 10 independent experimental conditions, defined by their pixel percentage-in-view and exposure duration in seconds (50/1, 50/5, 50/10, 75/1, 75/5, 75/10, 100/1, 100/5, 100/10, and a full exposure condition).<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> Using a between-subjects design, we studied the effect of ad viewability on advertising effectiveness. Table 3 details the number of observations and the distribution of selected covariates for each experimental condition. The realized sample size per experimental condition varies between 184 and 246 observations and exceeds current requirements for experimental studies of more than 50 respondents per cell <span class="citation" data-cites="simmons2014mturk">(Simmons 2014)</span>.</p>
+<div class="table-wrap" id="table:n_obs_table_study1">
+<p class="table-caption"><span class="tab-label">Table 3.</span> Number of Observations per Experimental Condition, Study 2</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr><th></th><th colspan="11">Experimental condition</th></tr>
+</thead>
+<tbody>
+<tr class="rule-below"><td></td><td><strong>50/1</strong></td><td><strong>50/5</strong></td><td><strong>50/10</strong></td><td><strong>75/1</strong></td><td><strong>75/5</strong></td><td><strong>75/10</strong></td><td><strong>100/1</strong></td><td><strong>100/5</strong></td><td><strong>100/10</strong></td><td><strong>full</strong></td><td><strong>overall</strong></td></tr>
+<tr><td><strong>Number of observations</strong></td><td>207</td><td>184</td><td>223</td><td>221</td><td>227</td><td>188</td><td>246</td><td>199</td><td>237</td><td>222</td><td>2154</td></tr>
+<tr><td><strong>Share of female respondents</strong></td><td>43%</td><td>42%</td><td>49%</td><td>43%</td><td>50%</td><td>50%</td><td>54%</td><td>40%</td><td>50%</td><td>48%</td><td>47%</td></tr>
+<tr><td><strong>Mean respondents’ age</strong></td><td>23y</td><td>23y</td><td>23y</td><td>23y</td><td>24y</td><td>23y</td><td>23y</td><td>23y</td><td>23y</td><td>23y</td><td>23y</td></tr>
+</tbody>
+</table>
+</div>
+
+</div>
+<p>We control pixel percentage-in-view and exposure duration in order to test the causal effect of ad viewability on advertising effectiveness. To ensure participants received the treatment as intended, we relied on the technology provided by the ad viewability measurement partner, which can truncate the display ad to the right (such that 50%, 75%, or 100% of the pixels are in view) as well as prematurely fade out the ad (such that the ad remains in view for only 1, 5, or 10 seconds). In one of the experimental conditions, we provided full exposure of the display ad, without any truncation or premature fading out of the display ad. For the truncation to appear as natural as possible, each ad was located on the right side of the page (see Figure 3). Truncation can occur naturally in a real browsing session when a user does not maximize the browser window (which is often the case on Apple devices) and thereby limits the content of the website (and potential ads) from the right, which we confirmed via informal discussions with industry experts and our viewability measurement partner. Fading out and replacing ads is also becoming increasingly popular with European publishers, who seek to sell single ad slots multiple times.</p>
+<p>Still, some participants’ attention may have been drawn to the truncated ads. To rule out potential confounds, we directly asked participants whether they had noticed anything unusual on the experimental treatment page. If they did, we asked them what they considered unusual; among the 2,291 participants, only 3.8% perceived something “odd” in the ad; across the experimental conditions, the number of participants who noticed anything strange varied between 2 and 15 people. Excluding their data does not influence our results.</p>
+<p>We also asked participants to turn off ad blockers and maximize their browser window. Using the technology provided by our study partner, we are able to identify any users who did not turn off their ad blockers and thus did not receive the ad; these participants were equally distributed across experimental conditions and were excluded from the sample. Furthermore, users were able to adjust their browser window, despite our request that they maximize it. Consequently, some participants did not comply with their randomly assigned, intended viewability value (also called treatment non-compliance). We therefore measured ad viewability as received per experimental group and compared them to ad viewability as intended in all our analyses. Since the results did not differ, we report model-free evidence and regression results for ad viewability as intended. Predictions based on regression results for different data preparation methods are available in the Appendix.</p>
+<figure class="exhibit" id="fig:website">
+<figcaption><span class="fig-label">Figure 3.</span> News Article Website and the Display Ad for Two Experimental Conditions</figcaption>
+<img src="fig/news_website_with_ad.png" alt="Figure 3: News Article Website and the Display Ad for Two Experimental Conditions 
+  " loading="lazy">
+<p class="exhibit-notes"><em>Notes:</em> These examples depict conditions with 50% of the pixels-in-view (left) and 100% of the pixels-in-view (right). The website identity is masked for anonymity.</p>
+</figure>
+</section>
+<section id="sec:study1_procedure" class="level5 unnumbered">
+<h5 class="unnumbered">Experimental Procedure.</h5>
+<p>In the email invitation, we asked potential participants to read an article on a major European news website and answer questions about its content. While reading the article, the participants were exposed to a display ad, reflecting one of our experimental treatment groups. The article is identical to an actual article that appeared on the news website; it covers a topic of interest to the target group, includes 390 words, and takes about two minutes to read. To read it completely, participants had to scroll down. They spent an average of 158.8 seconds (2:38 minutes) on the article page. Each experimental session took approximately 10-20 minutes to complete (mean response time = 17.4 minutes). After answering a few questions about the content of the article, participants completed a post-exposure survey. According to common industry practice <span class="citation" data-cites="facebook">(e.g., Facebook 2020)</span>, we measured ad recognition on a 3-point scale with a single question: “Have you seen this ad on the previous news article webpage?” (1 = no, 2 = not sure, and 3 = yes).</p>
+</section>
+</section>
+<section id="sec:study1_findings" class="level4 unnumbered">
+<h4 class="unnumbered">Empirical Findings</h4>
+<p>Across all experimental conditions with 2,154 participants, 22% of participants recognized the banner ad in the post exposure survey (‘No’=52%, ‘I am not sure’=26%, and ‘Yes’=22%). Before we present detailed model results, we offer some model-free evidence according to the randomly assigned experimental conditions. Figure 4 depicts the share of participants who recognized the experimental banner (i.e., answer = ‘Yes’) per condition. Darker colors indicate a higher ad recognition share while significant differences to a viewability value of 50/1 are depicted in bold (given a 5% significance level based on a chi-square test). The matrix in Figure 4 suggests that both increased pixel percentage-in-view and longer exposure durations are associated with a significantly greater share of users who recognize the experimental banner. Thereby, the impact of exposure duration seems to be somewhat stronger (increasing ad recognition shares by 8.7 to 12.5 pp) than the impact of pixel percentage-in-view (increasing ad recognition shares by 6.6 to 10.4 pp). This is also supported by the ad recognition share of the full exposure condition (with a mean exposure duration of 17.7 seconds), which was not included in the figure for better readability. Its ad recognition share of 55% indicates that increasing exposure duration to more than 10 seconds can have a substantial positive impact on ad recognition.</p>
+<figure class="exhibit" id="fig:online_heatmap_rawdata">
+<figcaption><span class="fig-label">Figure 4.</span> Ad Recognition Shares per Experimental Condition - Evidence from an Online Experiment</figcaption>
+<img src="fig/online_heatmap_rawdata.png" alt="Figure 4: Ad Recognition Shares per Experimental Condition - Evidence from an Online Experiment" loading="lazy">
+<p class="exhibit-notes"><em>Notes:</em> 2,154 observations. Share of ad recognition in the full exposure condition is 55% (not in graph). Significant differences to 50/1 viewability are in bold (given a 5% significance level based on a chi-square test). Significance codes: <span class="math inline">\(*** &lt; .001\)</span>; <span class="math inline">\(** &lt; .01\)</span>; <span class="math inline">\(* &lt; .05\)</span>; <span class="math inline">\(. &lt; .1\)</span>.</p>
+</figure>
+<p>The regression results in Table 4 largely confirm our results from the model-free evidence. Here, we analyzed viewability and its impact on ad recognition in an ordered logistic regression framework where the answer categories ‘No’, ‘I am not sure,’ and ‘Yes’ are interpreted as a categorical variable with ordered categories. The experimental viewability categories are dummy-coded for the regression and a viewability of 50/1 is used as a baseline. To estimate our model parameters, we again employed Markov chain Monte Carlo sampling in a Bayesian framework with uninformative priors. We ran four independent chains with 500 iterations, where the first 250 iterations were discarded as a burn-in sample and inferences were based on the remaining 250 draws from each chain. The posterior means reported in Table 4 indicate that a higher viewability was associated with a higher ad recognition share. Only relatively small viewability values of 50/5, 75/1 and 100/1 did not perform significantly better than the 50/1 baseline condition.</p>
+<p>As in the observational study, Figure 5 illustrates the predictions of ad recognition shares based on posterior densities of our regression results. The corresponding bean plots are arranged such that the first row illustrates the effect of a longer exposure duration and the second row displays the effect of more pixels-in-view. Focusing on the top row first, we find evidence for a clear positive relationship between exposure duration and ad recognition. An increasing exposure duration seems to have the strongest impact on ad recognition with 75% of the pixels-in-view, as it exhibits the steepest slope. With 100% of the pixels-in-view, a substantial boost in ad recognition can be attained by increasing exposure duration from 1 to 5 seconds. Further increasing viewability to 100/10, however, does not offer a considerable benefit for advertisers; saturation seems to kick in at this point. Basically, the bottom row of Figure 5 shows a positive effect of increasing pixels-in-view on ad recognition shares. The importance of having the full ad in view, seems to be higher for shorter exposure durations (i.e., 1 and 5 seconds). For an exposure duration of 10 seconds, however, it is enough to have 75% of the pixels-in-view; a further increase to 100/10 viewability exhibits meager improvements in ad recognition shares. Taken together, we conclude that it is sufficient to have either a long exposure duration or a high pixel percentage-in-view to reach relatively high ad recognition shares.</p>
+<div class="table-wrap" id="table:intended_results">
+<p class="table-caption"><span class="tab-label">Table 4.</span> Influence of Viewability on Ad Recognition - Evidence from an Online Experiment</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr><th>Variable</th><th>Posterior Mean</th><th>Standard Deviation</th><th>95% Credible Interval</th></tr>
+</thead>
+<tbody>
+<tr><td>Category Specific Intercepts</td><td></td><td></td></tr>
+<tr><td><span class="math inline">\(c_1\)</span></td><td><strong>0.64***</strong></td><td>0.13</td><td>(0.40, 0.91)</td></tr>
+<tr><td><span class="math inline">\(c_2\)</span></td><td><strong>1.93***</strong></td><td>0.14</td><td>(1.66, 2.18)</td></tr>
+<tr><td>Viewability</td><td></td><td></td></tr>
+<tr><td>50\5</td><td>0.30</td><td>0.19</td><td>(-0.08, 0.65)</td></tr>
+<tr><td>50\10</td><td><strong>0.42***</strong></td><td>0.19</td><td>(0.07, 0.80)</td></tr>
+<tr><td>75\1</td><td>-0.01</td><td>0.18</td><td>(-0.37, 0.36)</td></tr>
+<tr><td>75\5</td><td><strong>0.41**</strong></td><td>0.18</td><td>(0.07, 0.77)</td></tr>
+<tr><td>75\10</td><td><strong>0.72***</strong></td><td>0.19</td><td>(0.37, 1.08)</td></tr>
+<tr><td>100\1</td><td>0.26</td><td>0.18</td><td>(-0.08, 0.59)</td></tr>
+<tr><td>100\5</td><td><strong>0.79***</strong></td><td>0.19</td><td>(0.43, 1.15)</td></tr>
+<tr><td>100\10</td><td><strong>0.80***</strong></td><td>0.18</td><td>(0.47, 1.16)</td></tr>
+<tr><td>Full</td><td><strong>2.09***</strong></td><td>0.18</td><td>(1.74, 2.46)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="exhibit-notes"><em>Notes:</em> 2,154 observations. <span class="math inline">\(50/1\)</span> viewability is used as a baseline. We report posterior means of the parameters, along with their 95% credible intervals based on the posterior quantiles in parentheses. <span class="math inline">\(***\)</span> indicates 99% credible interval excludes zero. <span class="math inline">\(**\)</span> indicates 95% credible interval excludes zero. Boldface and <span class="math inline">\(*\)</span> indicate 90% credible interval excludes zero.</p>
+</div>
+<figure class="exhibit" id="fig:intended_beanplots">
+<figcaption><span class="fig-label">Figure 5.</span> Predicted Influence of Viewability on Ad Recognition - Evidence from an Online Experiment</figcaption>
+<img src="fig/intended_beanplots.png" alt="Figure 5: Predicted Influence of Viewability on Ad Recognition - Evidence from an Online Experiment" loading="lazy">
+<p class="exhibit-notes"><em>Notes:</em> 2,154 observations. Predictions are based on regression results from Table 4. Solid lines denote respective means, dotted lines denote overall mean.</p>
+</figure>
+</section>
+</section>
+</section>
+<section id="sec:summary" class="level2 unnumbered">
+<h2 class="unnumbered">Discussion and Limitations</h2>
+<p>As the online advertising industry grows, advertisers increasingly express their concerns about viewability. Ad viewability refers to an ad’s opportunity of being seen online and it is a critical prerequisite of advertising effectiveness. Due to a lack of academic literature on this issue, we offer an initial attempt to rigorously and comprehensively test ad viewability. Through two large-scale empirical studies, we are the first to reveal how ad viewability - comprising both pixel percentage-in-view and exposure duration - affects advertising effectiveness.</p>
+<p>Our first study used an observational data set, which is typically available to digital advertisers and publishers to determine campaign effectiveness, with more than 350,000 ad impressions, showing that 30.4% of the ads have a viewability value below 50/1 and are therefore non-viewable by the MRC standard. A deeper analysis of the observational data suggests that higher viewability values might not always be optimal in generating view-throughs. Specifically, it appears that longer exposure durations (<span class="math inline">\(&gt;\)</span>10 seconds) as well as 100% of the pixels-in-view are inferior to pixel/second-combinations of 50/1, 50/5, 75/1, and 75/5. Such an analysis of the observational data set would therefore encourage advertisers to apply viewability targeting based on the 50/1 standard promoted by the MRC as it appears to be sufficient to achieve high advertising effectiveness. However, this study does not address potential endogeneity concerns, such as user behavior, that might drive ad viewability and correlate with advertising effectiveness.</p>
+<p>Consequently, we manipulated ad viewability in a randomized online experiment. Here, we see that higher pixel/second-combinations of 75/10, 100/5, 100/10 show the highest ad recognition rates. Everything below 75% or 5 seconds seems to perform a lot worse. Thus, we found a discrepancy between observational and experimental data. When accounting for user behavior in a randomized experiment, targeting medium viewability rates, as suggested by our observational study, turns out to be insufficient from an advertising effectiveness stance. The good news for advertisers is though that it does not seem to be necessary to pay for viewability pricing schemes that offer both, a long exposure duration and a high pixel percentage-in-view. Our experiment suggests that either condition is sufficient for reaching relatively high ad recognition shares.</p>
+<p>Substantively, our results advance academic literature pertaining to online display advertising and ad exposures. In particular, we purposefully challenge the implicit assumption in academic research that online ads are always viewable. Given that users spend on average about 2-3 seconds on a site, our findings are important for advertisers and publishers alike. First, they enable advertisers to establish target viewability rates more appropriately. Specifically, advertisers will have to understand that the MRC standard is <em>not</em> enough from an advertising effectiveness stance. But at least they will not have to maximize both, exposure duration and pixel percentage-in-view, at the same time. Second, our findings encourage publishers to rethink their current viewability products, and offer additional pixel/second thresholds in their dashboards, instead of targeting options based on the 50/1 MRC standard only. Likewise, publishers could adjust their pricing schemes accordingly, charging higher prices for the most effective pixel/second combination. We hope this first step inspires further effort to determine the exact effects of ad viewability on advertising effectiveness. As our research is limited to a very specific setting, further research might test ad viewability in an even broader range of applications. For example, it may be insightful to extend our findings to different ad placements and formats, website types, industries or product categories, as well as to assess ad viewability in a mobile browsing context. Such efforts could further illuminate ad viewability in a broader context of applications and thereby contribute to marketing theory and practice. In addition, one might want to analyze the costs and benefits of targeting certain viewability rates (some might offer lower campaign reach at higher costs). Furthermore, we focused on the effect of viewability on branding metrics – here, view-throughs and ad recognition – which both require memory formation. Future research may study the effect of ad viewability on immediate consumer responses, such as clicks. Finally, even though our online experiment already indicates the lower effectiveness of medium ad viewability, future research may want to still explore ad viewability below the 50%/1-standard.</p>
+</section>
+<section id="bibliography" class="level2 unnumbered">
+<h2 class="unnumbered">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-adsense_formats" class="csl-entry" role="listitem">
+AdSense, Google. 2018. <em>Guide to Ad Sizes</em>. <a href="https://support.google.com/adsense/answer/6002621?hl=en" class="uri">Https://support.google.com/adsense/answer/6002621?hl=en</a>; Google.
+</div>
+<div id="ref-GoogleAdWords2018" class="csl-entry" role="listitem">
+AdWords, Google. 2018. <em>Bid on Viewable Impressions Using Viewable CPM</em>. <a href="https://support.google.com/adwords/answer/3499086?hl=en-GB" class="uri">Https://support.google.com/adwords/answer/3499086?hl=en-GB</a>; Google.
+</div>
+<div id="ref-albright2019" class="csl-entry" role="listitem">
+Albright, Dann. 2019. <em>Benchmarking Average Session Duration: What It Means and How to Improve It</em>. <a href="https://databox.com/average-session-duration-benchmark#difference" class="uri">Https://databox.com/average-session-duration-benchmark#difference</a>; Databox.
+</div>
+<div id="ref-Baker2017" class="csl-entry" role="listitem">
+Baker, Jeff. 2017. <em>Brafton 2017 Content Marketing Benchmark Report</em>. <a href="https://www.brafton.com/blog/strategy/brafton-2017-content-marketing-benchmark-report/" class="uri">Https://www.brafton.com/blog/strategy/brafton-2017-content-marketing-benchmark-report/</a>; Brafton.
+</div>
+<div id="ref-bleier2015personalized" class="csl-entry" role="listitem">
+Bleier, Alexander, and Maik Eisenbeiss. 2015. <span>“Personalized Online Advertising Effectiveness: The Interplay of What, When, and Where.”</span> <em>Marketing Science</em> 34 (5): 669–88.
+</div>
+<div id="ref-Bounie2017" class="csl-entry" role="listitem">
+Bounie, David, Valérie Morrisson, and Martin Quinn. 2017. <em>Do You See What i See? Ad Viewability and the Economics of Online Advertising</em>. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2854265/" class="uri">Https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2854265/</a>; Working Paper.
+</div>
+<div id="ref-bounie2016advertising" class="csl-entry" role="listitem">
+Bounie, David, Martin Quinn, and Morrisson Valérie. 2016. <span>“Advertising Viewability in Online Branding Campaigns.”</span> <em>Available at SSRN 2969891</em>.
+</div>
+<div id="ref-choi2019online" class="csl-entry" role="listitem">
+Choi, Hana, Carl F Mela, Santiago Balseiro, and Adam Leary. 2019. <span>“Online Display Advertising Markets: A Literature Review and Future Directions.”</span> <em>Columbia Business School Research Paper</em> 18 (1).
+</div>
+<div id="ref-Davies2015" class="csl-entry" role="listitem">
+Davies, Jessica. 2015. <em>The Economist Adopts Time-Based Ad Sales</em>. <a href="https://digiday.com/uk/economist-adopts-time-based-ad-sales/" class="uri">Https://digiday.com/uk/economist-adopts-time-based-ad-sales/</a>; Digiday.
+</div>
+<div id="ref-digishuffle2019" class="csl-entry" role="listitem">
+Digishuffle. 2019. <em>2018 Google Benchmarks: Bounce Rate &amp; Avg. Session Duration</em>. <a href="https://www.digishuffle.com/blogs/bounce-rate-session-duration-benchmarks/#sessiondurationbenchmarks" class="uri">Https://www.digishuffle.com/blogs/bounce-rate-session-duration-benchmarks/#sessiondurationbenchmarks</a>; Digishuffle.
+</div>
+<div id="ref-doubleclick2018" class="csl-entry" role="listitem">
+DoubleClick. 2018. <em>Viewability Targeting</em>. <a href="https://support.google.com/bidmanager/answer/6101342?hl=en&amp;ref_topic=2949129" class="uri">Https://support.google.com/bidmanager/answer/6101342?hl=en&amp;ref_topic=2949129</a>; DoubleClick.
+</div>
+<div id="ref-eckles2018field" class="csl-entry" role="listitem">
+Eckles, Dean, Brett R Gordon, and Garrett A Johnson. 2018. <span>“Field Studies of Psychologically Targeted Ads Face Threats to Internal Validity.”</span> <em>Proceedings of the National Academy of Sciences</em>, 201805363.
+</div>
+<div id="ref-elsen2016thin" class="csl-entry" role="listitem">
+Elsen, Millie, Rik Pieters, and Michel Wedel. 2016. <span>“Thin Slice Impressions: How Advertising Evaluation Depends on Exposure Duration.”</span> <em>Journal of Marketing Research</em> 53 (4): 563–79.
+</div>
+<div id="ref-emarketer2016a" class="csl-entry" role="listitem">
+<span class="nocase">eMarketer</span>. 2016. <em>What Concerns Advertisers about Digital Media Buying?</em> <a href="http://www.emarketer.com/Article/What-Concerns-Advertisers-About-Digital-Media-Buying/1014027" class="uri">Http://www.emarketer.com/Article/What-Concerns-Advertisers-About-Digital-Media-Buying/1014027</a>; eMarketer.
+</div>
+<div id="ref-facebook" class="csl-entry" role="listitem">
+Facebook. 2020. <em>Objectives Brand Awareness</em>. <a href="https://en-gb.facebook.com/business/help/1029827880390718?id=429023050853196">https://en-gb.facebook.com/business/help/1029827880390718?id=429023050853196</a>.
+</div>
+<div id="ref-fang2007examination" class="csl-entry" role="listitem">
+Fang, Xiang, Surendra Singh, and Rohini Ahluwalia. 2007. <span>“An Examination of Different Explanations for the Mere Exposure Effect.”</span> <em>Journal of Consumer Research</em> 34 (1): 97–103.
+</div>
+<div id="ref-ghose2016towards" class="csl-entry" role="listitem">
+Ghose, A, and V Todri. 2016. <span>“Towards Digital Attribution: Measuring the Impact of Display Advertising on Online Search Behavior, Forthcoming.”</span> <em>MIS Quarterly</em>.
+</div>
+<div id="ref-goldfarb2011online" class="csl-entry" role="listitem">
+Goldfarb, Avi, and Catherine Tucker. 2011. <span>“Online Display Advertising: Targeting and Obtrusiveness.”</span> <em>Marketing Science</em> 30 (3): 389–404.
+</div>
+<div id="ref-goldfarb2014standardization" class="csl-entry" role="listitem">
+Goldfarb, Avi, and Catherine E Tucker. 2014. <span>“Standardization and the Effectiveness of Online Advertising.”</span> <em>Management Science</em> 61 (11): 2707–19.
+</div>
+<div id="ref-goldstein2011effects" class="csl-entry" role="listitem">
+Goldstein, Daniel G, R Preston McAfee, and Siddharth Suri. 2011. <span>“The Effects of Exposure Time on Memory of Display Advertisements.”</span> <em>Proceedings of the 12th ACM Conference on Electronic Commerce</em>, 49–58.
+</div>
+<div id="ref-gordon2019comparison" class="csl-entry" role="listitem">
+Gordon, Brett R, Florian Zettelmeyer, Neha Bhargava, and Dan Chapsky. 2019. <span>“A Comparison of Approaches to Advertising Measurement: Evidence from Big Field Experiments at Facebook.”</span> <em>Marketing Science</em> 38 (2): 193–225.
+</div>
+<div id="ref-Hiemstra2017" class="csl-entry" role="listitem">
+Hiemstra, Siebe. 2017. <em>The History and Future of Ad Viewability Tech</em>. <a href="https://www.themarketingtechnologist.co/the-history-and-future-of-display-ad-viewability-tech/" class="uri">Https://www.themarketingtechnologist.co/the-history-and-future-of-display-ad-viewability-tech/</a>; The Marketing Technologist.
+</div>
+<div id="ref-hill2015measuring" class="csl-entry" role="listitem">
+Hill, Daniel N, Robert Moakler, Alan E Hubbard, Vadim Tsemekhman, Foster Provost, and Kiril Tsemekhman. 2015. <span>“Measuring Causal Impact of Online Actions via Natural Experiments: Application to Display Advertising.”</span> <em>Proceedings of the 21th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</em>, 1839–47.
+</div>
+<div id="ref-houston1987picture" class="csl-entry" role="listitem">
+Houston, Michael J, Terry L Childers, and Susan E Heckler. 1987. <span>“Picture-Word Consistency and the Elaborative Processing of Advertisements.”</span> <em>Journal of Marketing Research</em>, 359–69.
+</div>
+<div id="ref-iab2019internet" class="csl-entry" role="listitem">
+IAB. 2020. <em>Internet Advertising Revenue Report - Full Year 2019</em>. IAB.
+</div>
+<div id="ref-johnson2016less" class="csl-entry" role="listitem">
+Johnson, Garrett A, Randall A Lewis, and David H Reiley. 2016. <span>“When Less Is More: Data and Power in Advertising Experiments.”</span> <em>Marketing Science</em> 36 (1): 43–53.
+</div>
+<div id="ref-joseph2020" class="csl-entry" role="listitem">
+Joseph, Seb. 2020. <em><span>“We Must Create New Proxies”</span>: In the Absence of Cookies, Advertisers Focus on Attention-Based Metrics</em>. Digiday.
+</div>
+<div id="ref-kannan2016path" class="csl-entry" role="listitem">
+Kannan, PK, Werner Reinartz, and Peter C Verhoef. 2016. <em>The Path to Purchase and Attribution Modeling: Introduction to Special Section</em>. Elsevier.
+</div>
+<div id="ref-lambrecht2013does" class="csl-entry" role="listitem">
+Lambrecht, Anja, and Catherine Tucker. 2013. <span>“When Does Retargeting Work? Information Specificity in Online Advertising.”</span> <em>Journal of Marketing Research</em> 50 (5): 561–76.
+</div>
+<div id="ref-lewis2015unfavorable" class="csl-entry" role="listitem">
+Lewis, Randall A, and Justin M Rao. 2015. <span>“The Unfavorable Economics of Measuring the Returns to Advertising.”</span> <em>The Quarterly Journal of Economics</em> 130 (4): 1941–73.
+</div>
+<div id="ref-manchanda2006effect" class="csl-entry" role="listitem">
+Manchanda, Puneet, Jean-Pierre Dubé, Khim Yong Goh, and Pradeep K Chintagunta. 2006. <span>“The Effect of Banner Advertising on Internet Purchasing.”</span> <em>Journal of Marketing Research</em> 43 (1): 98–108.
+</div>
+<div id="ref-marvin2014" class="csl-entry" role="listitem">
+Marvin, Ginny. 2014. <em>What Affects Ad Viewability? 5 Factors from a Google Study</em>. <a href="https://marketingland.com/affects-ad-viewability-5-factors-google-study-109876" class="uri">Https://marketingland.com/affects-ad-viewability-5-factors-google-study-109876</a>; Marketing Land.
+</div>
+<div id="ref-Moses2013" class="csl-entry" role="listitem">
+Moses, Lucia. 2013. <em>Ads Above the Fold Are Not More Viewable</em>. <a href="https://www.adweek.com/brand-marketing/ads-above-fold-are-not-more-viewable-151331/" class="uri">Https://www.adweek.com/brand-marketing/ads-above-fold-are-not-more-viewable-151331/</a>; Adweek.
+</div>
+<div id="ref-Moses2015" class="csl-entry" role="listitem">
+Moses, Lucia. 2015. <em>The FT Has 13 Brands on Board for Time-Based Ad Campaigns</em>. <a href="https://digiday.com/media/financial-times-time-based-ads-impressions/" class="uri">Https://digiday.com/media/financial-times-time-based-ads-impressions/</a>; Digiday.
+</div>
+<div id="ref-mrc2014" class="csl-entry" role="listitem">
+MRC. 2014. <em>MRC Viewable Ad Impression Measurement Guidelines</em>. <a href="http://www.mediaratingcouncil.org/063014%20Viewable%20Ad%20Impression%20Guideline_Final.pdf" class="uri">Http://www.mediaratingcouncil.org/063014%20Viewable%20Ad%20Impression%20Guideline_Final.pdf</a>; MRC.
+</div>
+<div id="ref-mrc2016" class="csl-entry" role="listitem">
+MRC. 2016. <em>MRC Mobile Viewable Ad Impression Measurement Guidelines</em>. <a href="http://measurementnow.net/wp-content/uploads/2015/01/FINAL-062816-Mobile-Viewable-Guidelines-Final-1.pdf" class="uri">Http://measurementnow.net/wp-content/uploads/2015/01/FINAL-062816-Mobile-Viewable-Guidelines-Final-1.pdf</a>; MRC.
+</div>
+<div id="ref-orquin2020contributions" class="csl-entry" role="listitem">
+Orquin, Jacob Lund, and Michel Wedel. 2020. <em>Contributions to Attention Based Marketing: Foundations, Insights, and Challenges</em>. Elsevier.
+</div>
+<div id="ref-pieters2012ad" class="csl-entry" role="listitem">
+Pieters, Rik, and Michel Wedel. 2012. <span>“Ad Gist: Ad Communication in a Single Eye Fixation.”</span> <em>Marketing Science</em> 31 (1): 59–73.
+</div>
+<div id="ref-Rowntree2016" class="csl-entry" role="listitem">
+Rowntree, Lindsay. 2016. <em>Current Viewability Standards Don’t Equate to Effectiveness: Q&amp;a with Meetrics &amp; Platform161</em>. <a href="https://www.exchangewire.com/blog/2016/08/22/44920/" class="uri">Https://www.exchangewire.com/blog/2016/08/22/44920/</a>; ExchangeWire.
+</div>
+<div id="ref-Rowntree2017" class="csl-entry" role="listitem">
+Rowntree, Lindsay. 2017. <em>’Cost Per Second’ Takes Viewability to the Next Level: Q&amp;a with Paul Kelly, Parsec Media</em>. <a href="https://www.exchangewire.com/blog/2017/03/07/cost-per-second-takes-viewability-next-level-qa-paul-kelly-parsec-media/" class="uri">Https://www.exchangewire.com/blog/2017/03/07/cost-per-second-takes-viewability-next-level-qa-paul-kelly-parsec-media/</a>; ExchangeWire.
+</div>
+<div id="ref-rutz2012does" class="csl-entry" role="listitem">
+Rutz, Oliver J, and Randolph E Bucklin. 2012. <span>“Does Banner Advertising Affect Browsing for Brands? Clickstream Choice Model Says Yes, for Some.”</span> <em>Quantitative Marketing and Economics</em> 10 (2): 231–57.
+</div>
+<div id="ref-sahni2015effect" class="csl-entry" role="listitem">
+Sahni, Navdeep S. 2015. <span>“Effect of Temporal Spacing Between Advertising Exposures: Evidence from Online Field Experiments.”</span> <em>Quantitative Marketing and Economics</em> 13 (3): 203–47.
+</div>
+<div id="ref-Sanghvi2015" class="csl-entry" role="listitem">
+Sanghvi, Nikul. 2015. <em>Cost Per Hour. Using a Time-Based Currency for Digital Advertising</em>. <a href="https://www.slideshare.net/NikulSanghvi/cost-per-hour-using-a-timebased-currency-for-digital-advertising/" class="uri">Https://www.slideshare.net/NikulSanghvi/cost-per-hour-using-a-timebased-currency-for-digital-advertising/</a>; WTechnical Report.
+</div>
+<div id="ref-simmons2014mturk" class="csl-entry" role="listitem">
+Simmons, Joe. 2014. <span>“MTurk Vs. The Lab: Either Way We Need Big Samples.”</span> <em>Data Colada, Datacolada. Org/18</em>.
+</div>
+<div id="ref-vollman2013" class="csl-entry" role="listitem">
+Vollman, Andrea. 2013. <em>Viewability Benchmarks Show Many Ads Are Not in-View but Rates Vary by Publisher</em>. <a href="http://www.emarketer.com/Article/What-Concerns-Advertisers-About-Digital-Media-Buying/1014027" class="uri">Http://www.emarketer.com/Article/What-Concerns-Advertisers-About-Digital-Media-Buying/1014027</a>; comScore.
+</div>
+<div id="ref-vriens2006handbook" class="csl-entry" role="listitem">
+Vriens, Rajiv Grover Marco. 2006. <em>The Handbook of Marketing Research: Uses, Misuses, and Future Advances</em>. Sage.
+</div>
+<div id="ref-wang2017viewability" class="csl-entry" role="listitem">
+Wang, Chong. 2017. <span>“Viewability Prediction for Display Advertising.”</span> <em>Dissertations</em>.
+</div>
+<div id="ref-wang2015viewability" class="csl-entry" role="listitem">
+Wang, Chong, Achir Kalra, Cristian Borcea, and Yi Chen. 2015. <span>“Viewability Prediction for Online Display Ads.”</span> <em>Proceedings of the 24th ACM International on Conference on Information and Knowledge Management</em>, 413–22.
+</div>
+<div id="ref-wang2017probabilistic" class="csl-entry" role="listitem">
+Wang, Chong, Achir Kalra, Li Zhou, Cristian Borcea, and Yi Chen. 2017. <span>“Probabilistic Models for Ad Viewability Prediction on the Web.”</span> <em>IEEE Transactions on Knowledge and Data Engineering</em> 29 (9): 2012–25.
+</div>
+<div id="ref-wang2018webpage" class="csl-entry" role="listitem">
+Wang, Chong, Shuai Zhao, Achir Kalra, Cristian Borcea, and Yi Chen. 2018. <span>“Webpage Depth Viewability Prediction Using Deep Sequential Neural Networks.”</span> <em>IEEE Transactions on Knowledge and Data Engineering</em> 31 (3): 601–14.
+</div>
+<div id="ref-zhang2015empirical" class="csl-entry" role="listitem">
+Zhang, Weinan, Ye Pan, Tianxiong Zhou, and Jun Wang. 2015. <span>“An Empirical Study on Display Ad Impression Viewability Measurements.”</span> <em>arXiv Preprint arXiv:1505.05788</em>.
+</div>
+</div>
+</section>
+<section id="appendix" class="level2 unnumbered">
+<h2 class="unnumbered">Appendix</h2>
+<section id="sec:measuringviewability" class="level3 unnumbered">
+<h3 class="unnumbered">Measuring Display Ad Viewability</h3>
+<p>Consider a scenario: A user visits a news website and an ad gets served, which counts as an ad impression in existing business models. Actual display ad viewability can be measured with two main approaches (for additional measurement methods, see <span class="citation" data-cites="Hiemstra2017">Hiemstra (2017)</span>). First, geometric triangulation uses information about the position of the corners of the browser viewport (i.e., area of the page currently shown on screen) relative to the page, as well as the position of the corners of the ad slot relative to the page. A JavaScript that loads alongside banner ads uses this information to determine if and to what extent a display ad is being shown. As soon as the ad reaches 50% of its size, the JavaScript starts tracking the time until the banner ad falls below this threshold. If the 50% banner ad remains within the viewport for 1 continuous second, it is considered viewable according to the MRC. Second, the browser optimization method leverages the internal optimization processes that browsers use to reduce page loading time. These optimization processes allocate more resources to loading elements that appear immediately within the viewport or its proximity. As the banner ad gets closer to the viewport, it gets loaded in by the browser at a faster rate. Browser optimization keeps track of these internal processes to determine the position of the banner ad relative to the viewport. The measure of the on-screen time is similar to that used by geometric triangulation.</p>
+<p>Geometric triangulation offers better accuracy than browser optimization, which might reflect the influence of slow Internet connections or computers on page loading speed. However, geometric triangulation is not applicable when the ad slot is embedded in an iFrame, which serves the display ad on a different page with a different URL and thereby prevents the JavaScript from obtaining information about the position of the display ad relative to the viewport. Therefore, viewability measurement providers rely on both methods to determine display ad viewability.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+</section>
+<section id="robust" class="level3 unnumbered">
+<h3 class="unnumbered">Robustness Check</h3>
+<p>The results of the online experiment we presented in the main text were based on experimental conditions to which participants were randomly assigned, irrespective of the actual viewability of the display ad. However, as participants did not always strictly follow the instructions to maximize their browser window, ad viewability as received can differ from ad viewability as intended in some cases (also called treatment non-compliance). Therefore, we present predictions based on three different data preparation methods, i.e., (1) ‘Intended’, (2) ‘Actual,’ and (3) ‘Actual = Intended’, as a robustness check. ‘Intended’ thereby corresponds to ex-ante dummy coding of the viewability values, which means category dummies for the regression are coded as originally assigned in the experiment. In the ‘Actual’ data preparation method, dummies were ex-post coded, i.e., corresponding to viewability values that participants actually reached, irrespective of the original random assignment in the experiment. In the third data preparation method ‘Actual = Intended’, viewability values were strictly filtered for observations that actually fulfilled the intended condition. Figure A1 shows predictions based on regression outcomes for the three different data preparation methods along with their one standard deviation error bars. The figure shows that the main findings of our study are not affected by the choice of the data preparation method as the predicted ad recognition shares are roughly the same for each viewability value, irrespective of the chosen approach.</p>
+<figure class="exhibit" id="fig:robustnesscheck">
+<figcaption><span class="fig-label">Figure A1.</span> Comparison of Predicted Ad Recognition for 3 Different Data Preparation Methods to Investigate Treatment Non-Compliance</figcaption>
+<img src="fig/robustnesscheck.png" alt="Figure A1: Comparison of Predicted Ad Recognition for 3 Different Data Preparation Methods to Investigate Treatment Non-Compliance" loading="lazy">
+<p class="exhibit-notes"><em>Notes:</em> Predictions are based on posterior mean regression results. One standard deviation error bars are reported. ‘Intended’ corresponds to ex-ante dummy coding of viewability values, i.e., category dummies are coded as originally intended in the random assignment of the online experiment (n = 2,154). ‘Actual’ corresponds to ex-post dummy coding of viewability values, i.e., irrespective of the intended assignment of the experiment but only based on the actual viewability values of the ad (n = 2,154). ‘Actual = Intended’ corresponds to a data set which was filtered for observations where actual viewability equals intended viewability (n = 921).</p>
+</figure>
+</section>
+</section>
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Other well-known pricing methods for online display advertising are cost-per-click or cost-per-action, which are mainly used for performance-based advertising campaigns with a strong sales focus.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Note that restrictions or a complete ban of third-party tracking (e.g., based on cookies) will also affect third-party ad viewability measurement providers, which attempt to measure ad viewability across sites. However, such restrictions will not affect first-party ad viewability measurement providers, who track an online user only on the focal publisher’s website.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Since click-through and view-through rates for display ads are quite low (e.g., often fewer than 1 click per 1,000 ad impressions), these metrics would be very difficult, if not impossible, to study in an experimental setting with a limited number of study participants.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Please note that view-through rates in Figure 1 and 2 differ considerably because predictions are based on users with no previous ad exposures. However, most of the users in the data set exhibit multiple ad exposures.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Note that, even though the same viewability terms are used in both studies, they describe different viewability values in each of the studies. Whereas 50/1 in the observational study stands for an ad with viewability between 50% and 74% of the pixels-in-view and an exposure duration of anywhere between 1 and 4.99 seconds, in the online experiment, it means a manipulation of the ad whereby exactly 50% of the ad’s pixels are in view for one second.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Desktop and mobile browser ad viewability both rely on geometric triangulation and browser optimization, yet measuring mobile app viewability is generally more difficult. We focus on display ad viewability, measured for a desktop computer (browser).<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+            </article>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Klaus Miller</p>
+        </footer>
+    </div>
+</body>
+</html>
