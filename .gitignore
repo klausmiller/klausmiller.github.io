@@ -1,0 +1,7 @@
+# Internal / build files - never publish
+_build/
+handoff.md
+quality_reports/
+SESSION_REPORT.md
+.claude/
+workspace.code-workspace
